@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-29 (sf-load-order 0.4.0)
+
+### What's new
+
+The guide covers sf-load-order 0.4.0, released on 2026-11-29. Its new commands help when you have a Starfield save but not the load order that went with it. `keep` saves a dated copy of your live Plugins.txt into a folder, so you build up a history of your load orders. `match-saves` ranks your saved load order files, copies of Plugins.txt, Vortex load order files and log collector zips, against a save, with a set % and an order %. `from-save` writes a plugins.txt, or a Vortex load order file, from a save, estimates the places that the save doesn't fix, and ends with a "What you need" list of the plugins to install. The page Saves, bug reports and patch day teaches them in both halves, in a new Part 5, and notes that the estimated places can be wrong and that plugins that were turned off aren't in a save. These commands need sf-save-reader.
+
+### Example
+
+Save a copy of a made-up Plugins.txt into a new folder of saved load orders:
+
+    > .\sf-load-order.cmd keep --plugins-txt Plugins.txt --orders orders
+    Plugins.txt: copied to orders\plugins-20261129-123344.txt
+    RESULT: DONE: 1 file(s) copied, 0 unchanged.
+
 ## 2026-11-26 (quest tutorial 0.1.2)
 
 ### What's new
