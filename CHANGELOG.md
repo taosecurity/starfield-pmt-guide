@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 (same look as the other Richard Presents pages)
+
+### What's new
+
+The guide now has the same look as the other Richard Presents pages. Every page has a short summary under its title, a What's new box, and a left menu that lights the section you are reading, with the list of guide pages below it. The "On this page" list and the Summary box are gone, because the menu and the opening sentences cover them, and the Coming next list is now its own section on the home page. The footer has three lines, and the style and script are part of each page instead of separate files.
+
 ## 2026-11-29 (Vortex import tested)
 
 ### What's new
