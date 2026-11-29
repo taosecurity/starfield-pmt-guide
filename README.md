@@ -8,7 +8,7 @@ For AI assistants: instructions for working with this repository are in [AGENTS.
 
 ## What is in this repository
 
-- The built pages sit at the root of the repository (`index.html`, `start.html`, and the `manual`, `ai` and `appendix` folders), with their styles in `assets`. GitHub Pages publishes them from the `main` branch.
+- The built pages sit at the root of the repository (`index.html`, `start.html`, and the `manual`, `ai` and `appendix` folders). Each page carries its own style and script. GitHub Pages publishes them from the `main` branch.
 - `examples` holds the source of the two tutorial mods the guide builds step by step:
   - `examples/PMTTutorialSecondWind`: a small mechanics mod.
   - `examples/PMTTutorialCourier`: a small quest mod.
