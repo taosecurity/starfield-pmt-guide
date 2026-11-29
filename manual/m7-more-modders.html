@@ -6,55 +6,463 @@
 <title>More tools for modders | PMT guide</title>
 <meta name="description" content="Five more tools help with the details of modding.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/m7-more-modders.html">
-<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. What's new (section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. What's new -------------------------------------------------------------------------
+   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* PMT guide: the rules this guide adds on top of the house style (colored chips, commands, callouts, tables, flows). */
+:root {
+  --prop-bg:#efe7f8; --prop-fg:#5b2a8c; --pub-bg:#e3eefc; --pub-fg:#1d4f9c;
+  --fork-bg:#fdf0dc; --fork-fg:#8a4b00; --priv-bg:#fbe8ec; --priv-fg:#9a2c45;
+  --new-bg:#e0f3ea; --new-fg:#17694b; --cl-bg:#eceef3; --cl-fg:#4a5265;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; } }
+:root[data-theme="dark"] {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+
+/* menu: the page list. The page you are on is marked with a.cur, and a page not built yet is plain text. */
+.toc a.cur { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc li.soon span { display: block; padding: 6px 10px; font-size: 14px; line-height: 1.3; opacity: .5; font-family: var(--body); color: var(--side-text); }
+
+/* header */
+header p { margin: 0; }
+.titlebar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.titlebar h1 { flex: 1 1 18rem; min-width: 0; }
+a.mirror { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: var(--pub-bg); color: var(--pub-fg); }
+a.mirror:hover { text-decoration: underline; }
+.mirror-end { margin: 0; }
+.draftbar { color: var(--fork-fg) !important; background: var(--fork-bg); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+mark.unv { background: #ffe14d; color: #3a2a00; padding: 0 3px; border-radius: 3px; font-weight: 700; outline: 2px solid #c88f00; }
+
+/* body text: explainer panels and the plain text before the first panel */
+.lead { display: grid; gap: 12px; min-width: 0; }
+.lead > p, section.cat > p { margin: 0; }
+section.cat h3, .lead > h3 { margin: 8px 0 0; font-size: 16.5px; scroll-margin-top: 16px; }
+section.cat ol, .lead ul, .lead ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat li > ul, section.cat li > ol { margin-top: 6px; }
+section.news li { overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .86em; background: var(--panel2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--panel2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inherit; }
+.ct { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* command blocks */
+.cmd { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0; }
+.cmdh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; background: var(--cl-bg); border-bottom: 1px solid var(--line); }
+.cmdh .lab { font: 700 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--cl-fg); }
+.cmd-ps .cmdh { background: var(--pub-bg); } .cmd-ps .lab { color: var(--pub-fg); }
+.cmd-ask .cmdh { background: var(--new-bg); } .cmd-ask .lab { color: var(--new-fg); }
+.cmd pre { border-radius: 0; background: var(--panel2) !important; }
+button.copy { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { border-color: var(--accent); outline: none; }
+pre.out { border: 1px dashed var(--line); }
+
+/* data tables keep plain frames */
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+
+/* callouts */
+.callout { border: 1px solid var(--line); border-left: 5px solid var(--cl-fg); border-radius: 8px; background: var(--surface); padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.callout p { margin: 0; }
+.callout .ct { color: var(--cl-fg); }
+.callout .more { font-size: 13px; }
+.c-note { border-left-color: var(--pub-fg); } .c-note .ct { color: var(--pub-fg); }
+.c-warning { border-left-color: var(--priv-fg); background: var(--priv-bg); } .c-warning .ct { color: var(--priv-fg); }
+.c-gap { border-left-color: var(--fork-fg); background: var(--fork-bg); } .c-gap .ct { color: var(--fork-fg); }
+.c-limit { border-left-color: var(--prop-fg); background: var(--prop-bg); } .c-limit .ct { color: var(--prop-fg); }
+
+/* step flows */
+section.cat ol.flow, ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; }
+ol.flow li { position: relative; flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+ol.flow li .n { font: 700 12px var(--mono); color: var(--accent); }
+ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 18px; height: 18px; margin-top: -9px; background: var(--muted);
+  clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
+
+@media (max-width: 860px) {
+  ol.flow { flex-direction: column; gap: 26px; }
+  ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="rail" aria-label="Guide pages">
-    <details class="rail-d" open>
-      <summary>Menu</summary>
-      <div class="rail-inner">
-<ul><li><a href="#top">Top</a></li></ul>
-<p class="grp">Home</p><ul style="--h:215"><li><a class="edge" href="../index.html">Home</a></li></ul>
-<p class="grp">Getting started</p><ul style="--h:25"><li><a class="edge" href="../start.html">Getting started</a></li></ul>
-<p class="grp">Part 1: Manual</p><ul style="--h:160"><li><a class="edge" href="index.html">Part 1: Manual</a></li></ul>
-<p class="grp">Part 1: For players</p><ul style="--h:265"><li><a class="edge" href="p1-load-order.html">P1. Load order</a></li><li><a class="edge" href="p2-evaluate-mod.html">P2. Evaluate a mod</a></li><li><a class="edge" href="p3-conflicts-patch.html">P3. Conflicts and patch</a></li><li><a class="edge" href="p4-more-players.html">P4. Saves and bug reports</a></li><li><a class="edge" href="p5-compare.html">P5. Compare</a></li></ul>
-<p class="grp">Part 1: For modders</p><ul style="--h:35"><li><a class="edge" href="m1-fix-mod.html">M1. Fix a mod</a></li><li><a class="edge" href="m2-extend-mod.html">M2. Extend a mod</a></li><li><a class="edge" href="m3-mechanics-mod.html">M3. Mechanics mod</a></li><li><a class="edge" href="m4-quest-mod.html">M4. Quest mod</a></li><li><a class="edge" href="m5-test-debug.html">M5. Test and debug</a></li><li><a class="edge" href="m6-release.html">M6. Release</a></li><li><a class="edge cur" aria-current="page" href="m7-more-modders.html">M7. More tools</a></li></ul>
-<p class="grp">Part 2: AI-assisted</p><ul style="--h:190"><li><a class="edge" href="../ai/index.html">Part 2: AI-assisted</a></li><li><a class="edge" href="../ai/setup.html">Set up an agent</a></li></ul>
-<p class="grp">Part 2: For players</p><ul style="--h:320"><li><a class="edge" href="../ai/p1-load-order.html">P1. Load order</a></li><li><a class="edge" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li><li><a class="edge" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li><li><a class="edge" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li><li><a class="edge" href="../ai/p5-compare.html">P5. Compare</a></li></ul>
-<p class="grp">Part 2: For modders</p><ul style="--h:80"><li><a class="edge" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li><li><a class="edge" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li><li><a class="edge" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li><li><a class="edge" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li><li><a class="edge" href="../ai/m5-test-debug.html">M5. Test and debug</a></li><li><a class="edge" href="../ai/m6-release.html">M6. Release</a></li><li><a class="edge" href="../ai/m7-more-modders.html">M7. More tools</a></li></ul>
-<p class="grp">Appendix</p><ul style="--h:215"><li><a class="edge" href="../appendix/tools.html">Other free tools</a></li><li><a class="edge" href="../appendix/guardrails.html">Guardrails</a></li><li><a class="edge" href="../appendix/glossary.html">Glossary</a></li><li><a class="edge" href="../appendix/report-problem.html">Report a problem</a></li></ul>
-      </div>
-    </details>
-  </nav>
-  <main>
-    <div class="col">
-      <header class="intro" id="top">
-        <p class="eyebrow">Part 1: For modders</p>
-        <div class="titlebar"><h1>More tools for modders</h1><a class="mirror" href="../ai/m7-more-modders.html">Do this with an agent</a></div>
-        <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
-        <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
-        
-        <aside class="summary" aria-label="Summary"><div class="ct">Summary</div><p>Five more tools help with the details of modding. sf-papyrus-ref looks up Papyrus names offline, sf-pex-tools compares compiled scripts and reads BA2 archives, sf-cut-check finds records nothing uses, BuildKit writes plugins from C#, and StarfieldVoiceTool finds and exports voice lines. All of them only read your files, except BuildKit, which writes your own plugin.</p></aside>
-        <nav class="toc" aria-label="On this page"><div class="ct">On this page</div><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#sf-papyrus-ref">sf-papyrus-ref</a></li><li><a href="#sf-pex-tools">sf-pex-tools</a></li><li><a href="#sf-cut-check">sf-cut-check</a></li><li><a href="#buildkit">BuildKit</a></li><li><a href="#starfieldvoicetool">StarfieldVoiceTool</a></li><li><a href="#reading-the-results">Reading the results</a></li><li><a href="#when-pmt-isnt-enough">When PMT isn&#x27;t enough</a></li><li><a href="#for-ck-and-xedit-authors">For CK and xEdit authors</a></li><li><a href="#for-code-builders">For code builders</a></li></ul></nav>
-      </header>
+<div class="layout">
+<nav class="toc" aria-label="Guide pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge" style="--h: 215" href="#what-you-need">What you need</a></li>
+<li><a class="sec edge" style="--h: 160" href="#sf-papyrus-ref">sf-papyrus-ref</a></li>
+<li><a class="sec edge" style="--h: 265" href="#sf-pex-tools">sf-pex-tools</a></li>
+<li><a class="sec edge" style="--h: 190" href="#sf-cut-check">sf-cut-check</a></li>
+<li><a class="sec edge" style="--h: 320" href="#buildkit">BuildKit</a></li>
+<li><a class="sec edge" style="--h: 100" href="#starfieldvoicetool">StarfieldVoiceTool</a></li>
+<li><a class="sec edge" style="--h: 240" href="#reading-the-results">Reading the results</a></li>
+<li><a class="sec edge" style="--h: 295" href="#when-pmt-isnt-enough">When PMT isn&#x27;t enough</a></li>
+<li><a class="sec edge" style="--h: 215" href="#for-ck-and-xedit-authors">For CK and xEdit authors</a></li>
+<li><a class="sec edge" style="--h: 160" href="#for-code-builders">For code builders</a></li>
+<li class="grp">Home</li>
+<li><a class="edge" style="--h: 215" href="../index.html">Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge" style="--h: 160" href="../start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge" style="--h: 265" href="index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge" style="--h: 190" href="p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 190" href="p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 190" href="p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 190" href="p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 190" href="p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge" style="--h: 320" href="m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 320" href="m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 320" href="m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 320" href="m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 320" href="m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 320" href="m6-release.html">M6. Release</a></li>
+<li><a class="edge cur" style="--h: 320" aria-current="page" href="m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge" style="--h: 100" href="../ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge" style="--h: 100" href="../ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge" style="--h: 240" href="../ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge" style="--h: 295" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge" style="--h: 175" href="../appendix/tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/guardrails.html">Guardrails</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/glossary.html">Glossary</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Part 1: For modders &middot; 10 sections &middot; page built 2026-11-29 19:06 UTC</p>
+  <div class="titlebar"><h1>More tools for modders</h1><a class="mirror" href="../ai/m7-more-modders.html">Do this with an agent</a></div>
+  <p class="lede">Five more tools help with the details of modding. sf-papyrus-ref looks up Papyrus names offline, sf-pex-tools compares compiled scripts and reads BA2 archives, sf-cut-check finds records nothing uses, BuildKit writes plugins from C#, and StarfieldVoiceTool finds and exports voice lines.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+  
+</header>
 
-<section class="s cat" id="what-you-need" style="--h:215"><h2>What you need</h2><ul><li><strong>sf-papyrus-ref 0.2.4, sf-pex-tools 0.1.0</strong> and <strong>sf-patch-day</strong> (which uses sf-pex-tools): Python 3.9 or newer, with no other packages. <strong>sf-cut-check 0.2.0</strong> and <strong>StarfieldVoiceTool 0.10.0</strong> are Windows programs. <strong>BuildKit 0.6.1</strong> is a C# library that needs the .NET 9 SDK. Install them as in <a href="../start.html">Getting started</a>.</li><li><strong>The free Steam &quot;Starfield Creation Kit&quot;</strong> for sf-papyrus-ref&#x27;s signatures. It provides <code>Tools\ContentResources.zip</code>.</li><li><strong>Your setup.</strong> Steam is found automatically by all of these. For Game Pass, pass the Data folder (<code>&lt;drive&gt;:\XboxGames\Starfield\Content\Data</code>). Under Vortex or Mod Organizer 2 (MO2), unpack the CK sources into a folder and pass <code>--sources</code> to sf-papyrus-ref.</li></ul></section>
-<section class="s cat" id="sf-papyrus-ref" style="--h:25"><h2>sf-papyrus-ref</h2><p><code>lookup</code> answers, in about a tenth of a second, &quot;does this Papyrus function exist, on which script, and is it safe on Xbox?&quot; Exit 0 means found and exit 1 means not found, with near matches.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref lookup Debug.Notification --no-local</code></pre></div><p><code>check</code> reads your <code>.psc</code> or <code>.pex</code> files and reports BetaOnly calls (error), DebugOnly calls (warning, or error with <code>--creations</code>) and latent calls inside <code>While</code> loops (warning). Exit 0 means no errors (warnings are allowed), and exit 1 means at least one error. With <code>--creations</code>, <code>Debug.Trace</code>, <code>Debug.Notification</code> and <code>Debug.MessageBox</code> are warnings, because consoles ignore them, and any other DebugOnly call, such as <code>Debug.QuitGame</code>, is an error. You don&#x27;t need <code>--allow</code> for the usual debug-switch pattern. Quest functions such as <code>Quest.SetStage</code> and the events of <code>ReferenceAlias</code> are on the shipped list, and <code>lookup</code> says &quot;The official wiki has no page for this name&quot; for them.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref check Scripts --creations</code></pre></div><p><code>build-local</code> reads the CK&#x27;s scripts on your own PC once, and later lookups give exact signatures.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref build-local</code></pre></div><p><code>html</code> builds a browsable website of the CK&#x27;s scripts, about 1,700 of them, in about ten seconds. It is for you only.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref html --out &lt;folder&gt;</code></pre></div><p><code>mcp</code> starts a read-only MCP server, which lets an AI agent look names up instead of inventing them. In Claude Code:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>claude mcp add sf-papyrus-ref -- python -I &lt;folder&gt;\sf_papyrus_ref.py mcp --quiet</code></pre></div></section>
-<section class="s cat" id="sf-pex-tools" style="--h:160"><h2>sf-pex-tools</h2><p><code>pex_compare.py compare</code> tells you whether two compiled scripts do the same thing even when their bytes differ. Use it to see whether a recompile changed anything. Each side can be a <code>.ba2</code>, a folder or a <code>.pex</code>.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I pex_compare.py compare &lt;A&gt; &lt;B&gt;</code></pre></div><p><code>ba2_extract.py</code> lists, extracts and compares the files in BA2 archives.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I ba2_extract.py list &lt;archive&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I ba2_extract.py extract &lt;archive&gt; &lt;outdir&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I ba2_extract.py diff &lt;A&gt; &lt;B&gt;</code></pre></div><p>A rebuilt script always shows as changed in <code>ba2_extract.py diff</code>, so use <code>pex_compare.py</code> for scripts.</p><p>To see which archive holds a file, and which copy the game uses, use sf-mod-check&#x27;s <code>ba2 find</code> (0.27.0, released 2026-11-27). It searches every loaded archive and loose folder at once, not one archive at a time. Give a file name or a pattern, where <code>*</code> matches any characters. It lists each copy in the game&#x27;s order and marks the winner with <code>&lt;- wins</code>: a loose file beats every archive, and a later archive beats an earlier one. Add <code>--archives &lt;folder&gt;</code> to search archives that aren&#x27;t loaded.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check ba2 find &quot;textures\mymod\*&quot;</code></pre></div><p>When a file is both loose and in a loaded archive, and your INI files don&#x27;t set <code>bInvalidateOlderFiles=1</code> and <code>sResourceDataDirsFinal=</code>, a note says the game may use the archived copy instead. A plugin that didn&#x27;t load has its archives left out, and the output says so.</p></section>
-<section class="s cat" id="sf-cut-check" style="--h:265"><h2>sf-cut-check</h2><p>On your own plugin, <code>scan --plugin</code> reports the records it adds but nothing uses. The first run scans the official files and saves the result, and later runs take seconds. It ends with a <code>RESULT:</code> line.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-cut-check scan --plugin MyMod.esm</code></pre></div><p><code>why</code> shows the chain of records behind one verdict. Give every record in one call, because it reads all plugins on every run.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-cut-check why &lt;FormID:Plugin.esm or EditorID&gt;</code></pre></div><p>Orphaned and Unreferenced mean &quot;nothing in the plugins uses it&quot;. They are not proof that a record is dead.</p></section>
-<section class="s cat" id="buildkit" style="--h:35"><h2>BuildKit</h2><p>BuildKit is the C# library under sf-mod-build. A code builder uses these parts.</p><div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>GameData</code></td><td>Opens masters from the Data folder, and extra folders searched first. <code>Get&lt;T&gt;(editorId)</code> finds a record.</td></tr><tr><td><code>Plugin.New</code></td><td>Starts a plugin, as light, medium or full, with author and description.</td></tr><tr><td><code>PluginWriter.Write</code></td><td>Writes the plugin, then runs the <code>sf-mod-check gap</code> check if it finds the tool.</td></tr><tr><td><code>IdLock.Apply</code></td><td>Keeps FormIDs stable between builds, in <code>ids.lock.json</code>.</td></tr><tr><td><code>GameplayOptions.Debug</code></td><td>Makes the &quot;Show Debug Messages (PC only)&quot; option.</td></tr><tr><td><code>Messages.Hud</code>, <code>Messages.Box</code></td><td>On-screen text that works on Xbox and PlayStation.</td></tr><tr><td><code>Effects</code>, <code>Quests.New</code>, <code>DialogTopics</code>, <code>Localized</code></td><td>Effects, a quest shell, dialogue subtype names, and localized text.</td></tr><tr><td><code>Quests.Basic</code>, <code>Stage</code>, <code>Objective</code>, <code>ForcedAlias</code>, <code>FindAlias</code>, <code>CreatedAlias</code>, <code>LocationAlias</code>, <code>Scene</code>, <code>Fragments</code></td><td>Since version 0.6.0: a working quest in the Creation Kit&#x27;s layout, with stages, objectives, four kinds of alias, a simple two-actor scene and the stage fragment script. See <a href="m4-quest-mod.html">Build a quest mod</a>.</td></tr></tbody></table></div><p>BuildKit works only with Mutagen 0.54.4, which must be the only Mutagen version in your project. It doesn&#x27;t compile Papyrus, pack BA2 archives or make zips. sf-mod-build does that.</p></section>
-<section class="s cat" id="starfieldvoicetool" style="--h:190"><h2>StarfieldVoiceTool</h2><p>StarfieldVoiceTool lists the voiced lines in Starfield and your installed mods, lets you search the text and save a line as a <code>.wav</code>. Start <code>StarfieldVT.exe</code> for the window. For bulk exports use <code>starfieldvt-export</code>, and run it with <code>--list</code> first, which is a dry run that writes nothing.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>starfieldvt-export voices --out &lt;folder&gt; --plugin Starfield.esm --search &quot;text&quot; --list</code></pre></div><p>Close the window before a <code>voices</code> run that needs the search index. Exported audio is the game&#x27;s or the mod&#x27;s content, so share it only as its license allows.</p></section>
-<section class="s cat" id="reading-the-results" style="--h:320"><h2>Reading the results</h2><ul><li><strong>sf-papyrus-ref <code>check</code>.</strong> Treat <code>[name only]</code> findings as less certain. Run <code>build-local</code> for exact matches. The Papyrus compiler is the final judge.</li><li><strong>sf-pex-tools.</strong> Output is <code>same</code>, <code>DIFFERENT</code> (with a diff), <code>ONLY IN first</code> or <code>second</code>, <code>UNREADABLE</code> or <code>DUPLICATE</code>. <code>pex_compare.py</code> exits 0 when all are equivalent, 1 for differences, and 2 when unreadable.</li><li><strong>sf-cut-check.</strong> Exit 1 means <code>scan --plugin</code> found Orphaned or Unreferenced records, or <code>why</code> found no record. Exit 2 means it could not run.</li><li><strong>starfieldvt-export.</strong> Exit 0 is all written or kept. Exit 1 is some failures. Exit 4 means the window holds the search index.</li></ul></section>
-<section class="s cat" id="when-pmt-isnt-enough" style="--h:80"><h2>When PMT isn&#x27;t enough</h2><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>Never share the <code>html</code> site, the local cache or extracted game files. They hold Bethesda&#x27;s script text and files from your own install. Keep them out of repositories, releases and messages.</p></div><div class="callout c-limit" role="note"><div class="ct">By design</div><p>sf-papyrus-ref doesn&#x27;t cover Starfield Script Extender (SFSE) functions, and no PMT tool decompiles scripts. Champollion does. See the <a href="../appendix/tools.html">other free tools</a>.</p></div><div class="callout c-limit" role="note"><div class="ct">By design</div><p>StarfieldVoiceTool only browses and exports existing lines. It can&#x27;t create, record or add voice lines to a mod. That is Creation Kit work, plus your own recordings.</p></div></section>
-<section class="s cat" id="for-ck-and-xedit-authors" style="--h:215"><h2>For CK and xEdit authors</h2><p>Use <code>lookup</code> and <code>check</code> while you write scripts in the CK, <code>pex_compare.py</code> to see whether a recompile changed anything, and <code>sf-cut-check scan --plugin</code> to find records you added and never used.</p></section>
-<section class="s cat" id="for-code-builders" style="--h:25"><h2>For code builders</h2><p>All of the above, plus BuildKit. Look up every Papyrus name with sf-papyrus-ref before you write it, keep the Mutagen pin, and run <code>sf-cut-check scan --plugin</code> on each build.</p></section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
-      <p class="mirror-end"><a class="mirror" href="../ai/m7-more-modders.html">Do this with an agent</a></p>
-      <footer>Built 2026-11-29. Source and issues: <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>. This is an unofficial guide, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</footer>
-    </div>
-  </main>
+<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>sf-papyrus-ref 0.2.4, sf-pex-tools 0.1.0</strong> and <strong>sf-patch-day</strong> (which uses sf-pex-tools): Python 3.9 or newer, with no other packages. <strong>sf-cut-check 0.2.0</strong> and <strong>StarfieldVoiceTool 0.10.0</strong> are Windows programs. <strong>BuildKit 0.6.1</strong> is a C# library that needs the .NET 9 SDK. Install them as in <a href="../start.html">Getting started</a>.</li><li><strong>The free Steam &quot;Starfield Creation Kit&quot;</strong> for sf-papyrus-ref&#x27;s signatures. It provides <code>Tools\ContentResources.zip</code>.</li><li><strong>Your setup.</strong> Steam is found automatically by all of these. For Game Pass, pass the Data folder (<code>&lt;drive&gt;:\XboxGames\Starfield\Content\Data</code>). Under Vortex or Mod Organizer 2 (MO2), unpack the CK sources into a folder and pass <code>--sources</code> to sf-papyrus-ref.</li></ul></section>
+<section class="cat" id="sf-papyrus-ref" style="--h: 160"><h2>sf-papyrus-ref</h2><p><code>lookup</code> answers, in about a tenth of a second, &quot;does this Papyrus function exist, on which script, and is it safe on Xbox?&quot; Exit 0 means found and exit 1 means not found, with near matches.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref lookup Debug.Notification --no-local</code></pre></div><p><code>check</code> reads your <code>.psc</code> or <code>.pex</code> files and reports BetaOnly calls (error), DebugOnly calls (warning, or error with <code>--creations</code>) and latent calls inside <code>While</code> loops (warning). Exit 0 means no errors (warnings are allowed), and exit 1 means at least one error. With <code>--creations</code>, <code>Debug.Trace</code>, <code>Debug.Notification</code> and <code>Debug.MessageBox</code> are warnings, because consoles ignore them, and any other DebugOnly call, such as <code>Debug.QuitGame</code>, is an error. You don&#x27;t need <code>--allow</code> for the usual debug-switch pattern. Quest functions such as <code>Quest.SetStage</code> and the events of <code>ReferenceAlias</code> are on the shipped list, and <code>lookup</code> says &quot;The official wiki has no page for this name&quot; for them.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref check Scripts --creations</code></pre></div><p><code>build-local</code> reads the CK&#x27;s scripts on your own PC once, and later lookups give exact signatures.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref build-local</code></pre></div><p><code>html</code> builds a browsable website of the CK&#x27;s scripts, about 1,700 of them, in about ten seconds. It is for you only.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-papyrus-ref html --out &lt;folder&gt;</code></pre></div><p><code>mcp</code> starts a read-only MCP server, which lets an AI agent look names up instead of inventing them. In Claude Code:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>claude mcp add sf-papyrus-ref -- python -I &lt;folder&gt;\sf_papyrus_ref.py mcp --quiet</code></pre></div></section>
+<section class="cat" id="sf-pex-tools" style="--h: 265"><h2>sf-pex-tools</h2><p><code>pex_compare.py compare</code> tells you whether two compiled scripts do the same thing even when their bytes differ. Use it to see whether a recompile changed anything. Each side can be a <code>.ba2</code>, a folder or a <code>.pex</code>.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I pex_compare.py compare &lt;A&gt; &lt;B&gt;</code></pre></div><p><code>ba2_extract.py</code> lists, extracts and compares the files in BA2 archives.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I ba2_extract.py list &lt;archive&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I ba2_extract.py extract &lt;archive&gt; &lt;outdir&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I ba2_extract.py diff &lt;A&gt; &lt;B&gt;</code></pre></div><p>A rebuilt script always shows as changed in <code>ba2_extract.py diff</code>, so use <code>pex_compare.py</code> for scripts.</p><p>To see which archive holds a file, and which copy the game uses, use sf-mod-check&#x27;s <code>ba2 find</code> (0.27.0, released 2026-11-27). It searches every loaded archive and loose folder at once, not one archive at a time. Give a file name or a pattern, where <code>*</code> matches any characters. It lists each copy in the game&#x27;s order and marks the winner with <code>&lt;- wins</code>: a loose file beats every archive, and a later archive beats an earlier one. Add <code>--archives &lt;folder&gt;</code> to search archives that aren&#x27;t loaded.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check ba2 find &quot;textures\mymod\*&quot;</code></pre></div><p>When a file is both loose and in a loaded archive, and your INI files don&#x27;t set <code>bInvalidateOlderFiles=1</code> and <code>sResourceDataDirsFinal=</code>, a note says the game may use the archived copy instead. A plugin that didn&#x27;t load has its archives left out, and the output says so.</p></section>
+<section class="cat" id="sf-cut-check" style="--h: 190"><h2>sf-cut-check</h2><p>On your own plugin, <code>scan --plugin</code> reports the records it adds but nothing uses. The first run scans the official files and saves the result, and later runs take seconds. It ends with a <code>RESULT:</code> line.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-cut-check scan --plugin MyMod.esm</code></pre></div><p><code>why</code> shows the chain of records behind one verdict. Give every record in one call, because it reads all plugins on every run.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-cut-check why &lt;FormID:Plugin.esm or EditorID&gt;</code></pre></div><p>Orphaned and Unreferenced mean &quot;nothing in the plugins uses it&quot;. They are not proof that a record is dead.</p></section>
+<section class="cat" id="buildkit" style="--h: 320"><h2>BuildKit</h2><p>BuildKit is the C# library under sf-mod-build. A code builder uses these parts.</p><div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>GameData</code></td><td>Opens masters from the Data folder, and extra folders searched first. <code>Get&lt;T&gt;(editorId)</code> finds a record.</td></tr><tr><td><code>Plugin.New</code></td><td>Starts a plugin, as light, medium or full, with author and description.</td></tr><tr><td><code>PluginWriter.Write</code></td><td>Writes the plugin, then runs the <code>sf-mod-check gap</code> check if it finds the tool.</td></tr><tr><td><code>IdLock.Apply</code></td><td>Keeps FormIDs stable between builds, in <code>ids.lock.json</code>.</td></tr><tr><td><code>GameplayOptions.Debug</code></td><td>Makes the &quot;Show Debug Messages (PC only)&quot; option.</td></tr><tr><td><code>Messages.Hud</code>, <code>Messages.Box</code></td><td>On-screen text that works on Xbox and PlayStation.</td></tr><tr><td><code>Effects</code>, <code>Quests.New</code>, <code>DialogTopics</code>, <code>Localized</code></td><td>Effects, a quest shell, dialogue subtype names, and localized text.</td></tr><tr><td><code>Quests.Basic</code>, <code>Stage</code>, <code>Objective</code>, <code>ForcedAlias</code>, <code>FindAlias</code>, <code>CreatedAlias</code>, <code>LocationAlias</code>, <code>Scene</code>, <code>Fragments</code></td><td>Since version 0.6.0: a working quest in the Creation Kit&#x27;s layout, with stages, objectives, four kinds of alias, a simple two-actor scene and the stage fragment script. See <a href="m4-quest-mod.html">Build a quest mod</a>.</td></tr></tbody></table></div><p>BuildKit works only with Mutagen 0.54.4, which must be the only Mutagen version in your project. It doesn&#x27;t compile Papyrus, pack BA2 archives or make zips. sf-mod-build does that.</p></section>
+<section class="cat" id="starfieldvoicetool" style="--h: 100"><h2>StarfieldVoiceTool</h2><p>StarfieldVoiceTool lists the voiced lines in Starfield and your installed mods, lets you search the text and save a line as a <code>.wav</code>. Start <code>StarfieldVT.exe</code> for the window. For bulk exports use <code>starfieldvt-export</code>, and run it with <code>--list</code> first, which is a dry run that writes nothing.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>starfieldvt-export voices --out &lt;folder&gt; --plugin Starfield.esm --search &quot;text&quot; --list</code></pre></div><p>Close the window before a <code>voices</code> run that needs the search index. Exported audio is the game&#x27;s or the mod&#x27;s content, so share it only as its license allows.</p></section>
+<section class="cat" id="reading-the-results" style="--h: 240"><h2>Reading the results</h2><ul><li><strong>sf-papyrus-ref <code>check</code>.</strong> Treat <code>[name only]</code> findings as less certain. Run <code>build-local</code> for exact matches. The Papyrus compiler is the final judge.</li><li><strong>sf-pex-tools.</strong> Output is <code>same</code>, <code>DIFFERENT</code> (with a diff), <code>ONLY IN first</code> or <code>second</code>, <code>UNREADABLE</code> or <code>DUPLICATE</code>. <code>pex_compare.py</code> exits 0 when all are equivalent, 1 for differences, and 2 when unreadable.</li><li><strong>sf-cut-check.</strong> Exit 1 means <code>scan --plugin</code> found Orphaned or Unreferenced records, or <code>why</code> found no record. Exit 2 means it could not run.</li><li><strong>starfieldvt-export.</strong> Exit 0 is all written or kept. Exit 1 is some failures. Exit 4 means the window holds the search index.</li></ul></section>
+<section class="cat" id="when-pmt-isnt-enough" style="--h: 295"><h2>When PMT isn&#x27;t enough</h2><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>Never share the <code>html</code> site, the local cache or extracted game files. They hold Bethesda&#x27;s script text and files from your own install. Keep them out of repositories, releases and messages.</p></div><div class="callout c-limit" role="note"><div class="ct">By design</div><p>sf-papyrus-ref doesn&#x27;t cover Starfield Script Extender (SFSE) functions, and no PMT tool decompiles scripts. Champollion does. See the <a href="../appendix/tools.html">other free tools</a>.</p></div><div class="callout c-limit" role="note"><div class="ct">By design</div><p>StarfieldVoiceTool only browses and exports existing lines. It can&#x27;t create, record or add voice lines to a mod. That is Creation Kit work, plus your own recordings.</p></div></section>
+<section class="cat" id="for-ck-and-xedit-authors" style="--h: 215"><h2>For CK and xEdit authors</h2><p>Use <code>lookup</code> and <code>check</code> while you write scripts in the CK, <code>pex_compare.py</code> to see whether a recompile changed anything, and <code>sf-cut-check scan --plugin</code> to find records you added and never used.</p></section>
+<section class="cat" id="for-code-builders" style="--h: 160"><h2>For code builders</h2><p>All of the above, plus BuildKit. Look up every Papyrus name with sf-papyrus-ref before you write it, keep the Mutagen pin, and run <code>sf-cut-check scan --plugin</code> on each build.</p></section>
+
+<p class="mirror-end"><a class="mirror" href="../ai/m7-more-modders.html">Do this with an agent</a></p>
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
 </div>
-<script src="../assets/site.js"></script>
+<script>
+// Copy buttons on the command blocks.
+(function () {
+  [].forEach.call(document.querySelectorAll('.cmd .copy'), function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.cmd').querySelector('pre').innerText;
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  });
+})();
+</script>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+</script>
 </body>
 </html>

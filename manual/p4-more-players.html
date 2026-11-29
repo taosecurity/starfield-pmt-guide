@@ -6,53 +6,456 @@
 <title>Saves, bug reports and patch day | PMT guide</title>
 <meta name="description" content="This page covers five jobs for players.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/p4-more-players.html">
-<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. What's new (section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. What's new -------------------------------------------------------------------------
+   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* PMT guide: the rules this guide adds on top of the house style (colored chips, commands, callouts, tables, flows). */
+:root {
+  --prop-bg:#efe7f8; --prop-fg:#5b2a8c; --pub-bg:#e3eefc; --pub-fg:#1d4f9c;
+  --fork-bg:#fdf0dc; --fork-fg:#8a4b00; --priv-bg:#fbe8ec; --priv-fg:#9a2c45;
+  --new-bg:#e0f3ea; --new-fg:#17694b; --cl-bg:#eceef3; --cl-fg:#4a5265;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; } }
+:root[data-theme="dark"] {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+
+/* menu: the page list. The page you are on is marked with a.cur, and a page not built yet is plain text. */
+.toc a.cur { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc li.soon span { display: block; padding: 6px 10px; font-size: 14px; line-height: 1.3; opacity: .5; font-family: var(--body); color: var(--side-text); }
+
+/* header */
+header p { margin: 0; }
+.titlebar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.titlebar h1 { flex: 1 1 18rem; min-width: 0; }
+a.mirror { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: var(--pub-bg); color: var(--pub-fg); }
+a.mirror:hover { text-decoration: underline; }
+.mirror-end { margin: 0; }
+.draftbar { color: var(--fork-fg) !important; background: var(--fork-bg); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+mark.unv { background: #ffe14d; color: #3a2a00; padding: 0 3px; border-radius: 3px; font-weight: 700; outline: 2px solid #c88f00; }
+
+/* body text: explainer panels and the plain text before the first panel */
+.lead { display: grid; gap: 12px; min-width: 0; }
+.lead > p, section.cat > p { margin: 0; }
+section.cat h3, .lead > h3 { margin: 8px 0 0; font-size: 16.5px; scroll-margin-top: 16px; }
+section.cat ol, .lead ul, .lead ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat li > ul, section.cat li > ol { margin-top: 6px; }
+section.news li { overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .86em; background: var(--panel2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--panel2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inherit; }
+.ct { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* command blocks */
+.cmd { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0; }
+.cmdh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; background: var(--cl-bg); border-bottom: 1px solid var(--line); }
+.cmdh .lab { font: 700 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--cl-fg); }
+.cmd-ps .cmdh { background: var(--pub-bg); } .cmd-ps .lab { color: var(--pub-fg); }
+.cmd-ask .cmdh { background: var(--new-bg); } .cmd-ask .lab { color: var(--new-fg); }
+.cmd pre { border-radius: 0; background: var(--panel2) !important; }
+button.copy { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { border-color: var(--accent); outline: none; }
+pre.out { border: 1px dashed var(--line); }
+
+/* data tables keep plain frames */
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+
+/* callouts */
+.callout { border: 1px solid var(--line); border-left: 5px solid var(--cl-fg); border-radius: 8px; background: var(--surface); padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.callout p { margin: 0; }
+.callout .ct { color: var(--cl-fg); }
+.callout .more { font-size: 13px; }
+.c-note { border-left-color: var(--pub-fg); } .c-note .ct { color: var(--pub-fg); }
+.c-warning { border-left-color: var(--priv-fg); background: var(--priv-bg); } .c-warning .ct { color: var(--priv-fg); }
+.c-gap { border-left-color: var(--fork-fg); background: var(--fork-bg); } .c-gap .ct { color: var(--fork-fg); }
+.c-limit { border-left-color: var(--prop-fg); background: var(--prop-bg); } .c-limit .ct { color: var(--prop-fg); }
+
+/* step flows */
+section.cat ol.flow, ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; }
+ol.flow li { position: relative; flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+ol.flow li .n { font: 700 12px var(--mono); color: var(--accent); }
+ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 18px; height: 18px; margin-top: -9px; background: var(--muted);
+  clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
+
+@media (max-width: 860px) {
+  ol.flow { flex-direction: column; gap: 26px; }
+  ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="rail" aria-label="Guide pages">
-    <details class="rail-d" open>
-      <summary>Menu</summary>
-      <div class="rail-inner">
-<ul><li><a href="#top">Top</a></li></ul>
-<p class="grp">Home</p><ul style="--h:215"><li><a class="edge" href="../index.html">Home</a></li></ul>
-<p class="grp">Getting started</p><ul style="--h:25"><li><a class="edge" href="../start.html">Getting started</a></li></ul>
-<p class="grp">Part 1: Manual</p><ul style="--h:160"><li><a class="edge" href="index.html">Part 1: Manual</a></li></ul>
-<p class="grp">Part 1: For players</p><ul style="--h:265"><li><a class="edge" href="p1-load-order.html">P1. Load order</a></li><li><a class="edge" href="p2-evaluate-mod.html">P2. Evaluate a mod</a></li><li><a class="edge" href="p3-conflicts-patch.html">P3. Conflicts and patch</a></li><li><a class="edge cur" aria-current="page" href="p4-more-players.html">P4. Saves and bug reports</a></li><li><a class="edge" href="p5-compare.html">P5. Compare</a></li></ul>
-<p class="grp">Part 1: For modders</p><ul style="--h:35"><li><a class="edge" href="m1-fix-mod.html">M1. Fix a mod</a></li><li><a class="edge" href="m2-extend-mod.html">M2. Extend a mod</a></li><li><a class="edge" href="m3-mechanics-mod.html">M3. Mechanics mod</a></li><li><a class="edge" href="m4-quest-mod.html">M4. Quest mod</a></li><li><a class="edge" href="m5-test-debug.html">M5. Test and debug</a></li><li><a class="edge" href="m6-release.html">M6. Release</a></li><li><a class="edge" href="m7-more-modders.html">M7. More tools</a></li></ul>
-<p class="grp">Part 2: AI-assisted</p><ul style="--h:190"><li><a class="edge" href="../ai/index.html">Part 2: AI-assisted</a></li><li><a class="edge" href="../ai/setup.html">Set up an agent</a></li></ul>
-<p class="grp">Part 2: For players</p><ul style="--h:320"><li><a class="edge" href="../ai/p1-load-order.html">P1. Load order</a></li><li><a class="edge" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li><li><a class="edge" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li><li><a class="edge" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li><li><a class="edge" href="../ai/p5-compare.html">P5. Compare</a></li></ul>
-<p class="grp">Part 2: For modders</p><ul style="--h:80"><li><a class="edge" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li><li><a class="edge" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li><li><a class="edge" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li><li><a class="edge" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li><li><a class="edge" href="../ai/m5-test-debug.html">M5. Test and debug</a></li><li><a class="edge" href="../ai/m6-release.html">M6. Release</a></li><li><a class="edge" href="../ai/m7-more-modders.html">M7. More tools</a></li></ul>
-<p class="grp">Appendix</p><ul style="--h:215"><li><a class="edge" href="../appendix/tools.html">Other free tools</a></li><li><a class="edge" href="../appendix/guardrails.html">Guardrails</a></li><li><a class="edge" href="../appendix/glossary.html">Glossary</a></li><li><a class="edge" href="../appendix/report-problem.html">Report a problem</a></li></ul>
-      </div>
-    </details>
-  </nav>
-  <main>
-    <div class="col">
-      <header class="intro" id="top">
-        <p class="eyebrow">Part 1: For players</p>
-        <div class="titlebar"><h1>Saves, bug reports and patch day</h1><a class="mirror" href="../ai/p4-more-players.html">Do this with an agent</a></div>
-        <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
-        <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
-        
-        <aside class="summary" aria-label="Summary"><div class="ct">Summary</div><p>This page covers five jobs for players. You can check a save against your mods, collect logs for a good bug report, check your Starfield Script Extender plugins and see which Creations changed after a game update, look up voice lines and game data, and get the load order a save needs. The tools only read and report, so keeping backups and reading files before you share them stay your job.</p></aside>
-        <nav class="toc" aria-label="On this page"><div class="ct">On this page</div><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#steps">Steps</a></li><li><a href="#example">Example</a></li><li><a href="#reading-the-results">Reading the results</a></li><li><a href="#when-pmt-isnt-enough">When PMT isn&#x27;t enough</a></li></ul></nav>
-      </header>
+<div class="layout">
+<nav class="toc" aria-label="Guide pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge" style="--h: 215" href="#what-you-need">What you need</a></li>
+<li><a class="sec edge" style="--h: 160" href="#steps">Steps</a></li>
+<li><a class="sec edge" style="--h: 265" href="#example">Example</a></li>
+<li><a class="sec edge" style="--h: 190" href="#reading-the-results">Reading the results</a></li>
+<li><a class="sec edge" style="--h: 320" href="#when-pmt-isnt-enough">When PMT isn&#x27;t enough</a></li>
+<li class="grp">Home</li>
+<li><a class="edge" style="--h: 215" href="../index.html">Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge" style="--h: 160" href="../start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge" style="--h: 265" href="index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge" style="--h: 190" href="p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 190" href="p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 190" href="p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge cur" style="--h: 190" aria-current="page" href="p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 190" href="p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge" style="--h: 320" href="m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 320" href="m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 320" href="m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 320" href="m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 320" href="m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 320" href="m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 320" href="m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge" style="--h: 100" href="../ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge" style="--h: 100" href="../ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge" style="--h: 240" href="../ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge" style="--h: 295" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge" style="--h: 175" href="../appendix/tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/guardrails.html">Guardrails</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/glossary.html">Glossary</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Part 1: For players &middot; 5 sections &middot; page built 2026-11-29 19:06 UTC</p>
+  <div class="titlebar"><h1>Saves, bug reports and patch day</h1><a class="mirror" href="../ai/p4-more-players.html">Do this with an agent</a></div>
+  <p class="lede">This page covers five jobs for players. You can check a save against your mods, collect logs for a good bug report, check your Starfield Script Extender plugins and see which Creations changed after a game update, look up voice lines and game data, and get the load order a save needs.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+  
+</header>
 
-<section class="s cat" id="what-you-need" style="--h:215"><h2>What you need</h2><ul><li><strong>The tools for the job you choose</strong>, installed as in <a href="../start.html">Getting started</a>: sf-save-health 0.7.4 and sf-save-reader 0.1.3 for saves, sf-log-collector 2.1.0 and papyrus-log-check 0.4.4 for bug reports, sf-patch-day 0.5.3 for patch day, StarfieldVoiceTool 0.10.0 for voice lines, and sf-load-order 0.4.0 with sf-save-reader for the load order a save needs.</li><li><strong>Your setup.</strong> Steam saves are in <code>Documents\My Games\Starfield\Saves</code>. Game Pass saves live in an Xbox container, and you must export them to <code>.sfs</code> files first (see the limit note below). Vortex works as it is. Under Mod Organizer 2 (MO2), run the save tools from MO2 as an executable, or every mod looks missing.</li><li><strong>Backups.</strong> Copy your saves to a safe folder before you test anything with them.</li></ul></section>
-<section class="s cat" id="steps" style="--h:25"><h2>Steps</h2><h3 id="part-1-check-a-save">Part 1: Check a save</h3><p><code>check</code> compares one save with the mods installed now. Give it your Plugins.txt so it can also check the load order.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health check &quot;&lt;save.sfs&gt;&quot; --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot;</code></pre></div><p>To see what a mod did to a save, make two manual saves, one before and one after the change, then compare them. <code>solo</code> reports only what changed. It refuses an exit save, the same save twice, saves from two different characters, or an &quot;after&quot; save older than the &quot;before&quot; save, and then exits 3.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health solo --before &quot;&lt;before.sfs&gt;&quot; --after &quot;&lt;after.sfs&gt;&quot;</code></pre></div><p>To see what a save still remembers about a mod you removed, list the quests. The <code>--data</code> option makes it warn about quests whose plugin is gone, and <code>--details</code> lists each quest&#x27;s stages and objectives.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-reader quests &quot;&lt;save.sfs&gt;&quot; --data --details</code></pre></div><p>Before you share any output, add <code>--redact</code>. It hides your character name, Windows user name, computer name and profile folder. Plugin names, form IDs and quest names stay.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health check &quot;&lt;save.sfs&gt;&quot; --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot; --redact</code></pre></div><h3 id="part-2-make-a-good-bug-report">Part 2: Make a good bug report</h3><p>First turn on Papyrus logging. In <code>Documents\My Games\Starfield\StarfieldCustom.ini</code>, add these lines, then restart the game:</p><pre class="out"><code>[Papyrus]
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> A Vortex test corrected the advice on applying a save&#x27;s load order. Load Order Import in Vortex sets the order exactly and skips a plugin that isn&#x27;t installed without any message, so check the &quot;What you need&quot; list first.</li><li><strong>2026-11-29.</strong> The page teaches sf-load-order 0.4.0&#x27;s new commands <code>keep</code>, <code>match-saves</code> and <code>from-save</code>, which help when you have a save but not the load order that went with it.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+
+<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>The tools for the job you choose</strong>, installed as in <a href="../start.html">Getting started</a>: sf-save-health 0.7.4 and sf-save-reader 0.1.3 for saves, sf-log-collector 2.1.0 and papyrus-log-check 0.4.4 for bug reports, sf-patch-day 0.5.3 for patch day, StarfieldVoiceTool 0.10.0 for voice lines, and sf-load-order 0.4.0 with sf-save-reader for the load order a save needs.</li><li><strong>Your setup.</strong> Steam saves are in <code>Documents\My Games\Starfield\Saves</code>. Game Pass saves live in an Xbox container, and you must export them to <code>.sfs</code> files first (see the limit note below). Vortex works as it is. Under Mod Organizer 2 (MO2), run the save tools from MO2 as an executable, or every mod looks missing.</li><li><strong>Backups.</strong> Copy your saves to a safe folder before you test anything with them.</li></ul></section>
+<section class="cat" id="steps" style="--h: 160"><h2>Steps</h2><h3 id="part-1-check-a-save">Part 1: Check a save</h3><p><code>check</code> compares one save with the mods installed now. Give it your Plugins.txt so it can also check the load order.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health check &quot;&lt;save.sfs&gt;&quot; --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot;</code></pre></div><p>To see what a mod did to a save, make two manual saves, one before and one after the change, then compare them. <code>solo</code> reports only what changed. It refuses an exit save, the same save twice, saves from two different characters, or an &quot;after&quot; save older than the &quot;before&quot; save, and then exits 3.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health solo --before &quot;&lt;before.sfs&gt;&quot; --after &quot;&lt;after.sfs&gt;&quot;</code></pre></div><p>To see what a save still remembers about a mod you removed, list the quests. The <code>--data</code> option makes it warn about quests whose plugin is gone, and <code>--details</code> lists each quest&#x27;s stages and objectives.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-reader quests &quot;&lt;save.sfs&gt;&quot; --data --details</code></pre></div><p>Before you share any output, add <code>--redact</code>. It hides your character name, Windows user name, computer name and profile folder. Plugin names, form IDs and quest names stay.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health check &quot;&lt;save.sfs&gt;&quot; --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot; --redact</code></pre></div><h3 id="part-2-make-a-good-bug-report">Part 2: Make a good bug report</h3><p>First turn on Papyrus logging. In <code>Documents\My Games\Starfield\StarfieldCustom.ini</code>, add these lines, then restart the game:</p><pre class="out"><code>[Papyrus]
 bEnableLogging=1
 bEnableTrace=1
 bLoadDebugInformation=1</code></pre><p>Play until the problem happens, then quit the game. Run the collector by double-clicking <code>Collect-StarfieldTestLogs.cmd</code>, or from PowerShell:</p><div class="cmd cmd-ps"><div class="cmdh"><span class="lab">PowerShell</span><button class="copy" type="button" aria-label="Copy this PowerShell block">Copy</button></div><pre><code>powershell -ExecutionPolicy Bypass -File .\Collect-StarfieldTestLogs.ps1 -Note &quot;short description&quot;</code></pre></div><p>It writes one zip into <code>Documents\StarfieldLogs</code>. To include a before and after pair of your two newest manual saves, add <code>-SavePair</code>. To hide your Windows user name, computer name, user folder and Steam account number in the copied text files before you send the zip, add <code>-Redact</code>. Saves, screenshots and file names are left as they are.</p><div class="cmd cmd-ps"><div class="cmdh"><span class="lab">PowerShell</span><button class="copy" type="button" aria-label="Copy this PowerShell block">Copy</button></div><pre><code>powershell -ExecutionPolicy Bypass -File .\Collect-StarfieldTestLogs.ps1 -Note &quot;short description&quot; -Redact</code></pre></div><p>Now read the zip with papyrus-log-check and its three starter rule files, which explain the game&#x27;s common Papyrus error lines.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I papyrus_log_check.py &quot;&lt;StarfieldLogs zip&gt;&quot; --rules rules\papyrus-runtime-errors.logrules.json --rules rules\papyrus-scripts-and-properties.logrules.json --rules rules\papyrus-saves-and-load.logrules.json</code></pre></div><p>Finally, open the zip and look inside before you post it anywhere. Without <code>-Redact</code>, the files can hold your Windows user name and computer name.</p><h3 id="part-3-patch-day">Part 3: Patch day</h3><p>After a game or Starfield Script Extender (SFSE) update, ask which of your SFSE plugin DLLs still load.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>.\sf-patch-day.cmd dlls</code></pre></div><p>It gives each DLL a verdict: WORKS, NEEDS ADDRESS LIBRARY, MAY FAIL, NEEDS NEWER SFSE, LOCKED, NOT AN SFSE PLUGIN or UNREADABLE. It also shows the game version, the SFSE version for it and the Address Library file. For each SFSE plugin it also prints a <code>framework</code> line that says whether the plugin was built on CommonLibSF (a large C++ library for Starfield plugins), on plain SFSE, or &quot;can&#x27;t tell&quot;, with the evidence that decided it. It reads the DLL&#x27;s bytes and never loads or runs the DLL. The framework line came in sf-patch-day version 0.3.0 and didn&#x27;t change the verdicts or exit codes. You can give it a zip (a download you haven&#x27;t installed yet) or a folder instead.</p><p>If you use Creations, ask which ones changed. Since sf-patch-day version 0.4.0, <code>creations</code> compares the game&#x27;s list of your installed Creations (<code>ContentCatalog.txt</code>) with a copy it saved on an earlier run, and names every Creation that was added, removed or updated: its version, title, files, size or achievement setting. The first run only saves the copy, so run it once now and again after the next update.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>.\sf-patch-day.cmd creations</code></pre></div><p>The result line reads <code>RESULT: CHANGES: 1 added, 0 removed, 1 updated...</code> when something changed. Test those Creations before you play. The saved copy stays as it is until you add <code>--save</code>, which makes the current list the new starting point. The game&#x27;s file is only read, and changes to its <code>Timestamp</code> field are counted but not listed, because the game rewrites it when you load a save.</p><p>If you build a mod, <code>drift</code> tells you whether an update changed what your mod relies on. <a href="m6-release.html">Release a mod</a> covers it.</p><h3 id="part-4-look-things-up">Part 4: Look things up</h3><p>StarfieldVoiceTool lists every voiced line in Starfield and your mods. Open the window:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>StarfieldVT.exe</code></pre></div><p>For bulk exports, always list first. <code>--list</code> writes nothing and shows what would be exported.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>starfieldvt-export voices --out voice-out --search &quot;captain&quot; --list</code></pre></div><p>To see what is in a cell, or which mod put an object there, use <code>cell</code> (sf-mod-check 0.27.0, released 2026-11-27). It lists each placed object with its base record, position, flags, the plugin that placed it and the plugins that changed it later. Give a cell&#x27;s EditorID (or its FormKey or FormID; with <code>--plugin</code>, use the EditorID or FormKey), or <code>--ref</code> and an object&#x27;s FormID to see the cell that holds it, or <code>--near</code> with a worldspace, a position and a radius to see what stands near a spot. It only reads.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check cell &lt;cell&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check cell --ref &lt;FormID&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check cell --near &lt;worldspace&gt; &lt;x&gt; &lt;y&gt; &lt;radius&gt;</code></pre></div><p>These public sites are good references:</p><ul><li><a href="https://taosecurity.github.io/starfield-console-commands/" target="_blank" rel="noopener">Console commands</a></li><li><a href="https://taosecurity.github.io/starfield-item-ids/" target="_blank" rel="noopener">Item IDs</a></li><li><a href="https://taosecurity.github.io/starfield-record-types/" target="_blank" rel="noopener">Record types</a></li><li><a href="https://taosecurity.github.io/starfield-locations/" target="_blank" rel="noopener">Locations</a></li><li><a href="https://taosecurity.github.io/starfield-game-settings/" target="_blank" rel="noopener">Game settings</a></li><li><a href="https://taosecurity.github.io/starfield-globals-quests/" target="_blank" rel="noopener">Globals and quests</a></li><li><a href="https://taosecurity.github.io/starfield-load-order-facts/" target="_blank" rel="noopener">Load order facts</a></li></ul><h3 id="part-5-get-the-load-order-a-save-needs">Part 5: Get the load order a save needs</h3><p>A save remembers which plugins it was made with, but not the order they loaded in, and not which mods hold them. If you lost the load order that went with a save, or you want to know which of your saved orders a save belongs to, sf-load-order 0.4.0 (version 0.4.0 and later) has three commands for it: <code>keep</code>, <code>match-saves</code> and <code>from-save</code>. They write only to the folders you name, and they never change a save, the game, Vortex or MO2. <code>match-saves</code> and <code>from-save</code> also need sf-save-reader 0.1.3, which reads the save for them. Put its folder on your PATH, or give its path with <code>--sf-save-reader</code>.</p><p>Your saves are in <code>Documents\My Games\Starfield\Saves</code> (Game Pass players must export them to <code>.sfs</code> files first, as the setup note at the top of this page says). Make a copy of a save before you use it, as for any other tool on this page. The examples below use made-up folders, <code>C:\Example\orders</code> for your saved load orders and <code>C:\Example\saves</code> for a save, so change them to your own.</p><ol><li><strong>Keep your load orders.</strong> An order file is any saved copy of a load order: a copy of the game&#x27;s <code>Plugins.txt</code>, a Vortex load order file (for example the <code>-loadorder-backup-</code> file of Vortex&#x27;s Modlist Backup extension), an MO2 profile&#x27;s <code>plugins.txt</code> that you copied into the folder (give the copy a name with a stamp, such as <code>mo2-plugins-20260301-181500.txt</code>, or the tool uses the file&#x27;s modified time, which is the day you copied it), or a log collector zip (<code>StarfieldLogs-*.zip</code>) from an earlier test. Put the ones you still have in one folder. From now on, run <code>keep</code> now and then, best before each play session, so the folder grows. It copies the game&#x27;s live <code>Plugins.txt</code> into the folder with a dated name, skips a copy that is the same as the newest one, and never overwrites or deletes anything.</li></ol><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>.\sf-load-order.cmd keep --orders &quot;C:\Example\orders&quot;</code></pre></div><ol><li><strong>See whether a saved order fits the save.</strong> <code>match-saves</code> scores every order file against the save with two numbers. The set % is the share of plugins that the save and the file have in common, and the order % is the share of plugin pairs that are in the same order. A best match with 100% and 100% is the order the save was made with, so you can use that file as it is. A best match a little under 100% in order % can still be right: the tool puts files in load order by file name only, so a <code>.esp</code> plugin that has the master flag can pull the order % down. A file made after the save is listed too and marked &quot;after the save&quot;.</li></ol><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>.\sf-load-order.cmd match-saves &quot;C:\Example\saves&quot; --orders &quot;C:\Example\orders&quot;</code></pre></div><ol><li><strong>Make an order from the save when no file fits well.</strong> <code>from-save</code> turns the save&#x27;s plugin list into a load order. The save keeps three lists (full, medium and light plugins) in order, and the tool estimates how they mix, with each order file casting a vote. Give <code>--data</code> too, with the game&#x27;s Data folder. Without it, the tool can&#x27;t read the plugins&#x27; masters, and the game may reorder a plugin whose master loads later. With it, the tool also checks which plugins are installed. <code>--format both</code> writes a <code>plugins.txt</code> and a Vortex load order file, and it is the default, so you can leave it out.</li></ol><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>.\sf-load-order.cmd from-save &quot;C:\Example\saves\Quicksave0.sfs&quot; --orders &quot;C:\Example\orders&quot; --data &quot;&lt;Data folder&gt;&quot; --format both</code></pre></div><p>It writes <code>plugins.txt</code>, <code>vortex-loadorder-from-save.json</code> and <code>from-save-report.txt</code> into <code>sf-load-order-from-save</code>, a folder kept apart from the main check&#x27;s report folder. Keep <code>--out</code> outside your orders folder, or <code>from-save</code> stops with exit 2, because later runs would read its estimate back as a saved order. If you use Vortex, add <code>--vortex-profile &quot;&lt;profile name&gt;&quot;</code> (and <code>--vortex-exports</code> when your Modlist Backup exports aren&#x27;t in the default folder) to also learn which installed Vortex mod holds each plugin that isn&#x27;t in the Data folder.</p><ol><li><strong>Read the report before you apply anything.</strong> Start with the &quot;What you need&quot; list at its end. It marks each plugin as installed, as a Creation (with its name: get it from the Creations menu in the game), or not found, or &quot;not checked&quot; for every plugin when you left out <code>--data</code>. If sf-save-reader warns that the save&#x27;s plugin list may be incomplete, the tool shows the warning, so take it seriously. Install what is missing first.</li><li><strong>Apply the file.</strong> Close the game and back up your <code>Plugins.txt</code> first. Then either copy the new <code>plugins.txt</code> over <code>%LOCALAPPDATA%\Starfield\Plugins.txt</code>, or in Vortex open the Load Order page and use Load Order… → Load Order Import with <code>vortex-loadorder-from-save.json</code>. The import sets the order exactly and also turns plugins on or off to match the file.</li></ol><p>The report also says how sure the tool is about each place. A place marked official, exact or masters is fixed by the save and the game&#x27;s own rules. A place marked votes comes from your order files. The other places are weaker. In one, the tool chose a place only to break a tie, and in another it had no order file to go by at all. The report&#x27;s &quot;How sure each place is&quot; list and its result line use different words for these weaker places, so look at the counts rather than one word. Treat any of them as a guess that you check in the game.</p><p>The limits to know:</p><ul><li><strong>A guess can be wrong.</strong> The save doesn&#x27;t hold the order of the three lists together, so a plugin that no order file has ever seen is placed by an estimate.</li><li><strong>Plugins that were turned off aren&#x27;t in a save.</strong> The save also doesn&#x27;t hold the mods or their files, so &quot;What you need&quot; can name a plugin but not always the mod that holds it.</li><li><strong>Vortex imports only what it has installed.</strong> The tool&#x27;s README says the Load Order page leaves out the plugins Vortex doesn&#x27;t have. We tested it: Vortex skips a plugin it doesn&#x27;t have without any message, so check &quot;What you need&quot; first, install what it lists, and import again.</li><li><strong>Big saves are slow.</strong> The save reader reads the whole save, so <code>match-saves</code> on a folder of many late-game saves takes a while and needs about 2 GB of memory for a moment on each big save.</li></ul></section>
-<section class="s cat" id="example" style="--h:160"><h2>Example</h2><p>You remove a mod and wonder whether your save still depends on it. Make a manual save before you remove it and another after you remove it and load the game once. Then run <code>sf-save-health solo --before ... --after ...</code>. The report lists only what changed between the two saves.</p></section>
-<section class="s cat" id="reading-the-results" style="--h:265"><h2>Reading the results</h2><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Exit codes</th></tr></thead><tbody><tr><td>sf-save-health</td><td>0 healthy. 1 warnings or notes only. 2 at least one problem. 3 could not check.</td></tr><tr><td>sf-save-reader</td><td>0 done. 1 done with warnings. 2 usage error. 3 error (unreadable, not a save, unsupported version).</td></tr><tr><td>sf-load-order <code>keep</code>, <code>from-save</code></td><td>0 it finished (for <code>from-save</code>, even when the report lists weaker places). 2 it couldn&#x27;t run, for example a save that sf-save-reader can&#x27;t read in <code>from-save</code>.</td></tr><tr><td>sf-load-order <code>match-saves</code></td><td>An unreadable save is listed with its reason and the run goes on.</td></tr><tr><td>sf-log-collector</td><td>0 zip made. 1 the game was running and you declined. 2 error, nothing zipped.</td></tr><tr><td>papyrus-log-check</td><td>0 no rule failed. 1 at least one FAIL. 2 bad arguments or unreadable input.</td></tr><tr><td>sf-patch-day dlls</td><td>0 all work. 1 some need Address Library, may fail, need a newer SFSE, or SFSE is missing. 2 some are locked, or the install is Game Pass. 3 could not read.</td></tr><tr><td>sf-patch-day creations</td><td>0 no changes, or a first copy saved. 1 Creations were added, removed or updated. 3 could not check.</td></tr><tr><td>starfieldvt-export</td><td>0 done. 1 some failed. 2 bad command line. 3 no Data folder. 4 could not run (close the window).</td></tr></tbody></table></div><ul><li><strong>Exit 2 from sf-save-health is normal after you remove a mod.</strong> It means problems were found, not that the tool failed. Only 3 means the check did not run.</li><li><strong>Exit 0 does not mean a save is safe.</strong> Read the last lines of the report, which say what was not checked.</li><li><strong>Some rules are heuristics.</strong> The quest-state and save-bloat rules can raise false alarms.</li><li><strong>papyrus-log-check marks each rule</strong> PASS, FAIL or NOT SEEN. NOT SEEN usually means that feature wasn&#x27;t tested. The report is a reading aid, not a verdict.</li><li><strong>Game Pass.</strong> <code>sf-patch-day dlls</code> exits 2 and says so, because SFSE doesn&#x27;t support Game Pass.</li></ul></section>
-<section class="s cat" id="when-pmt-isnt-enough" style="--h:35"><h2>When PMT isn&#x27;t enough</h2><div class="callout c-limit" role="note"><div class="ct">By design</div><p>The save tools read only saves from Starfield 1.16.244 (save version 153). Newer saves exit 3 until the tools are updated.</p></div><div class="callout c-limit" role="note"><div class="ct">By design</div><p>Game Pass saves must be exported first with a third-party tool. The READMEs name HarukaMa&#x27;s starfield-xgp-import and Z1ni&#x27;s XGP-save-extractor.</p></div><div class="callout c-gap" role="note"><div class="ct">Not in PMT yet</div><p>Papyrus script data in saves, such as orphaned scripts and stuck stacks, isn&#x27;t checked. The report says so.</p><p class="more"><a href="../index.html#coming-next">See the Coming next list</a></p></div><div class="callout c-note" role="note"><div class="ct">Note</div><p><code>creations</code> reads only the game&#x27;s list of Creations, so it says which Creations changed, not what changed inside them, and it needs a copy saved before the update. To watch a Creation&#x27;s records, list it in a <code>drift</code> mods file (see <a href="m6-release.html">Release a mod</a>).</p></div><div class="callout c-note" role="note"><div class="ct">Note</div><p>PMT runs on a PC. For console saves, no PMT tool reads them.</p></div><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>Logs, reports and zips can hold your Windows user name, computer name and folder paths. Read them before you share them, and never share a save you haven&#x27;t redacted.</p></div></section>
+<section class="cat" id="example" style="--h: 265"><h2>Example</h2><p>You remove a mod and wonder whether your save still depends on it. Make a manual save before you remove it and another after you remove it and load the game once. Then run <code>sf-save-health solo --before ... --after ...</code>. The report lists only what changed between the two saves.</p></section>
+<section class="cat" id="reading-the-results" style="--h: 190"><h2>Reading the results</h2><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Exit codes</th></tr></thead><tbody><tr><td>sf-save-health</td><td>0 healthy. 1 warnings or notes only. 2 at least one problem. 3 could not check.</td></tr><tr><td>sf-save-reader</td><td>0 done. 1 done with warnings. 2 usage error. 3 error (unreadable, not a save, unsupported version).</td></tr><tr><td>sf-load-order <code>keep</code>, <code>from-save</code></td><td>0 it finished (for <code>from-save</code>, even when the report lists weaker places). 2 it couldn&#x27;t run, for example a save that sf-save-reader can&#x27;t read in <code>from-save</code>.</td></tr><tr><td>sf-load-order <code>match-saves</code></td><td>An unreadable save is listed with its reason and the run goes on.</td></tr><tr><td>sf-log-collector</td><td>0 zip made. 1 the game was running and you declined. 2 error, nothing zipped.</td></tr><tr><td>papyrus-log-check</td><td>0 no rule failed. 1 at least one FAIL. 2 bad arguments or unreadable input.</td></tr><tr><td>sf-patch-day dlls</td><td>0 all work. 1 some need Address Library, may fail, need a newer SFSE, or SFSE is missing. 2 some are locked, or the install is Game Pass. 3 could not read.</td></tr><tr><td>sf-patch-day creations</td><td>0 no changes, or a first copy saved. 1 Creations were added, removed or updated. 3 could not check.</td></tr><tr><td>starfieldvt-export</td><td>0 done. 1 some failed. 2 bad command line. 3 no Data folder. 4 could not run (close the window).</td></tr></tbody></table></div><ul><li><strong>Exit 2 from sf-save-health is normal after you remove a mod.</strong> It means problems were found, not that the tool failed. Only 3 means the check did not run.</li><li><strong>Exit 0 does not mean a save is safe.</strong> Read the last lines of the report, which say what was not checked.</li><li><strong>Some rules are heuristics.</strong> The quest-state and save-bloat rules can raise false alarms.</li><li><strong>papyrus-log-check marks each rule</strong> PASS, FAIL or NOT SEEN. NOT SEEN usually means that feature wasn&#x27;t tested. The report is a reading aid, not a verdict.</li><li><strong>Game Pass.</strong> <code>sf-patch-day dlls</code> exits 2 and says so, because SFSE doesn&#x27;t support Game Pass.</li></ul></section>
+<section class="cat" id="when-pmt-isnt-enough" style="--h: 320"><h2>When PMT isn&#x27;t enough</h2><div class="callout c-limit" role="note"><div class="ct">By design</div><p>The save tools read only saves from Starfield 1.16.244 (save version 153). Newer saves exit 3 until the tools are updated.</p></div><div class="callout c-limit" role="note"><div class="ct">By design</div><p>Game Pass saves must be exported first with a third-party tool. The READMEs name HarukaMa&#x27;s starfield-xgp-import and Z1ni&#x27;s XGP-save-extractor.</p></div><div class="callout c-gap" role="note"><div class="ct">Not in PMT yet</div><p>Papyrus script data in saves, such as orphaned scripts and stuck stacks, isn&#x27;t checked. The report says so.</p><p class="more"><a href="../index.html#coming-next">See the Coming next list</a></p></div><div class="callout c-note" role="note"><div class="ct">Note</div><p><code>creations</code> reads only the game&#x27;s list of Creations, so it says which Creations changed, not what changed inside them, and it needs a copy saved before the update. To watch a Creation&#x27;s records, list it in a <code>drift</code> mods file (see <a href="m6-release.html">Release a mod</a>).</p></div><div class="callout c-note" role="note"><div class="ct">Note</div><p>PMT runs on a PC. For console saves, no PMT tool reads them.</p></div><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>Logs, reports and zips can hold your Windows user name, computer name and folder paths. Read them before you share them, and never share a save you haven&#x27;t redacted.</p></div></section>
 
-      <p class="mirror-end"><a class="mirror" href="../ai/p4-more-players.html">Do this with an agent</a></p>
-      <footer>Built 2026-11-29. Source and issues: <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>. This is an unofficial guide, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</footer>
-    </div>
-  </main>
+<p class="mirror-end"><a class="mirror" href="../ai/p4-more-players.html">Do this with an agent</a></p>
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
 </div>
-<script src="../assets/site.js"></script>
+<script>
+// Copy buttons on the command blocks.
+(function () {
+  [].forEach.call(document.querySelectorAll('.cmd .copy'), function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.cmd').querySelector('pre').innerText;
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  });
+})();
+</script>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+</script>
 </body>
 </html>

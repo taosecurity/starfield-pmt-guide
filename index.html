@@ -6,52 +6,456 @@
 <title>Using Richard&#x27;s Public Modding Tools</title>
 <meta name="description" content="This guide teaches Richard&#x27;s Public Modding Tools (PMT) by task, for Starfield players and modders on PC.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/index.html">
-<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. What's new (section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. What's new -------------------------------------------------------------------------
+   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* PMT guide: the rules this guide adds on top of the house style (colored chips, commands, callouts, tables, flows). */
+:root {
+  --prop-bg:#efe7f8; --prop-fg:#5b2a8c; --pub-bg:#e3eefc; --pub-fg:#1d4f9c;
+  --fork-bg:#fdf0dc; --fork-fg:#8a4b00; --priv-bg:#fbe8ec; --priv-fg:#9a2c45;
+  --new-bg:#e0f3ea; --new-fg:#17694b; --cl-bg:#eceef3; --cl-fg:#4a5265;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; } }
+:root[data-theme="dark"] {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+
+/* menu: the page list. The page you are on is marked with a.cur, and a page not built yet is plain text. */
+.toc a.cur { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc li.soon span { display: block; padding: 6px 10px; font-size: 14px; line-height: 1.3; opacity: .5; font-family: var(--body); color: var(--side-text); }
+
+/* header */
+header p { margin: 0; }
+.titlebar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.titlebar h1 { flex: 1 1 18rem; min-width: 0; }
+a.mirror { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: var(--pub-bg); color: var(--pub-fg); }
+a.mirror:hover { text-decoration: underline; }
+.mirror-end { margin: 0; }
+.draftbar { color: var(--fork-fg) !important; background: var(--fork-bg); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+mark.unv { background: #ffe14d; color: #3a2a00; padding: 0 3px; border-radius: 3px; font-weight: 700; outline: 2px solid #c88f00; }
+
+/* body text: explainer panels and the plain text before the first panel */
+.lead { display: grid; gap: 12px; min-width: 0; }
+.lead > p, section.cat > p { margin: 0; }
+section.cat h3, .lead > h3 { margin: 8px 0 0; font-size: 16.5px; scroll-margin-top: 16px; }
+section.cat ol, .lead ul, .lead ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat li > ul, section.cat li > ol { margin-top: 6px; }
+section.news li { overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .86em; background: var(--panel2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--panel2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inherit; }
+.ct { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* command blocks */
+.cmd { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0; }
+.cmdh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; background: var(--cl-bg); border-bottom: 1px solid var(--line); }
+.cmdh .lab { font: 700 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--cl-fg); }
+.cmd-ps .cmdh { background: var(--pub-bg); } .cmd-ps .lab { color: var(--pub-fg); }
+.cmd-ask .cmdh { background: var(--new-bg); } .cmd-ask .lab { color: var(--new-fg); }
+.cmd pre { border-radius: 0; background: var(--panel2) !important; }
+button.copy { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { border-color: var(--accent); outline: none; }
+pre.out { border: 1px dashed var(--line); }
+
+/* data tables keep plain frames */
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+
+/* callouts */
+.callout { border: 1px solid var(--line); border-left: 5px solid var(--cl-fg); border-radius: 8px; background: var(--surface); padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.callout p { margin: 0; }
+.callout .ct { color: var(--cl-fg); }
+.callout .more { font-size: 13px; }
+.c-note { border-left-color: var(--pub-fg); } .c-note .ct { color: var(--pub-fg); }
+.c-warning { border-left-color: var(--priv-fg); background: var(--priv-bg); } .c-warning .ct { color: var(--priv-fg); }
+.c-gap { border-left-color: var(--fork-fg); background: var(--fork-bg); } .c-gap .ct { color: var(--fork-fg); }
+.c-limit { border-left-color: var(--prop-fg); background: var(--prop-bg); } .c-limit .ct { color: var(--prop-fg); }
+
+/* step flows */
+section.cat ol.flow, ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; }
+ol.flow li { position: relative; flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+ol.flow li .n { font: 700 12px var(--mono); color: var(--accent); }
+ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 18px; height: 18px; margin-top: -9px; background: var(--muted);
+  clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
+
+@media (max-width: 860px) {
+  ol.flow { flex-direction: column; gap: 26px; }
+  ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
+}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="rail" aria-label="Guide pages">
-    <details class="rail-d" open>
-      <summary>Menu</summary>
-      <div class="rail-inner">
-<ul><li><a href="#top">Top</a></li><li><a href="#whats-new">What&#x27;s new</a></li></ul>
-<p class="grp">Home</p><ul style="--h:215"><li><a class="edge cur" aria-current="page" href="index.html">Home</a></li></ul>
-<p class="grp">Getting started</p><ul style="--h:25"><li><a class="edge" href="start.html">Getting started</a></li></ul>
-<p class="grp">Part 1: Manual</p><ul style="--h:160"><li><a class="edge" href="manual/index.html">Part 1: Manual</a></li></ul>
-<p class="grp">Part 1: For players</p><ul style="--h:265"><li><a class="edge" href="manual/p1-load-order.html">P1. Load order</a></li><li><a class="edge" href="manual/p2-evaluate-mod.html">P2. Evaluate a mod</a></li><li><a class="edge" href="manual/p3-conflicts-patch.html">P3. Conflicts and patch</a></li><li><a class="edge" href="manual/p4-more-players.html">P4. Saves and bug reports</a></li><li><a class="edge" href="manual/p5-compare.html">P5. Compare</a></li></ul>
-<p class="grp">Part 1: For modders</p><ul style="--h:35"><li><a class="edge" href="manual/m1-fix-mod.html">M1. Fix a mod</a></li><li><a class="edge" href="manual/m2-extend-mod.html">M2. Extend a mod</a></li><li><a class="edge" href="manual/m3-mechanics-mod.html">M3. Mechanics mod</a></li><li><a class="edge" href="manual/m4-quest-mod.html">M4. Quest mod</a></li><li><a class="edge" href="manual/m5-test-debug.html">M5. Test and debug</a></li><li><a class="edge" href="manual/m6-release.html">M6. Release</a></li><li><a class="edge" href="manual/m7-more-modders.html">M7. More tools</a></li></ul>
-<p class="grp">Part 2: AI-assisted</p><ul style="--h:190"><li><a class="edge" href="ai/index.html">Part 2: AI-assisted</a></li><li><a class="edge" href="ai/setup.html">Set up an agent</a></li></ul>
-<p class="grp">Part 2: For players</p><ul style="--h:320"><li><a class="edge" href="ai/p1-load-order.html">P1. Load order</a></li><li><a class="edge" href="ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li><li><a class="edge" href="ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li><li><a class="edge" href="ai/p4-more-players.html">P4. Saves and bug reports</a></li><li><a class="edge" href="ai/p5-compare.html">P5. Compare</a></li></ul>
-<p class="grp">Part 2: For modders</p><ul style="--h:80"><li><a class="edge" href="ai/m1-fix-mod.html">M1. Fix a mod</a></li><li><a class="edge" href="ai/m2-extend-mod.html">M2. Extend a mod</a></li><li><a class="edge" href="ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li><li><a class="edge" href="ai/m4-quest-mod.html">M4. Quest mod</a></li><li><a class="edge" href="ai/m5-test-debug.html">M5. Test and debug</a></li><li><a class="edge" href="ai/m6-release.html">M6. Release</a></li><li><a class="edge" href="ai/m7-more-modders.html">M7. More tools</a></li></ul>
-<p class="grp">Appendix</p><ul style="--h:215"><li><a class="edge" href="appendix/tools.html">Other free tools</a></li><li><a class="edge" href="appendix/guardrails.html">Guardrails</a></li><li><a class="edge" href="appendix/glossary.html">Glossary</a></li><li><a class="edge" href="appendix/report-problem.html">Report a problem</a></li></ul>
-      </div>
-    </details>
-  </nav>
-  <main>
-    <div class="col">
-      <header class="intro" id="top">
-        <p class="eyebrow">Home</p>
-        <div class="titlebar"><h1>Using Richard&#x27;s Public Modding Tools</h1></div>
-        <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
-        <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
-        
-        <aside class="summary" aria-label="Summary"><div class="ct">Summary</div><p>This guide teaches Richard&#x27;s Public Modding Tools (PMT) by task, for Starfield players and modders on PC. Every task has two mirrored pages, one for running the tools yourself and one for having an AI agent run them while you decide. The tools are free, they run on a Windows PC, and the decisions always stay yours.</p></aside>
-        <nav class="toc" aria-label="On this page"><div class="ct">On this page</div><ul><li><a href="#whats-new">What&#x27;s new</a></li><li><a href="#who-the-guide-is-for">Who the guide is for</a></li><li><a href="#tools">Tools</a></li><li><a href="#manual-or-ai-assisted">Manual or AI-assisted</a></li><li><a href="#benefits-and-shortcomings">Benefits and shortcomings</a></li><li><a href="#where-to-start">Where to start</a></li></ul></nav>
-      </header>
+<div class="layout">
+<nav class="toc" aria-label="Guide pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge" style="--h: 215" href="#coming-next">Coming next</a></li>
+<li><a class="sec edge" style="--h: 160" href="#who-the-guide-is-for">Who the guide is for</a></li>
+<li><a class="sec edge" style="--h: 265" href="#tools">Tools</a></li>
+<li><a class="sec edge" style="--h: 190" href="#manual-or-ai-assisted">Manual or AI-assisted</a></li>
+<li><a class="sec edge" style="--h: 320" href="#benefits-and-shortcomings">Benefits and shortcomings</a></li>
+<li><a class="sec edge" style="--h: 100" href="#where-to-start">Where to start</a></li>
+<li class="grp">Home</li>
+<li><a class="edge cur" style="--h: 215" aria-current="page" href="index.html">Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge" style="--h: 160" href="start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge" style="--h: 265" href="manual/index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge" style="--h: 190" href="manual/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 190" href="manual/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 190" href="manual/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 190" href="manual/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 190" href="manual/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge" style="--h: 320" href="manual/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 320" href="manual/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 320" href="manual/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 320" href="manual/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 320" href="manual/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 320" href="manual/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 320" href="manual/m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge" style="--h: 100" href="ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge" style="--h: 100" href="ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge" style="--h: 240" href="ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 240" href="ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 240" href="ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 240" href="ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 240" href="ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge" style="--h: 295" href="ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 295" href="ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 295" href="ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 295" href="ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 295" href="ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 295" href="ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 295" href="ai/m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge" style="--h: 175" href="appendix/tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="appendix/guardrails.html">Guardrails</a></li>
+<li><a class="edge" style="--h: 175" href="appendix/glossary.html">Glossary</a></li>
+<li><a class="edge" style="--h: 175" href="appendix/report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Home &middot; 6 sections &middot; page built 2026-11-29 19:06 UTC</p>
+  <div class="titlebar"><h1>Using Richard&#x27;s Public Modding Tools</h1></div>
+  <p class="lede">This guide teaches Richard&#x27;s Public Modding Tools (PMT) by task, for Starfield players and modders on PC. Every task has two mirrored pages, one for running the tools yourself and one for having an AI agent run them while you decide.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/">Richard Presents Development Hub</a>.</p>
+  
+</header>
 
-<p>PMT supports manual modding and Human Developed, Agent Programmed modding.</p><p>PMT (Richard&#x27;s Public Modding Tools) is a set of free, open-source tools for Starfield on PC. They check load orders, mods, saves and logs, and they build mods. You can run them yourself (<a href="manual/index.html">Part 1</a>), or have an AI agent run them while you decide (<a href="ai/index.html">Part 2</a>). PMT runs on a Windows PC, and some tools also run on Linux. No tool runs on a console, so console players can check a mod only on a PC, and modders build their console versions there.</p>
-<section class="s cat" id="whats-new" style="--h:215"><h2>What&#x27;s new</h2><ul><li>2026-11-29: A Vortex test corrected the sf-load-order advice on applying a save&#x27;s load order. In Vortex, Load Order… → Load Order Import sets the order exactly and turns plugins on or off to match the file, and it skips a plugin that isn&#x27;t installed without any message, so check &quot;What you need&quot; first.</li><li>2026-11-29: The guide covers sf-load-order 0.4.0, released on 2026-11-29. Its new commands help when you have a Starfield save but not the load order that went with it. <code>keep</code> saves a dated copy of your live Plugins.txt into a folder, so you build up a history of your load orders. <code>match-saves</code> ranks your saved load order files, copies of Plugins.txt, Vortex load order files and log collector zips, against a save, with a set % and an order %. <code>from-save</code> writes a plugins.txt, or a Vortex load order file, from a save, estimates the places that the save doesn&#x27;t fix, and ends with a &quot;What you need&quot; list of the plugins to install. The page Saves, bug reports and patch day teaches them, as a new Part 5 in the manual half and a new section in the agent half, and notes that the estimated places can be wrong and that plugins that were turned off aren&#x27;t in a save. <code>match-saves</code> and <code>from-save</code> need sf-save-reader.</li><li>2026-11-27: The guide covers sf-mod-check 0.26.0 and 0.27.0, both released on 2026-11-27. Version 0.26.0 adds <code>overrides</code>, which lists the records that two or more mods change, and <code>summary</code>, which says what one plugin adds and changes. Both, and <code>find</code>, <code>conflict</code>, <code>lines</code> and <code>scenes</code>, take a <code>.zip</code>, <code>.7z</code> or <code>.rar</code> mod download directly, so you can look at a mod before you install it. Version 0.27.0 adds <code>cell</code>, which lists the objects in a cell or near a point and the plugins that placed and changed them, <code>find --where</code>, which lists records of one type by a field value, and <code>ba2 find</code>, which says which archive holds a file and which copy wins. The commands <code>lines</code>, <code>voice-lines</code> and <code>voice-format</code> are still not taught. The pages that changed are Evaluate a mod, Find conflicts and build a patch, Saves, bug reports and patch day, the mechanics tutorial and More tools for modders, in both halves.</li><li>2026-11-27: The guide covers sf-mod-check 0.24.0 and 0.25.0, both released on 2026-11-26. Version 0.24.0 adds <code>scenes</code>, which prints an NPC&#x27;s or a quest&#x27;s conversations as a tree and checks them for a jump to a part a scene doesn&#x27;t have, a choice with no way out, and quest stages that nothing sets or reads. Version 0.25.0 adds <code>edit</code>, which makes three narrow changes (drop an unused master, set the light flag, replace one line&#x27;s text) and writes them to a new file, keeping it only after three proofs pass. Removing or copying records stays out of <code>edit</code> by design. The pages on fixing a mod describe <code>edit</code>, and the pages on extending another author&#x27;s mod and building a quest mod describe <code>scenes</code>. The commands <code>lines</code>, <code>voice-lines</code>, <code>ba2</code> and <code>voice-format</code> were still not taught on the pages then. Since 2026-11-27, <code>ba2 find</code> is taught on the page More tools for modders.</li><li>2026-11-26: The quest tutorial, A Courier&#x27;s Request, is at version 0.1.2, which passed its in-game test. The courier&#x27;s note is now a quest item, so a player can&#x27;t drop, sell or store it before reading it, and the quest pages show how. The test also corrected the quest pages: the game never lists a finished Activity under Missions &gt; Completed, vanilla ones included, so check a quest&#x27;s end in the save, not in that tab.</li><li>2026-11-26: The guide covers sf-mod-check&#x27;s releases 0.20.0 to 0.23.0, and its pages name the newest one. If you have 0.19.0, update it: since 0.20.0, <code>patch</code> no longer loses a quest stage or objective entry when both mods remove the same entry and one of them also adds another. The releases also added <code>find --full</code>, <code>--versions</code>, <code>--refs</code> and <code>--layout</code>, the commands <code>lines</code>, <code>voice-lines</code>, <code>ba2</code> and <code>voice-format</code>, and <code>release</code> warnings for sound events that no loaded sound bank holds. The guide&#x27;s pages don&#x27;t teach these new commands yet: see sf-mod-check&#x27;s README.</li><li>2026-11-25: The guide covers the day&#x27;s releases. sf-mod-check version 0.19.0 checks quest stages (a stage nothing sets, or a script that sets a stage the quest doesn&#x27;t have), and its <code>patch</code> merges quests part by part and builds dialogue topics and lines, while scenes and dialogue branches still go to xEdit. sf-mod-check 0.18.0 added a <code>release</code> warning for dialogue lines with no voice file. BuildKit 0.6.0 has quest helpers, and 0.6.1 brought back its README&#x27;s worked examples. sf-mod-build 0.5.0 writes one zip per plugin, and since 0.5.1 a new project starts on BuildKit 0.6.0. sf-load-order version 0.3.2 runs sf-mod-check&#x27;s conflict check for an MO2 setup by itself, sf-patch-day version 0.4.0 lists the Creations that were added, removed or updated, and the zips of sf-test-plan version 0.4.1 and papyrus-log-check version 0.4.3 ship a made-up quest example. The pages now fill in each tool&#x27;s current version from its release.</li><li>2026-11-25: The guide names sf-load-order 0.3.1, a release of fixes: clearer <code>sort</code> and <code>rules</code> messages, a safer LOOT name check, and MO2&#x27;s default folders read as MO2 reads them.</li><li>2026-11-25: sf-load-order 0.3.0 can now sort a load order with its own rules, keeping your current order wherever it can. It never applies the order itself. The triage pages describe sf-mod-check 0.17.0&#x27;s per-field rows.</li><li>2026-11-24: The comparison chart now gives a checked answer for every tool and task, and each cell starts with Yes, No or Partly. The xEdit facts are updated to version 4.1.5s.</li><li>2026-11-24: The guide reflects the latest releases: <code>candidate</code> checks shared records and reads <code>.7z</code> and <code>.rar</code>, sf-mod-check <code>conflict</code>, <code>patch</code> and <code>find</code> take <code>--mo2</code>, a new <code>find</code> command, sf-load-order&#x27;s Creations-only route and <code>sTestFile</code> warning, and <code>-Redact</code> in sf-log-collector. Every tool now has a PRIVACY.md: eleven are in the tagged releases, and four are on the main branch ahead of the next release. The quest examples for sf-test-plan and papyrus-log-check, and BuildKit&#x27;s add-on, magic effect and player alias examples, are also on the main branches, ahead of the next releases.</li><li>2026-11-24: The guide is live, with a manual half and an AI-assisted half that mirror each other page for page, two tutorial mods you can build yourself, and a chart comparing PMT with Vortex, MO2, LOOT, xEdit and the in-game Creations menu.</li></ul><h3 id="coming-next">Coming next</h3><p>A &quot;Not in PMT yet&quot; box on a page names a job that no PMT tool does yet and gives the workaround. The gaps in those boxes have no planned date: until a tool covers one, use the workaround the box gives. The changes planned so far are listed here.</p><ul><li>When released mods make better examples than the tutorial mods, the guide will use them and say so here.</li></ul></section>
-<section class="s cat" id="who-the-guide-is-for" style="--h:25"><h2>Who the guide is for</h2><p><strong>Players on PC.</strong> You play on Steam or Game Pass, and you install mods with Vortex, Mod Organizer 2 (MO2), no manager at all, or only the in-game Creations menu. PMT helps you check your load order, look at a mod before you install it, find mods that change the same records, check a save and send a good bug report.</p><p><strong>Creation Kit and xEdit authors.</strong> You make plugins by hand in the Creation Kit (CK) or xEdit. PMT doesn&#x27;t replace either one. It checks, tests and helps you release what you made.</p><p><strong>Code builders.</strong> You write plugins in C# with BuildKit and Mutagen, and you build the whole mod with sf-mod-build. PMT covers the build, the checks, the tests and the release.</p></section>
-<section class="s cat" id="tools" style="--h:160"><h2>Tools</h2><p>PMT has 15 tools. You only need the ones for the jobs you want to do. <a href="start.html">Getting started</a> shows how to install each one and check its download.</p><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Who uses it</th></tr></thead><tbody><tr><td>sf-load-order</td><td>Checks a load order and says in plain words what is wrong and how to fix it, and can sort a load order from your rules and suggest an order, without changing anything itself.</td><td>Both</td></tr><tr><td>sf-mod-check</td><td>Reads plugins and zips and reports broken plugins, changes lost between mods, files a release lacks and what a download contains.</td><td>Both</td></tr><tr><td>sf-save-health</td><td>Checks a save against the mods installed now and reports missing plugins, leftover data, broken quests and bloat.</td><td>Both</td></tr><tr><td>sf-save-reader</td><td>Shows what is in a save: the character, the game version, the plugins it depends on and the state of every quest.</td><td>Both</td></tr><tr><td>sf-log-collector</td><td>Gathers your logs, INI files, load order, crash logs and (if you ask) saves into one zip for a bug report.</td><td>Both</td></tr><tr><td>papyrus-log-check</td><td>Reads the Papyrus log after a test and marks each rule PASS, FAIL or NOT SEEN, and explains common script errors.</td><td>Both</td></tr><tr><td>sf-patch-day</td><td>Says after a game update which SFSE plugins still load, and whether the update changed what your mod relies on.</td><td>Both</td></tr><tr><td>StarfieldVoiceTool</td><td>A desktop app that lists, plays and exports the game&#x27;s voiced lines and sounds, with a command-line exporter.</td><td>Both</td></tr><tr><td>sf-mod-build</td><td>Builds a whole mod from one project file: scripts, plugin, archives and a zip that mod managers install as is.</td><td>Modders</td></tr><tr><td>BuildKit</td><td>A C# library for programs that write Starfield plugins with Mutagen the way the Creation Kit does.</td><td>Modders</td></tr><tr><td>sf-test-plan</td><td>Turns a plain-text test plan into an offline checklist page that a tester ticks off while playing.</td><td>Modders</td></tr><tr><td>sf-papyrus-ref</td><td>Answers offline whether a Papyrus function exists, on which script, and whether it works on Xbox, and checks a mod&#x27;s scripts.</td><td>Modders</td></tr><tr><td>sf-pex-tools</td><td>Tells you whether two compiled scripts do the same thing, and lists, extracts and compares files in BA2 archives.</td><td>Modders</td></tr><tr><td>sf-cut-check</td><td>Reports records the player can never meet, in the game or in your own plugin, with the chain that explains each one.</td><td>Both</td></tr><tr><td>starfield-agent</td><td>A Claude Code plugin that teaches an AI agent to use these tools carefully, with skills, guards and a Papyrus lookup server.</td><td>Both</td></tr></tbody></table></div><p>Every tool reads your files and writes only its own reports and outputs, except the builders, which also write your own mod&#x27;s files. No tool edits another author&#x27;s plugin, your saves or your load order, and no tool uploads anything.</p></section>
-<section class="s cat" id="manual-or-ai-assisted" style="--h:265"><h2>Manual or AI-assisted</h2><p>Both halves teach the same tasks with the same tools and the same commands. The difference is who types the commands and who reads the reports first.</p><div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Manual (Part 1)</th><th scope="col">AI-assisted (Part 2)</th></tr></thead><tbody><tr><td>Setup</td><td>Install each tool you need from its GitHub release and check its checksum.</td><td>The same tools, plus an AI coding agent. Claude Code can add the starfield-agent plugin, and other agents read each tool&#x27;s AGENTS.md.</td></tr><tr><td>Cost</td><td>Free. Every PMT tool and every other tool named in this guide is free.</td><td>The tools are free, but the agent is usually a paid service.</td></tr><tr><td>Speed</td><td>You type each command and read each report. It is fast once you know the tools.</td><td>The agent chains the commands and summarizes the reports. It is faster for long jobs, and slower when you must check its work.</td></tr><tr><td>Skill needed</td><td>Comfort with a command prompt and with reading reports.</td><td>Comfort describing what you want and checking what the agent did. Knowing the tools still helps.</td></tr><tr><td>Who runs the tools</td><td>You.</td><td>The agent, on your PC, with your permission.</td></tr><tr><td>Who reads the reports</td><td>You.</td><td>The agent reads them first and explains them. You read the parts that matter.</td></tr><tr><td>Who decides</td><td>You.</td><td>You. The agent suggests, and installing, applying a load order, permission and uploading stay yours.</td></tr><tr><td>How errors are caught</td><td>The tools&#x27; own checks, exit codes and <code>RESULT:</code> lines.</td><td>The same checks, plus starfield-agent&#x27;s guards (they refuse changes to the game folder and committing game code), plus your review of the agent&#x27;s claims against the reports.</td></tr><tr><td>Privacy</td><td>The tools make no network calls. Logs and reports can hold folder names, so read them before you post them.</td><td>The same, but the agent&#x27;s service sees what the agent reads, including file names and log text. Don&#x27;t let it read what you wouldn&#x27;t share.</td></tr></tbody></table></div></section>
-<section class="s cat" id="benefits-and-shortcomings" style="--h:35"><h2>Benefits and shortcomings</h2><h3 id="manual">Manual</h3><ul><li><strong>Benefits.</strong> It costs nothing, and nothing leaves your PC. You learn what each check means, so you can judge a report yourself. It works for any player with a PC and a command prompt.</li><li><strong>Shortcomings.</strong> It takes more typing. Long jobs, such as a release check or a full test round, take many steps, and it is easy to skip one.</li></ul><h3 id="ai-assisted">AI-assisted</h3><ul><li><strong>Benefits.</strong> You can ask in plain words. The agent chains the steps and drafts the results for you. The starfield-agent skills follow a careful order: they ask about permission first, they never compile scripts in release mode, and they leave every upload to you.</li><li><strong>Shortcomings.</strong> It usually costs money. The agent can misread a report or invent a Papyrus function name (sf-papyrus-ref helps it check names). Its service sees what it reads. You still need to check its claims against the tools&#x27; own output.</li></ul></section>
-<section class="s cat" id="where-to-start" style="--h:190"><h2>Where to start</h2><ul><li><strong>New to modding tools:</strong> start with <a href="start.html">Getting started</a>, then <a href="manual/p1-load-order.html">Check and improve a load order</a> in Part 1.</li><li><strong>Comfortable with a command prompt and an agent:</strong> read <a href="start.html">Getting started</a>, then <a href="ai/setup.html">Set up an AI agent</a>, then the Part 2 page for your task.</li><li><strong>Modders:</strong> <a href="manual/m5-test-debug.html">Test and debug a mod</a> and <a href="manual/m6-release.html">Release a mod</a> are useful even if you never build with code.</li><li><strong>Wondering how PMT fits with the tools you already use:</strong> read <a href="manual/p5-compare.html">How PMT compares with other tools</a>.</li></ul><div class="callout c-note" role="note"><div class="ct">Note</div><p>PMT is free, and so are Vortex, MO2, LOOT and xEdit. An AI agent usually is not. If you don&#x27;t want to pay for one, Part 1 covers every task by hand.</p></div></section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> The guide now has the same look as the other Richard Presents pages. Every page has a short summary under its title, a What&#x27;s new box, and a left menu that lights the section you are reading, with the list of guide pages below it. The &quot;On this page&quot; list and the Summary box are gone, because the menu and the opening sentences cover them, and the Coming next list is now its own section.</li><li><strong>2026-11-29.</strong> A Vortex test corrected the sf-load-order advice on applying a save&#x27;s load order. In Vortex, Load Order… → Load Order Import sets the order exactly and turns plugins on or off to match the file, and it skips a plugin that isn&#x27;t installed without any message, so check &quot;What you need&quot; first.</li><li><strong>2026-11-29.</strong> The guide covers sf-load-order 0.4.0, released on 2026-11-29. Its new commands help when you have a Starfield save but not the load order that went with it. <code>keep</code> saves a dated copy of your live Plugins.txt into a folder, so you build up a history of your load orders. <code>match-saves</code> ranks your saved load order files, copies of Plugins.txt, Vortex load order files and log collector zips, against a save, with a set % and an order %. <code>from-save</code> writes a plugins.txt, or a Vortex load order file, from a save, estimates the places that the save doesn&#x27;t fix, and ends with a &quot;What you need&quot; list of the plugins to install. The page Saves, bug reports and patch day teaches them, as a new Part 5 in the manual half and a new section in the agent half, and notes that the estimated places can be wrong and that plugins that were turned off aren&#x27;t in a save. <code>match-saves</code> and <code>from-save</code> need sf-save-reader.</li><li><strong>2026-11-27.</strong> The guide covers sf-mod-check 0.26.0 and 0.27.0, both released on 2026-11-27. Version 0.26.0 adds <code>overrides</code>, which lists the records that two or more mods change, and <code>summary</code>, which says what one plugin adds and changes. Both, and <code>find</code>, <code>conflict</code>, <code>lines</code> and <code>scenes</code>, take a <code>.zip</code>, <code>.7z</code> or <code>.rar</code> mod download directly, so you can look at a mod before you install it. Version 0.27.0 adds <code>cell</code>, which lists the objects in a cell or near a point and the plugins that placed and changed them, <code>find --where</code>, which lists records of one type by a field value, and <code>ba2 find</code>, which says which archive holds a file and which copy wins. The commands <code>lines</code>, <code>voice-lines</code> and <code>voice-format</code> are still not taught. The pages that changed are Evaluate a mod, Find conflicts and build a patch, Saves, bug reports and patch day, the mechanics tutorial and More tools for modders, in both halves.</li><li><strong>2026-11-27.</strong> The guide covers sf-mod-check 0.24.0 and 0.25.0, both released on 2026-11-26. Version 0.24.0 adds <code>scenes</code>, which prints an NPC&#x27;s or a quest&#x27;s conversations as a tree and checks them for a jump to a part a scene doesn&#x27;t have, a choice with no way out, and quest stages that nothing sets or reads. Version 0.25.0 adds <code>edit</code>, which makes three narrow changes (drop an unused master, set the light flag, replace one line&#x27;s text) and writes them to a new file, keeping it only after three proofs pass. Removing or copying records stays out of <code>edit</code> by design. The pages on fixing a mod describe <code>edit</code>, and the pages on extending another author&#x27;s mod and building a quest mod describe <code>scenes</code>. The commands <code>lines</code>, <code>voice-lines</code>, <code>ba2</code> and <code>voice-format</code> were still not taught on the pages then. Since 2026-11-27, <code>ba2 find</code> is taught on the page More tools for modders.</li><li><strong>2026-11-26.</strong> The quest tutorial, A Courier&#x27;s Request, is at version 0.1.2, which passed its in-game test. The courier&#x27;s note is now a quest item, so a player can&#x27;t drop, sell or store it before reading it, and the quest pages show how. The test also corrected the quest pages: the game never lists a finished Activity under Missions &gt; Completed, vanilla ones included, so check a quest&#x27;s end in the save, not in that tab.</li><li><strong>2026-11-26.</strong> The guide covers sf-mod-check&#x27;s releases 0.20.0 to 0.23.0, and its pages name the newest one. If you have 0.19.0, update it: since 0.20.0, <code>patch</code> no longer loses a quest stage or objective entry when both mods remove the same entry and one of them also adds another. The releases also added <code>find --full</code>, <code>--versions</code>, <code>--refs</code> and <code>--layout</code>, the commands <code>lines</code>, <code>voice-lines</code>, <code>ba2</code> and <code>voice-format</code>, and <code>release</code> warnings for sound events that no loaded sound bank holds. The guide&#x27;s pages don&#x27;t teach these new commands yet: see sf-mod-check&#x27;s README.</li><li><strong>2026-11-25.</strong> The guide covers the day&#x27;s releases. sf-mod-check version 0.19.0 checks quest stages (a stage nothing sets, or a script that sets a stage the quest doesn&#x27;t have), and its <code>patch</code> merges quests part by part and builds dialogue topics and lines, while scenes and dialogue branches still go to xEdit. sf-mod-check 0.18.0 added a <code>release</code> warning for dialogue lines with no voice file. BuildKit 0.6.0 has quest helpers, and 0.6.1 brought back its README&#x27;s worked examples. sf-mod-build 0.5.0 writes one zip per plugin, and since 0.5.1 a new project starts on BuildKit 0.6.0. sf-load-order version 0.3.2 runs sf-mod-check&#x27;s conflict check for an MO2 setup by itself, sf-patch-day version 0.4.0 lists the Creations that were added, removed or updated, and the zips of sf-test-plan version 0.4.1 and papyrus-log-check version 0.4.3 ship a made-up quest example. The pages now fill in each tool&#x27;s current version from its release.</li><li><strong>2026-11-25.</strong> The guide names sf-load-order 0.3.1, a release of fixes: clearer <code>sort</code> and <code>rules</code> messages, a safer LOOT name check, and MO2&#x27;s default folders read as MO2 reads them.</li><li><strong>2026-11-25.</strong> sf-load-order 0.3.0 can now sort a load order with its own rules, keeping your current order wherever it can. It never applies the order itself. The triage pages describe sf-mod-check 0.17.0&#x27;s per-field rows.</li><li><strong>2026-11-24.</strong> The comparison chart now gives a checked answer for every tool and task, and each cell starts with Yes, No or Partly. The xEdit facts are updated to version 4.1.5s.</li><li><strong>2026-11-24.</strong> The guide reflects the latest releases: <code>candidate</code> checks shared records and reads <code>.7z</code> and <code>.rar</code>, sf-mod-check <code>conflict</code>, <code>patch</code> and <code>find</code> take <code>--mo2</code>, a new <code>find</code> command, sf-load-order&#x27;s Creations-only route and <code>sTestFile</code> warning, and <code>-Redact</code> in sf-log-collector. Every tool now has a PRIVACY.md: eleven are in the tagged releases, and four are on the main branch ahead of the next release. The quest examples for sf-test-plan and papyrus-log-check, and BuildKit&#x27;s add-on, magic effect and player alias examples, are also on the main branches, ahead of the next releases.</li><li><strong>2026-11-24.</strong> The guide is live, with a manual half and an AI-assisted half that mirror each other page for page, two tutorial mods you can build yourself, and a chart comparing PMT with Vortex, MO2, LOOT, xEdit and the in-game Creations menu.</li></ul></section>
 
-      
-      <footer>Built 2026-11-29. Source and issues: <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>. This is an unofficial guide, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</footer>
-    </div>
-  </main>
+<div class="lead"><p>PMT supports manual modding and Human Developed, Agent Programmed modding.</p><p>PMT (Richard&#x27;s Public Modding Tools) is a set of free, open-source tools for Starfield on PC. They check load orders, mods, saves and logs, and they build mods. You can run them yourself (<a href="manual/index.html">Part 1</a>), or have an AI agent run them while you decide (<a href="ai/index.html">Part 2</a>). PMT runs on a Windows PC, and some tools also run on Linux. No tool runs on a console, so console players can check a mod only on a PC, and modders build their console versions there.</p></div>
+<section class="cat" id="coming-next" style="--h: 215"><h2>Coming next</h2><p>A &quot;Not in PMT yet&quot; box on a page names a job that no PMT tool does yet and gives the workaround. The gaps in those boxes have no planned date: until a tool covers one, use the workaround the box gives. The changes planned so far are listed here.</p><ul><li>When released mods make better examples than the tutorial mods, the guide will use them and say so here.</li></ul></section>
+<section class="cat" id="who-the-guide-is-for" style="--h: 160"><h2>Who the guide is for</h2><p><strong>Players on PC.</strong> You play on Steam or Game Pass, and you install mods with Vortex, Mod Organizer 2 (MO2), no manager at all, or only the in-game Creations menu. PMT helps you check your load order, look at a mod before you install it, find mods that change the same records, check a save and send a good bug report.</p><p><strong>Creation Kit and xEdit authors.</strong> You make plugins by hand in the Creation Kit (CK) or xEdit. PMT doesn&#x27;t replace either one. It checks, tests and helps you release what you made.</p><p><strong>Code builders.</strong> You write plugins in C# with BuildKit and Mutagen, and you build the whole mod with sf-mod-build. PMT covers the build, the checks, the tests and the release.</p></section>
+<section class="cat" id="tools" style="--h: 265"><h2>Tools</h2><p>PMT has 15 tools. You only need the ones for the jobs you want to do. <a href="start.html">Getting started</a> shows how to install each one and check its download.</p><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Who uses it</th></tr></thead><tbody><tr><td>sf-load-order</td><td>Checks a load order and says in plain words what is wrong and how to fix it, and can sort a load order from your rules and suggest an order, without changing anything itself.</td><td>Both</td></tr><tr><td>sf-mod-check</td><td>Reads plugins and zips and reports broken plugins, changes lost between mods, files a release lacks and what a download contains.</td><td>Both</td></tr><tr><td>sf-save-health</td><td>Checks a save against the mods installed now and reports missing plugins, leftover data, broken quests and bloat.</td><td>Both</td></tr><tr><td>sf-save-reader</td><td>Shows what is in a save: the character, the game version, the plugins it depends on and the state of every quest.</td><td>Both</td></tr><tr><td>sf-log-collector</td><td>Gathers your logs, INI files, load order, crash logs and (if you ask) saves into one zip for a bug report.</td><td>Both</td></tr><tr><td>papyrus-log-check</td><td>Reads the Papyrus log after a test and marks each rule PASS, FAIL or NOT SEEN, and explains common script errors.</td><td>Both</td></tr><tr><td>sf-patch-day</td><td>Says after a game update which SFSE plugins still load, and whether the update changed what your mod relies on.</td><td>Both</td></tr><tr><td>StarfieldVoiceTool</td><td>A desktop app that lists, plays and exports the game&#x27;s voiced lines and sounds, with a command-line exporter.</td><td>Both</td></tr><tr><td>sf-mod-build</td><td>Builds a whole mod from one project file: scripts, plugin, archives and a zip that mod managers install as is.</td><td>Modders</td></tr><tr><td>BuildKit</td><td>A C# library for programs that write Starfield plugins with Mutagen the way the Creation Kit does.</td><td>Modders</td></tr><tr><td>sf-test-plan</td><td>Turns a plain-text test plan into an offline checklist page that a tester ticks off while playing.</td><td>Modders</td></tr><tr><td>sf-papyrus-ref</td><td>Answers offline whether a Papyrus function exists, on which script, and whether it works on Xbox, and checks a mod&#x27;s scripts.</td><td>Modders</td></tr><tr><td>sf-pex-tools</td><td>Tells you whether two compiled scripts do the same thing, and lists, extracts and compares files in BA2 archives.</td><td>Modders</td></tr><tr><td>sf-cut-check</td><td>Reports records the player can never meet, in the game or in your own plugin, with the chain that explains each one.</td><td>Both</td></tr><tr><td>starfield-agent</td><td>A Claude Code plugin that teaches an AI agent to use these tools carefully, with skills, guards and a Papyrus lookup server.</td><td>Both</td></tr></tbody></table></div><p>Every tool reads your files and writes only its own reports and outputs, except the builders, which also write your own mod&#x27;s files. No tool edits another author&#x27;s plugin, your saves or your load order, and no tool uploads anything.</p></section>
+<section class="cat" id="manual-or-ai-assisted" style="--h: 190"><h2>Manual or AI-assisted</h2><p>Both halves teach the same tasks with the same tools and the same commands. The difference is who types the commands and who reads the reports first.</p><div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Manual (Part 1)</th><th scope="col">AI-assisted (Part 2)</th></tr></thead><tbody><tr><td>Setup</td><td>Install each tool you need from its GitHub release and check its checksum.</td><td>The same tools, plus an AI coding agent. Claude Code can add the starfield-agent plugin, and other agents read each tool&#x27;s AGENTS.md.</td></tr><tr><td>Cost</td><td>Free. Every PMT tool and every other tool named in this guide is free.</td><td>The tools are free, but the agent is usually a paid service.</td></tr><tr><td>Speed</td><td>You type each command and read each report. It is fast once you know the tools.</td><td>The agent chains the commands and summarizes the reports. It is faster for long jobs, and slower when you must check its work.</td></tr><tr><td>Skill needed</td><td>Comfort with a command prompt and with reading reports.</td><td>Comfort describing what you want and checking what the agent did. Knowing the tools still helps.</td></tr><tr><td>Who runs the tools</td><td>You.</td><td>The agent, on your PC, with your permission.</td></tr><tr><td>Who reads the reports</td><td>You.</td><td>The agent reads them first and explains them. You read the parts that matter.</td></tr><tr><td>Who decides</td><td>You.</td><td>You. The agent suggests, and installing, applying a load order, permission and uploading stay yours.</td></tr><tr><td>How errors are caught</td><td>The tools&#x27; own checks, exit codes and <code>RESULT:</code> lines.</td><td>The same checks, plus starfield-agent&#x27;s guards (they refuse changes to the game folder and committing game code), plus your review of the agent&#x27;s claims against the reports.</td></tr><tr><td>Privacy</td><td>The tools make no network calls. Logs and reports can hold folder names, so read them before you post them.</td><td>The same, but the agent&#x27;s service sees what the agent reads, including file names and log text. Don&#x27;t let it read what you wouldn&#x27;t share.</td></tr></tbody></table></div></section>
+<section class="cat" id="benefits-and-shortcomings" style="--h: 320"><h2>Benefits and shortcomings</h2><h3 id="manual">Manual</h3><ul><li><strong>Benefits.</strong> It costs nothing, and nothing leaves your PC. You learn what each check means, so you can judge a report yourself. It works for any player with a PC and a command prompt.</li><li><strong>Shortcomings.</strong> It takes more typing. Long jobs, such as a release check or a full test round, take many steps, and it is easy to skip one.</li></ul><h3 id="ai-assisted">AI-assisted</h3><ul><li><strong>Benefits.</strong> You can ask in plain words. The agent chains the steps and drafts the results for you. The starfield-agent skills follow a careful order: they ask about permission first, they never compile scripts in release mode, and they leave every upload to you.</li><li><strong>Shortcomings.</strong> It usually costs money. The agent can misread a report or invent a Papyrus function name (sf-papyrus-ref helps it check names). Its service sees what it reads. You still need to check its claims against the tools&#x27; own output.</li></ul></section>
+<section class="cat" id="where-to-start" style="--h: 100"><h2>Where to start</h2><ul><li><strong>New to modding tools:</strong> start with <a href="start.html">Getting started</a>, then <a href="manual/p1-load-order.html">Check and improve a load order</a> in Part 1.</li><li><strong>Comfortable with a command prompt and an agent:</strong> read <a href="start.html">Getting started</a>, then <a href="ai/setup.html">Set up an AI agent</a>, then the Part 2 page for your task.</li><li><strong>Modders:</strong> <a href="manual/m5-test-debug.html">Test and debug a mod</a> and <a href="manual/m6-release.html">Release a mod</a> are useful even if you never build with code.</li><li><strong>Wondering how PMT fits with the tools you already use:</strong> read <a href="manual/p5-compare.html">How PMT compares with other tools</a>.</li></ul><div class="callout c-note" role="note"><div class="ct">Note</div><p>PMT is free, and so are Vortex, MO2, LOOT and xEdit. An AI agent usually is not. If you don&#x27;t want to pay for one, Part 1 covers every task by hand.</p></div></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
 </div>
-<script src="assets/site.js"></script>
+<script>
+// Copy buttons on the command blocks.
+(function () {
+  [].forEach.call(document.querySelectorAll('.cmd .copy'), function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.cmd').querySelector('pre').innerText;
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  });
+})();
+</script>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). The hub uses
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+</script>
 </body>
 </html>
