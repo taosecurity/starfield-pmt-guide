@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 (Vortex import tested)
+
+### What's new
+
+A Vortex test corrected the advice on applying a save's load order. In Vortex, Load Order… → Load Order Import sets the order exactly and turns plugins on or off to match the file, and it skips a plugin that isn't installed without any message, so check "What you need" first. The Saves, bug reports and patch day page (both halves) now says so.
+
 ## 2026-11-29 (sf-load-order 0.4.0)
 
 ### What's new
