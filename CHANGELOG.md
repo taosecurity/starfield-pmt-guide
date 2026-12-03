@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-03 (tool releases of 2026-11-27 to 2026-12-02)
+
+### What's new
+
+The guide covers the tool releases of 2026-11-27 to 2026-12-02, in both halves of every page that changed. sf-mod-build 0.7.0 makes voice and lip files for new dialogue lines from your WAVs (`voice`, since 0.6.0, with `reuse` and `replace` in 0.7.0), compares a zip with another zip, a folder or the game's Data folder (`verify`), writes a `<zip>.files.sha256` file with every zip, dates a zip's files from the mod's last git commit, and with `"xbox": true` also writes a `Main_ps.ba2` copy for PlayStation 5. The quest page now has a section on voice for new dialogue, and the old sentence that called voice files Creation Kit work is corrected on the quest, mechanics and tools pages. sf-mod-check 0.28.0 and 0.29.0 add `text` (every string a plugin shows the player), a `patch check` that exits 2 when the patch isn't in the load order, and new rules for `edit`; the pages also teach `lines`, `voice-lines`, `voice-format` and `find --refs` and `--versions`. sf-test-plan 0.5.1 adds `compare-builds`, and `logs` needs `--force` to replace an existing marks file. papyrus-log-check 0.5.0 adds the prefix mode. BuildKit 0.6.2 and 0.6.3 change how on/off options end (DISABLE or ENABLE) and make a missing extra folder for `GameData` an error. sf-patch-day 0.5.3 says that no SFSE plugins are installed on Game Pass and exits 0. The page on triage names "translations added" beside the two translation kinds and says that a cell or worldspace row shows only the field type. The quest page also fixes the order for fragments: run `IdLock.Apply` before `Quests.Fragments`. The guide's commands are now run against the released tools by recipe tests, and the Coming next list names every "Not in PMT yet" box.
+
+### Example
+
+Check what a plugin shows the player, with sf-mod-check 0.29.0 (a run on the quest tutorial's plugin on 2026-12-03, other lines left out):
+
+    > sf-mod-check text dist\PMTTutorialCourier.esm
+    RESULT: text: 14 strings in 5 records (5 new, 0 changed) in PMTTutorialCourier.esm
+
+For the full output of every command, see [sf-mod-check's README](https://github.com/taosecurity/sf-mod-check#readme).
+
 ## 2026-11-29 (same look as the other Richard Presents pages)
 
 ### What's new
@@ -52,6 +67,7 @@ Check that you have the new version:
 
     > sf-mod-check --version
     sf-mod-check 0.23.0 by Richard Bejtlich - GPL-3.0 - https://github.com/taosecurity/sf-mod-check
+    (two more lines follow: the tool's license note and its privacy statement)
 
 ## 2026-11-25 (update 3)
 
