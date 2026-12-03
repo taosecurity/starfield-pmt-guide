@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -313,7 +324,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: Manual &middot; 3 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 1: Manual &middot; 3 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>Part 1: Manual</h1><a class="mirror" href="../ai/index.html">Do this with an agent</a></div>
   <p class="lede">Part 1 shows how to run the PMT tools yourself from a command prompt and read what they report. It has pages for players who manage a load order and for modders who build and release mods.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -321,7 +332,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><p>Part 1 is for people who type the commands and read the reports themselves. You decide what to install, what to change and what to share. The tools only read and report, except the builders, which write your own mod&#x27;s files. PMT runs on a PC; console players can check a mod on a PC, and modders build console versions there.</p><p>If you have not installed anything yet, start with <a href="../start.html">Getting started</a>. If you would rather have an agent run the commands while you decide, see <a href="../ai/index.html">Part 2</a>.</p></div>
 <section class="cat" id="for-players" style="--h: 215"><h2>For players</h2><div class="scroll"><table><thead><tr><th scope="col">Page</th><th scope="col">What it helps you do</th></tr></thead><tbody><tr><td><a href="p1-load-order.html">Check and improve a load order</a></td><td>Find problems in your load order and get a suggested better order.</td></tr><tr><td><a href="p2-evaluate-mod.html">Evaluate a mod before you install it</a></td><td>Look inside a download and see where to start reading before you install it.</td></tr><tr><td><a href="p3-conflicts-patch.html">Find conflicts and build a patch</a></td><td>See which mods change the same record and build a conflict patch for your own game.</td></tr><tr><td><a href="p4-more-players.html">Saves, bug reports and patch day</a></td><td>Check a save, collect logs for a bug report and prepare for a game update.</td></tr><tr><td><a href="p5-compare.html">How PMT compares with other tools</a></td><td>See what PMT does and doesn&#x27;t do next to Vortex, MO2, LOOT, xEdit and the Creations menu.</td></tr></tbody></table></div></section>

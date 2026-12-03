@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -317,7 +328,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: For modders &middot; 7 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 1: For modders &middot; 7 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>Test and debug a mod</h1><a class="mirror" href="../ai/m5-test-debug.html">Do this with an agent</a></div>
   <p class="lede">Turn on Papyrus logging, write a test plan with sf-test-plan, play a test session, collect the logs with sf-log-collector, and read them with papyrus-log-check, which marks each rule PASS, FAIL or NOT SEEN. Before and after saves, checked with sf-save-health, show what a test left behind.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -325,10 +336,17 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Turn on Papyrus logging and check it.</li><li><span class="n">2</span>Write a test plan and a rule file.</li><li><span class="n">3</span>Play a test session on a new character.</li><li><span class="n">4</span>Collect the logs.</li><li><span class="n">5</span>Read them and mark the steps.</li></ol></div>
-<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>sf-test-plan 0.4.1</strong> (Python 3.10 or newer), <strong>papyrus-log-check 0.4.4</strong> (Python 3.9 or newer), <strong>sf-log-collector 2.1.0</strong> (Windows PowerShell 5.1 or 7), <strong>sf-save-health 0.7.4</strong> and <strong>sf-save-reader 0.1.3</strong> (the .NET 9 runtime), and <strong>sf-mod-build 0.6.0</strong> for <code>doctor</code>. Install them as in <a href="../start.html">Getting started</a>.</li><li><strong>Scripts that log.</strong> The tools only check what your mod writes. Your scripts need <code>Debug.Trace</code> lines with a mod prefix, and you must never compile with <code>-release</code>, which strips them. Code builders get a &quot;Show Debug Messages (PC only)&quot; switch from BuildKit&#x27;s <code>GameplayOptions.Debug</code>. It lives in the mod&#x27;s own Gameplay Options group and is off by default.</li><li><strong>A new character.</strong> Test on a new character so old saves can&#x27;t hide a problem.</li><li><strong>Your setup.</strong> Steam and Game Pass use the same <code>Documents\My Games\Starfield</code> folder. Vortex doesn&#x27;t move <code>StarfieldCustom.ini</code>, so edit it in Documents. Under Mod Organizer 2 (MO2), if the profile uses profile-specific INIs, edit the profile&#x27;s <code>StarfieldCustom.ini</code>. Logs still go to Documents. The log collector needs <code>-MO2Path</code> for MO2.</li><li><strong>A backup</strong> of your saves before a test, and the game closed before you collect logs.</li></ul></section>
+<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>sf-test-plan 0.5.1</strong> (Python 3.10 or newer), <strong>papyrus-log-check 0.5.0</strong> (Python 3.9 or newer), <strong>sf-log-collector 2.1.0</strong> (Windows PowerShell 5.1 or 7), <strong>sf-save-health 0.7.4</strong> and <strong>sf-save-reader 0.1.3</strong> (the .NET 9 runtime), and <strong>sf-mod-build 0.7.0</strong> for <code>doctor</code>. Install them as in <a href="../start.html">Getting started</a>.</li><li><strong>Scripts that log.</strong> The tools only check what your mod writes. Your scripts need <code>Debug.Trace</code> lines with a mod prefix, and you must never compile with <code>-release</code>, which strips them. Code builders get a &quot;Show Debug Messages (PC only)&quot; switch from BuildKit&#x27;s <code>GameplayOptions.Debug</code>. It lives in the mod&#x27;s own Gameplay Options group and is off by default.</li><li><strong>A new character.</strong> Test on a new character so old saves can&#x27;t hide a problem.</li><li><strong>Your setup.</strong> Steam and Game Pass use the same <code>Documents\My Games\Starfield</code> folder. Vortex doesn&#x27;t move <code>StarfieldCustom.ini</code>, so edit it in Documents. Under Mod Organizer 2 (MO2), if the profile uses profile-specific INIs, edit the profile&#x27;s <code>StarfieldCustom.ini</code>. Logs still go to Documents. The log collector needs <code>-MO2Path</code> for MO2.</li><li><strong>A backup</strong> of your saves before a test, and the game closed before you collect logs.</li></ul></section>
 <section class="cat" id="steps" style="--h: 160"><h2>Steps</h2><h3 id="1-turn-on-papyrus-logging">1. Turn on Papyrus logging</h3><p>In <code>Documents\My Games\Starfield\StarfieldCustom.ini</code> add a <code>[Papyrus]</code> section with these three lines, then restart the game.</p><pre class="out"><code>[Papyrus]
 bEnableLogging=1
 bEnableTrace=1

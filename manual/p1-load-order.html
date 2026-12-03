@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -314,7 +325,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: For players &middot; 4 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 1: For players &middot; 4 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>Check and improve a load order</h1><a class="mirror" href="../ai/p1-load-order.html">Do this with an agent</a></div>
   <p class="lede">sf-load-order reads your load order and tells you in plain words what is wrong, such as a patch that loads before its master, and suggests a better order. It can also sort a whole load order with its sort command.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -322,7 +333,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Close the game and finish any changes in your mod manager.</li><li><span class="n">2</span>Run the check for your setup.</li><li><span class="n">3</span>Read report.txt, starting with the Top 10.</li><li><span class="n">4</span>Back up, then apply the suggested order yourself.</li></ol></div>
 <section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>sf-load-order 0.4.0</strong>, installed as in <a href="../start.html">Getting started</a>. It needs Python 3.9 or newer.</li><li><strong>Optional: sf-mod-check 0.8.0 or newer</strong>, if you also want record conflicts in the report. Put it on your PATH, or point to it with <code>--sf-mod-check EXE</code>. <a href="p3-conflicts-patch.html">P3</a> explains record conflicts.</li><li><strong>Your setup.</strong> The game reads a file called Plugins.txt to learn which plugins are active and in what order, and the game also rewrites that file. A manager and the game can therefore overwrite each other. <a href="https://taosecurity.github.io/starfield-load-order-facts/" target="_blank" rel="noopener">Starfield Load Order Facts</a> shows the tests behind this.</li><li><strong>A backup.</strong> Copy your Plugins.txt, or your manager&#x27;s profile, somewhere safe before you apply anything.</li><li><strong>A quiet game.</strong> Don&#x27;t run the check while the game or your mod manager is changing the load order.</li><li><strong>A PC.</strong> PMT reads PC files only, so it can&#x27;t check a console load order.</li></ul><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>The log and the reports hold your folder names. Read them before you post them anywhere.</p></div></section>

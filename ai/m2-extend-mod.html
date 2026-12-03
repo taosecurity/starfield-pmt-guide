@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -316,7 +327,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 2: For modders &middot; 6 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 2: For modders &middot; 6 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>Extend another author&#x27;s mod with an agent</h1><a class="mirror" href="../manual/m2-extend-mod.html">Do this by hand</a></div>
   <p class="lede">Your agent can plan and build an add-on plugin that uses another author&#x27;s mod as a master, and run every check with the master&#x27;s folder given. It asks about permission first, and you keep the author&#x27;s reply.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -324,7 +335,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <section class="cat" id="what-to-ask" style="--h: 215"><h2>What to ask</h2><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>I want to add new NPC types to a spawner mod by another author. Before you build anything, tell me what permission I need and what I should keep.</code></pre></div><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>Make an add-on plugin that uses the original as a master and adds my own records without changing theirs. Use a prefix and stable IDs.</code></pre></div><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>Check the add-on against the other author&#x27;s folder and tell me each RESULT line and exit code.</code></pre></div></section>
 <section class="cat" id="what-the-agent-runs" style="--h: 160"><h2>What the agent runs</h2><p>The starfield-agent skill <code>rebuild-mod</code> asks about permission first, and the skill <code>build-mod</code> builds and checks. Other agents follow sf-mod-build&#x27;s AGENTS.md and sf-mod-check&#x27;s AGENTS.md, which tell them to use <code>--masters-dir</code> for add-ons. The commands match the <a href="../manual/m2-extend-mod.html">manual page</a>.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-build build --masters-dir &lt;folder of OtherMod&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-build check --masters-dir &lt;folder of OtherMod&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check check MyMod.esm --masters-dir &lt;folder of OtherMod&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check gap MyMod.esm --masters-dir &lt;folder of OtherMod&gt;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check release MyMod-0.1.0.zip --masters-dir &lt;folder of OtherMod&gt; --master-archive &quot;&lt;folder of OtherMod&gt;\OtherMod - Main.ba2&quot;</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-cut-check scan --plugin MyMod.esm --masters-dir &lt;folder of OtherMod&gt;</code></pre></div><p>To read the conversations of one of the other author&#x27;s NPCs or quests before it builds, the agent can use <code>scenes</code> (since sf-mod-check 0.24.0, released 2026-11-26). It prints the conversations as a tree, one section per scene, with a table of the player&#x27;s choices and where each leads. It changes nothing. The agent can run it again on your own quest to find broken jumps and choices with no way out.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check scenes OM_Quest --plugin &quot;&lt;folder of OtherMod&gt;\OtherMod.esm&quot;</code></pre></div><p><code>check</code> with <code>--masters-dir</code> also reads the add-on&#x27;s own archive, so its own scripts count as found (sf-mod-check 0.16.2 or newer). <code>--master-archive</code> takes the archive&#x27;s full path. Both <code>build</code> and <code>check</code> take <code>--masters-dir</code>, once per folder. For the builder code, the worked example &quot;An add-on for another author&#x27;s mod&quot; is in <a href="https://github.com/taosecurity/BuildKit#an-add-on-for-another-authors-mod" target="_blank" rel="noopener">BuildKit&#x27;s README</a>, section &quot;More examples&quot; (back since BuildKit version 0.6.1, after the 0.6.0 README dropped it). If the builder writes a second plugin, the agent lists it in <code>parts</code>, and sf-mod-build (since version 0.5.0) writes one zip per plugin and checks each one.</p></section>

@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -316,7 +327,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 2: For modders &middot; 6 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 2: For modders &middot; 6 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>Test and debug a mod with an agent</h1><a class="mirror" href="../manual/m5-test-debug.html">Do this by hand</a></div>
   <p class="lede">Your agent drafts the test plan and the rule file, collects the logs after you play, reads the report and drafts the result for each step. You play the game, mark the steps and decide what to fix.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -324,7 +335,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <section class="cat" id="what-to-ask" style="--h: 215"><h2>What to ask</h2><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>Write a test plan for MyMod for a new character, with five to eight smoke steps and the console commands to try. Check it and build the page.</code></pre></div><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>I&#x27;ve played the session and quit the game. Collect the logs with a save pair, read them with the rule file, and draft the result for each step.</code></pre></div><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>Compare my before and after saves and tell me exactly what changed. Say what the tool didn&#x27;t check.</code></pre></div></section>
 <section class="cat" id="what-the-agent-runs" style="--h: 160"><h2>What the agent runs</h2><p>The starfield-agent skills <code>test-plan</code> and <code>log-review</code> cover this task, and <code>logging-rules</code> covers the <code>Debug.Trace</code> and debug switch rules. Other agents follow each tool&#x27;s AGENTS.md: sf-test-plan, papyrus-log-check, sf-log-collector and sf-save-health. The commands match the <a href="../manual/m5-test-debug.html">manual page</a>.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-build doctor</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-test-plan new MyMod.testplan.md --mod MyMod</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-test-plan check MyMod.testplan.md</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-test-plan build MyMod.testplan.md</code></pre></div><p>Before <code>rules</code>, the agent adds a <code>log: &lt;id&gt;</code> line under each step the log can prove. <code>rules</code> writes one rule per id, and on the starter plan, which has none, it writes nothing (<code>0 log ids on 0 steps</code>).</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-test-plan rules MyMod.testplan.md --prefix MYM --plugin MyMod.esm</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>powershell -ExecutionPolicy Bypass -File .\Collect-StarfieldTestLogs.ps1 -SavePair</code></pre></div><p>To share the zip, the agent adds <code>-Redact</code>, which hides your Windows user name, computer name, user folder and Steam account number in the copied text files:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>powershell -ExecutionPolicy Bypass -File .\Collect-StarfieldTestLogs.ps1 -SavePair -Redact</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>python -I papyrus_log_check.py &lt;StarfieldLogs-zip&gt; --rules MyMod.logrules.json</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-test-plan logs &lt;report.json&gt; --plan MyMod.testplan.md</code></pre></div><p><code>logs</code> finds your mod in the report by the plan&#x27;s <code>mod:</code> line. If the rule file names the mod differently, the agent adds <code>--mod &lt;name&gt;</code>.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health solo &lt;StarfieldLogs-zip&gt;</code></pre></div><p><code>solo</code> needs a zip made with <code>-SavePair</code>. Without the pair, it exits 3.</p><p>For a quest, the agent starts from the quest tutorial&#x27;s plan and rule file in this guide&#x27;s repository (<code>examples/PMTTutorialCourier/</code>, with one check per stage and a <code>getstage</code> check). The tools&#x27; own made-up quest example, Tidewater Errand, ships in the release zips since sf-test-plan version 0.4.1 (<code>examples\QuestExample.testplan.md</code> and its rule file) and papyrus-log-check version 0.4.3 (<code>examples\example-quest.log</code> and <code>example-quest.logrules.json</code>). The agent changes the names, the quest ID and the log lines to yours. Before you play, the agent runs <code>sf-mod-check check</code> on the built plugin: since sf-mod-check version 0.19.0 it warns about a stage that nothing in the plugin sets (<code>quest-stage-unset</code>) and about a script that sets a stage the quest doesn&#x27;t have (<code>quest-stage-missing</code>). It can&#x27;t see a stage that another mod or the game&#x27;s engine sets, so your play test is still the proof (<a href="m4-quest-mod.html">Build a quest mod with an agent</a> shows the check on the tutorial quest). In the tutorial&#x27;s folder:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-test-plan check PMTTutorialCourier.testplan.md --rules PMTTutorialCourier.logrules.json</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-reader quests &lt;save.sfs&gt; --filter &lt;name&gt; --details</code></pre></div><p>The collector must run only when the game is closed. In a scripted run an agent adds <code>-NoPrompt</code>. The agent runs it as the Windows user who plays.</p></section>

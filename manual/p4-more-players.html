@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -315,7 +326,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: For players &middot; 5 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 1: For players &middot; 5 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>Saves, bug reports and patch day</h1><a class="mirror" href="../ai/p4-more-players.html">Do this with an agent</a></div>
   <p class="lede">This page covers five jobs for players. You can check a save against your mods, collect logs for a good bug report, check your Starfield Script Extender plugins and see which Creations changed after a game update, look up voice lines and game data, and get the load order a save needs.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -323,9 +334,16 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> A Vortex test corrected the advice on applying a save&#x27;s load order. Load Order Import in Vortex sets the order exactly and skips a plugin that isn&#x27;t installed without any message, so check the &quot;What you need&quot; list first.</li><li><strong>2026-11-29.</strong> The page teaches sf-load-order 0.4.0&#x27;s new commands <code>keep</code>, <code>match-saves</code> and <code>from-save</code>, which help when you have a save but not the load order that went with it.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> A Vortex test corrected the advice on applying a save&#x27;s load order. Load Order Import in Vortex sets the order exactly and skips a plugin that isn&#x27;t installed without any message, so check the &quot;What you need&quot; list first.</li><li><strong>2026-11-29.</strong> The page teaches sf-load-order 0.4.0&#x27;s new commands <code>keep</code>, <code>match-saves</code> and <code>from-save</code>, which help when you have a save but not the load order that went with it.</li></ul><details class="news-older"><summary style="cursor: pointer; color: var(--muted)">Earlier changes (1)</summary><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></details></section>
 
-<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>The tools for the job you choose</strong>, installed as in <a href="../start.html">Getting started</a>: sf-save-health 0.7.4 and sf-save-reader 0.1.3 for saves, sf-log-collector 2.1.0 and papyrus-log-check 0.4.4 for bug reports, sf-patch-day 0.5.3 for patch day, StarfieldVoiceTool 0.10.0 for voice lines, and sf-load-order 0.4.0 with sf-save-reader for the load order a save needs.</li><li><strong>Your setup.</strong> Steam saves are in <code>Documents\My Games\Starfield\Saves</code>. Game Pass saves live in an Xbox container, and you must export them to <code>.sfs</code> files first (see the limit note below). Vortex works as it is. Under Mod Organizer 2 (MO2), run the save tools from MO2 as an executable, or every mod looks missing.</li><li><strong>Backups.</strong> Copy your saves to a safe folder before you test anything with them.</li></ul></section>
+<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>The tools for the job you choose</strong>, installed as in <a href="../start.html">Getting started</a>: sf-save-health 0.7.4 and sf-save-reader 0.1.3 for saves, sf-log-collector 2.1.0 and papyrus-log-check 0.5.0 for bug reports, sf-patch-day 0.5.3 for patch day, StarfieldVoiceTool 0.10.1 for voice lines, and sf-load-order 0.4.0 with sf-save-reader for the load order a save needs.</li><li><strong>Your setup.</strong> Steam saves are in <code>Documents\My Games\Starfield\Saves</code>. Game Pass saves live in an Xbox container, and you must export them to <code>.sfs</code> files first (see the limit note below). Vortex works as it is. Under Mod Organizer 2 (MO2), run the save tools from MO2 as an executable, or every mod looks missing.</li><li><strong>Backups.</strong> Copy your saves to a safe folder before you test anything with them.</li></ul></section>
 <section class="cat" id="steps" style="--h: 160"><h2>Steps</h2><h3 id="part-1-check-a-save">Part 1: Check a save</h3><p><code>check</code> compares one save with the mods installed now. Give it your Plugins.txt so it can also check the load order.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health check &quot;&lt;save.sfs&gt;&quot; --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot;</code></pre></div><p>To see what a mod did to a save, make two manual saves, one before and one after the change, then compare them. <code>solo</code> reports only what changed. It refuses an exit save, the same save twice, saves from two different characters, or an &quot;after&quot; save older than the &quot;before&quot; save, and then exits 3.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health solo --before &quot;&lt;before.sfs&gt;&quot; --after &quot;&lt;after.sfs&gt;&quot;</code></pre></div><p>To see what a save still remembers about a mod you removed, list the quests. The <code>--data</code> option makes it warn about quests whose plugin is gone, and <code>--details</code> lists each quest&#x27;s stages and objectives.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-reader quests &quot;&lt;save.sfs&gt;&quot; --data --details</code></pre></div><p>Before you share any output, add <code>--redact</code>. It hides your character name, Windows user name, computer name and profile folder. Plugin names, form IDs and quest names stay.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-save-health check &quot;&lt;save.sfs&gt;&quot; --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot; --redact</code></pre></div><h3 id="part-2-make-a-good-bug-report">Part 2: Make a good bug report</h3><p>First turn on Papyrus logging. In <code>Documents\My Games\Starfield\StarfieldCustom.ini</code>, add these lines, then restart the game:</p><pre class="out"><code>[Papyrus]
 bEnableLogging=1
 bEnableTrace=1

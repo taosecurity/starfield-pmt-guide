@@ -24,7 +24,7 @@
      3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
      4. Header (header#top, .eyebrow, h1, .lede, .byline)
      5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
-     6. What's new (section.cat.news)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
      7. Footer
      8. Narrow screens (the menu becomes a row of chips)
      9. Smooth scrolling (only when the reader allows motion)
@@ -139,14 +139,25 @@ section.cat pre code { background: none; }
   border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
 
 
-/* ---- 6. What's new -------------------------------------------------------------------------
-   Right after the header (after the stat tiles where a page has them). A warm panel, hue 25,
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page; mods-panel.html beside this file holds a copy):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
    with the heading inside it; items newest first, each starting with a bold date.
    Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
      <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
    Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
    .news sets hue 25 even if the inline style is left out. */
 section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
 
 
 /* ---- 7. Footer -----------------------------------------------------------------------------
@@ -317,7 +328,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: For players &middot; 7 sections &middot; page built 2026-11-30 15:15 UTC</p>
+  <p class="eyebrow">Part 1: For players &middot; 7 sections &middot; page built 2026-12-03 15:58 UTC</p>
   <div class="titlebar"><h1>How PMT compares with other tools</h1><a class="mirror" href="../ai/p5-compare.html">Do this with an agent</a></div>
   <p class="lede">This page compares PMT with Vortex, Mod Organizer 2, LOOT, xEdit and the in-game Creations menu, and says when to use PMT together with each one. PMT checks and reports, while those tools install, sort, edit and order your mods, so most players use PMT alongside them rather than instead of them.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -325,7 +336,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   
 </header>
 
-<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <section class="cat" id="the-short-answer" style="--h: 215"><h2>The short answer</h2><p>PMT doesn&#x27;t replace the tools you already use. Vortex and Mod Organizer 2 (MO2) install and remove mods. LOOT sorts a load order. xEdit edits records. The in-game Creations menu installs and orders Creations. PMT checks what those tools produced, explains problems in plain words, checks saves and logs, and builds mods from code. It never installs, applies a load order, edits another author&#x27;s plugin or uploads. sf-load-order <code>sort</code> builds an order, but you apply it.</p><div class="callout c-note" role="note"><div class="ct">Note</div><p>Starfield reads Plugins.txt itself when it starts, and the game rewrites that file when it launches and when you move a Creation in the Creations menu. See <a href="https://taosecurity.github.io/starfield-load-order-facts/" target="_blank" rel="noopener">Starfield Load Order Facts</a> for the tests behind this. Some older xEdit documentation says the game doesn&#x27;t read Plugins.txt. That is out of date.</p></div></section>
 <section class="cat" id="versions-compared" style="--h: 160"><h2>Versions compared</h2><p>These are the versions this page describes, as seen on 2026-11-24.</p><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Source</th></tr></thead><tbody><tr><td>PMT</td><td>The 15 tools at the versions on <a href="../start.html">Getting started</a></td><td>Each tool&#x27;s release</td></tr><tr><td>Vortex</td><td>2.11.0 (2026-11-18)</td><td><a href="https://github.com/Nexus-Mods/Vortex/releases" target="_blank" rel="noopener">Vortex releases</a> and the <a href="https://github.com/Nexus-Mods/Vortex/tree/v2.11.0" target="_blank" rel="noopener">v2.11.0 source</a></td></tr><tr><td>Mod Organizer 2</td><td>2.5.2 (2024-08-04) is the last stable release. 2.5.3 beta 12 (2026-05-23) is shared on the MO2 Discord.</td><td><a href="https://github.com/ModOrganizer2/modorganizer/releases" target="_blank" rel="noopener">MO2 releases</a> and the <a href="https://github.com/ModOrganizer2/modorganizer-game_bethesda" target="_blank" rel="noopener">Starfield support</a></td></tr><tr><td>LOOT</td><td>0.29.2 (2026-08-16), with the Starfield masterlist on its v0.29 branch (last changed 2026-06-19)</td><td><a href="https://github.com/loot/loot/releases" target="_blank" rel="noopener">LOOT releases</a> and the <a href="https://github.com/loot/starfield/tree/v0.29" target="_blank" rel="noopener">Starfield masterlist</a></td></tr><tr><td>xEdit</td><td>4.1.5s (2026-11-20) is the newest tagged build on GitHub, with its notes in whatsnew.md. The newest GitHub release with files is still 4.1.5f (2024-04-28), and newer builds are shared on the xEdit Discord.</td><td>The <a href="https://github.com/TES5Edit/TES5Edit/releases" target="_blank" rel="noopener">GitHub releases</a> and the <a href="https://github.com/TES5Edit/TES5Edit/blob/xedit-4.1.5s/whatsnew.md" target="_blank" rel="noopener">4.1.5s notes</a></td></tr><tr><td>Creations menu</td><td>Built into Starfield</td><td><a href="https://help.bethesda.net/app/answers/detail/a_id/63978/" target="_blank" rel="noopener">Bethesda support</a></td></tr></tbody></table></div></section>
