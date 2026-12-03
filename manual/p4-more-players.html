@@ -326,7 +326,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: For players &middot; 5 sections &middot; page built 2026-12-03 16:38 UTC</p>
+  <p class="eyebrow">Part 1: For players &middot; 5 sections &middot; page built 2026-12-03 16:40 UTC</p>
   <div class="titlebar"><h1>Saves, bug reports and patch day</h1><a class="mirror" href="../ai/p4-more-players.html">Do this with an agent</a></div>
   <p class="lede">This page covers five jobs for players. You can check a save against your mods, collect logs for a good bug report, check your Starfield Script Extender plugins and see which Creations changed after a game update, look up voice lines and game data, and get the load order a save needs.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -355,7 +355,7 @@ Compared with: C:\Example\sf-patch-day\ContentCatalog-saved.txt (saved 2026-12-0
 ADDED   Example Quests (TM_22222222-2222-2222-2222-222222222222) version 1.0.0, files: ExampleQuests.esm
 UPDATED Example Ships (TM_11111111-1111-1111-1111-111111111111): version 1.0.0 -&gt; 1.1.0
 Unchanged: 0. Timestamp-only changes (the game rewrites these when you load a save): 0, not shown.
-RESULT: CHANGES: 1 added, 0 removed, 1 updated. Test these Creations before you play; run with --save to make this the new saved copy.</code></pre><p><code>sf-load-order keep --orders orders</code>, run twice on a made-up Plugins.txt: the first run copies it, and the second finds it unchanged.</p><pre class="out"><code>C:\Example\Starfield\Plugins.txt: copied to orders\plugins-20261203-113255.txt
+RESULT: CHANGES: 1 added, 0 removed, 1 updated. Test these Creations before you play; run with --save to make this the new saved copy.</code></pre><p><code>sf-load-order keep --orders orders</code> (a relative folder named <code>orders</code>, not the <code>C:\Example\orders</code> of the command above), run twice on a made-up Plugins.txt: the first run copies it, and the second finds it unchanged.</p><pre class="out"><code>C:\Example\Starfield\Plugins.txt: copied to orders\plugins-20261203-113255.txt
 RESULT: DONE: 1 file(s) copied, 0 unchanged.</code></pre><pre class="out"><code>C:\Example\Starfield\Plugins.txt: same as the newest copy, plugins-20261203-113255.txt; nothing copied
 RESULT: DONE: 0 file(s) copied, 1 unchanged.</code></pre><p><code>sf-mod-check cell CityNewAtlantisLodgeInt</code> on the official plugins (the list of references is cut to its first lines):</p><pre class="out"><code>Cell CityNewAtlantisLodgeInt [06BB29:starfield.esm] &quot;The Lodge&quot; (interior)
   location: CityNewAtlantisLodgeLocation [27C8ED:Starfield.esm]

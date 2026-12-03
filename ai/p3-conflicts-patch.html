@@ -325,7 +325,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 2: For players &middot; 4 sections &middot; page built 2026-12-03 16:38 UTC</p>
+  <p class="eyebrow">Part 2: For players &middot; 4 sections &middot; page built 2026-12-03 16:40 UTC</p>
   <div class="titlebar"><h1>Find conflicts and build a patch with an agent</h1><a class="mirror" href="../manual/p3-conflicts-patch.html">Do this by hand</a></div>
   <p class="lede">Your agent runs the conflict report, explains it in plain words and proposes which mod should win each important record. It can build the patch, which merges quests and dialogue since sf-mod-check version 0.19.0, but you choose the winners.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -348,7 +348,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 RESULT: OK, 0 lost-change entries (0 official, 0 mod vs mod), 0 benign entries shown apart, 0 ITMs, 0 load-order problems (report: C:\Example\sf-mod-check-conflict\report.html; 3 s)</code></pre><pre class="out"><code>sf-mod-check 0.29.0 overrides: records held by 2 or more non-official plugins, in 20 plugins (Plugins.txt (C:\Example\Plugins.txt), 2 active entries)
 RESULT: no record is held by 2 or more non-official plugins</code></pre><p><code>patch</code> with nothing to patch (exit 0), and <code>patch check</code> on a patch that isn&#x27;t active (exit 2):</p><pre class="out"><code>0 records overridden by mods
 RESULT: OK, nothing to patch: 0 forwardable fields, 0 records not built (report: C:\Example\patch-out\patch-report.md; 1 s)</code></pre><pre class="out"><code>NOTE [patch-off] ConflictPatch.esm isn&#x27;t in the load order (it isn&#x27;t active in Plugins.txt), so nothing else was checked.
-RESULT: NOT CHECKED (the patch isn&#x27;t in the load order; nothing was checked)</code></pre><p><code>find Health</code> (the 22 s run time depends on your PC):</p><pre class="out"><code>sf-mod-check 0.29.0 find: Health in 18 plugins (Plugins.txt (C:\Example\Plugins-official.txt), 0 active entries)
+RESULT: NOT CHECKED (the patch isn&#x27;t in the load order; nothing was checked)</code></pre><p><code>find Health</code> (the 22 s run time depends on your PC). The field list is cut to two fields, and <code>Flags</code> is the raw number the plugin holds:</p><pre class="out"><code>sf-mod-check 0.29.0 find: Health in 18 plugins (Plugins.txt (C:\Example\Plugins-official.txt), 0 active entries)
 
 Health [0002D4:Starfield.esm] AVIF &quot;Health&quot;
   defined in: Starfield.esm (base game)
@@ -356,7 +356,7 @@ Health [0002D4:Starfield.esm] AVIF &quot;Health&quot;
   fields:
     Abbreviation: &quot;HP&quot;
     Flags: 2550235184
-RESULT: FOUND 1 record (22 s)</code></pre><p>A real conflict between two other authors&#x27; mods can&#x27;t be shown from public files, so the Example on the manual page is made up.</p></section>
+RESULT: FOUND 1 record (22 s)</code></pre><p>A real conflict between two other authors&#x27; mods can&#x27;t be shown from public files, so the example on the manual page is a made-up case.</p></section>
 <section class="cat" id="what-stays-your-decision" style="--h: 190"><h2>What stays your decision</h2><ul><li>Which mod wins each conflict. The agent suggests, and you choose.</li><li>Installing <code>ConflictPatch.esm</code> and placing it last in your load order.</li><li>Keeping the patch private. It holds other authors&#x27; data, so the agent must never publish, share or upload it, and you shouldn&#x27;t either.</li><li>Whether to use xEdit for the scenes, dialogue branches and other records the patch doesn&#x27;t build, and doing that work, since an agent can&#x27;t drive xEdit&#x27;s window.</li></ul><p>Read the <a href="../appendix/guardrails.html">guardrails</a> before you let an agent act on your files.</p></section>
 
 <p class="mirror-end"><a class="mirror" href="../manual/p3-conflicts-patch.html">Do this by hand</a></p>
