@@ -268,6 +268,38 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   ol.flow { flex-direction: column; gap: 26px; }
   ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
 }
+
+/* diagrams: inline SVG figures from diagrams.py ("@diagram <name>" lines; the Conflict handling page, 2026-12-13) */
+:root {
+  --dg-box: #ffffff; --dg-box-bd: #b9c1cf; --dg-layer: #e7ebf4; --dg-layer-bd: #8f9bb3;
+  --dg-good: #dcf2e3; --dg-good-bd: #4f9a6a; --dg-part: #fbedd2; --dg-part-bd: #c08a2e;
+  --dg-none: #eceef1; --dg-none-bd: #a7adb8; --dg-bad: #f8dcdc; --dg-bad-bd: #c0504d; --dg-arrow: #5d6678;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; } }
+:root[data-theme="dark"] {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; }
+figure.diagram { margin: 14px 0; display: grid; gap: 8px; min-width: 0; }
+figure.diagram .dg-scroll { min-width: 0; max-width: 100%; overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+figure.diagram figcaption { font-size: 14px; color: var(--muted); }
+svg.dg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+svg.dg .dg-t { font-size: 13px; font-weight: 650; fill: var(--fg); }
+svg.dg .dg-b { font-size: 12.5px; fill: var(--fg); }
+svg.dg .dg-h { font-size: 13px; font-weight: 700; fill: var(--fg); }
+svg.dg .dg-l { font-size: 11.5px; fill: var(--muted); }
+svg.dg .dg-a { stroke: var(--dg-arrow); stroke-width: 1.4; fill: none; }
+svg.dg .dg-ah { fill: var(--dg-arrow); }
+svg.dg .dg-box { fill: var(--dg-box); stroke: var(--dg-box-bd); }
+svg.dg .dg-layer { fill: var(--dg-layer); stroke: var(--dg-layer-bd); }
+svg.dg .dg-good { fill: var(--dg-good); stroke: var(--dg-good-bd); }
+svg.dg .dg-part { fill: var(--dg-part); stroke: var(--dg-part-bd); }
+svg.dg .dg-none { fill: var(--dg-none); stroke: var(--dg-none-bd); }
+svg.dg .dg-bad { fill: var(--dg-bad); stroke: var(--dg-bad-bd); }
 </style>
 </head>
 <body>
@@ -323,13 +355,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 <li><a class="edge" style="--h: 295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
 <li class="grp">Appendix</li>
 <li><a class="edge" style="--h: 175" href="../appendix/tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/conflict-handling.html">Conflict handling</a></li>
 <li><a class="edge" style="--h: 175" href="../appendix/guardrails.html">Guardrails</a></li>
 <li><a class="edge" style="--h: 175" href="../appendix/glossary.html">Glossary</a></li>
 <li><a class="edge" style="--h: 175" href="../appendix/report-problem.html">Report a problem</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Part 1: For modders &middot; 8 sections &middot; page built 2026-12-11 09:03 UTC</p>
+  <p class="eyebrow">Part 1: For modders &middot; 8 sections &middot; page built 2026-12-13 21:06 UTC</p>
   <div class="titlebar"><h1>Build a mechanics mod for PC and console</h1><a class="mirror" href="../ai/m3-mechanics-mod.html">Do this with an agent</a></div>
   <p class="lede">Follow the tutorial mod Second Wind from an empty project to a checked build that is ready for PC and for a Creations upload. sf-mod-build makes the project and builds it, BuildKit writes the plugin, and sf-mod-check, sf-papyrus-ref and sf-cut-check check the result.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -347,7 +380,7 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 <section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Make the project from the starter template.</li><li><span class="n">2</span>Write the script and the builder.</li><li><span class="n">3</span>Build it with one command.</li><li><span class="n">4</span>Run the checks, including the Creations ones.</li><li><span class="n">5</span>Write the test plan and play-test it.</li></ol></div>
-<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>sf-mod-build 0.8.1</strong> and its starter template, <strong>BuildKit</strong> (the template pins BuildKit 0.6.2, and the build restores it from NuGet, with Mutagen 0.54.4), <strong>sf-mod-check 0.32.0</strong>, <strong>sf-papyrus-ref 0.2.5</strong>, <strong>sf-cut-check 0.2.3</strong> and <strong>sf-test-plan 0.5.1</strong>. Install them and put their folders on PATH as in <a href="../start.html">Getting started</a>.</li><li><strong>Starfield on Steam with the Creation Kit (CK) installed from Steam.</strong> sf-mod-build uses the CK&#x27;s Papyrus compiler, Archive2 and <code>ContentResources.zip</code>. The CK exists only on Steam, so you build on Steam. A mod built against Steam&#x27;s Data folder also works on Game Pass.</li><li><strong>The .NET 9 SDK</strong> and <strong>Python 3.10 or newer</strong> (for sf-test-plan; sf-papyrus-ref needs 3.9 or newer).</li><li><strong>The tutorial&#x27;s source</strong>, if you want to follow along exactly. It is in the folder <code>examples/PMTTutorialSecondWind/</code> of this guide&#x27;s repository (https://github.com/taosecurity/starfield-pmt-guide). Its <code>WALKTHROUGH.md</code> records every command and its real output from 2026-11-24.</li><li>Nothing to back up yet: the build writes only inside your project folder and never in the game folder.</li></ul></section>
+<section class="cat" id="what-you-need" style="--h: 215"><h2>What you need</h2><ul><li><strong>sf-mod-build 0.8.1</strong> and its starter template, <strong>BuildKit</strong> (the template pins BuildKit 0.6.2, and the build restores it from NuGet, with Mutagen 0.54.4), <strong>sf-mod-check 0.33.0</strong>, <strong>sf-papyrus-ref 0.2.5</strong>, <strong>sf-cut-check 0.2.3</strong> and <strong>sf-test-plan 0.5.1</strong>. Install them and put their folders on PATH as in <a href="../start.html">Getting started</a>.</li><li><strong>Starfield on Steam with the Creation Kit (CK) installed from Steam.</strong> sf-mod-build uses the CK&#x27;s Papyrus compiler, Archive2 and <code>ContentResources.zip</code>. The CK exists only on Steam, so you build on Steam. A mod built against Steam&#x27;s Data folder also works on Game Pass.</li><li><strong>The .NET 9 SDK</strong> and <strong>Python 3.10 or newer</strong> (for sf-test-plan; sf-papyrus-ref needs 3.9 or newer).</li><li><strong>The tutorial&#x27;s source</strong>, if you want to follow along exactly. It is in the folder <code>examples/PMTTutorialSecondWind/</code> of this guide&#x27;s repository (https://github.com/taosecurity/starfield-pmt-guide). Its <code>WALKTHROUGH.md</code> records every command and its real output from 2026-11-24.</li><li>Nothing to back up yet: the build writes only inside your project folder and never in the game folder.</li></ul></section>
 <section class="cat" id="the-tutorial-mod" style="--h: 160"><h2>The tutorial mod</h2><p>Second Wind (<code>PMTTutorialSecondWind</code>) is a small mechanics mod. When an enemy hits you while your health is below 25 percent in combat, you regenerate 10 Health a second for 10 seconds, and the HUD says &quot;Second wind!&quot;. It can happen once every 120 seconds. Version 0.1.0 passed its in-game test on 2026-11-24.</p><ul><li><strong>Records, all the mod&#x27;s own:</strong> a quest that starts with the game and runs one script, a magic effect and a spell that restore Health, a HUD message, and a &quot;Show Debug Messages (PC only)&quot; switch in the mod&#x27;s own Gameplay Options group (off by default). It changes no vanilla record.</li><li><strong>Script:</strong> <code>PTSW:SecondWindQuestScript</code> registers for hit events on the player, then checks combat, health and a 120-second cooldown timer. It logs with <code>Debug.Trace</code> and the prefix <code>[PTSW]</code>.</li><li><strong>Console-ready text:</strong> what the player must see is a Message record shown with <code>Message.Show()</code>, which works on Xbox and PlayStation. <code>Debug.Notification</code> appears only behind the debug switch, as PC-only troubleshooting.</li></ul></section>
 <section class="cat" id="steps" style="--h: 265"><h2>Steps</h2><h3 id="1-make-the-project">1. Make the project</h3><p>In the folder where you keep your mods, make the project from the starter template with your own prefix, then check your setup. <code>doctor</code> is read-only. It finds the game, the CK tools, .NET and sf-mod-check, and it prints the INI lines to add for Papyrus logging.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>dotnet new sfmod -n PMTTutorialSecondWind --prefix PTSW --mod-author &quot;PMT Guide&quot;
 cd PMTTutorialSecondWind

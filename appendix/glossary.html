@@ -268,6 +268,38 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
   ol.flow { flex-direction: column; gap: 26px; }
   ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
 }
+
+/* diagrams: inline SVG figures from diagrams.py ("@diagram <name>" lines; the Conflict handling page, 2026-12-13) */
+:root {
+  --dg-box: #ffffff; --dg-box-bd: #b9c1cf; --dg-layer: #e7ebf4; --dg-layer-bd: #8f9bb3;
+  --dg-good: #dcf2e3; --dg-good-bd: #4f9a6a; --dg-part: #fbedd2; --dg-part-bd: #c08a2e;
+  --dg-none: #eceef1; --dg-none-bd: #a7adb8; --dg-bad: #f8dcdc; --dg-bad-bd: #c0504d; --dg-arrow: #5d6678;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; } }
+:root[data-theme="dark"] {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; }
+figure.diagram { margin: 14px 0; display: grid; gap: 8px; min-width: 0; }
+figure.diagram .dg-scroll { min-width: 0; max-width: 100%; overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+figure.diagram figcaption { font-size: 14px; color: var(--muted); }
+svg.dg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+svg.dg .dg-t { font-size: 13px; font-weight: 650; fill: var(--fg); }
+svg.dg .dg-b { font-size: 12.5px; fill: var(--fg); }
+svg.dg .dg-h { font-size: 13px; font-weight: 700; fill: var(--fg); }
+svg.dg .dg-l { font-size: 11.5px; fill: var(--muted); }
+svg.dg .dg-a { stroke: var(--dg-arrow); stroke-width: 1.4; fill: none; }
+svg.dg .dg-ah { fill: var(--dg-arrow); }
+svg.dg .dg-box { fill: var(--dg-box); stroke: var(--dg-box-bd); }
+svg.dg .dg-layer { fill: var(--dg-layer); stroke: var(--dg-layer-bd); }
+svg.dg .dg-good { fill: var(--dg-good); stroke: var(--dg-good-bd); }
+svg.dg .dg-part { fill: var(--dg-part); stroke: var(--dg-part-bd); }
+svg.dg .dg-none { fill: var(--dg-none); stroke: var(--dg-none-bd); }
+svg.dg .dg-bad { fill: var(--dg-bad); stroke: var(--dg-bad-bd); }
 </style>
 </head>
 <body>
@@ -316,13 +348,14 @@ ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; 
 <li><a class="edge" style="--h: 295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
 <li class="grp">Appendix</li>
 <li><a class="edge" style="--h: 175" href="tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="conflict-handling.html">Conflict handling</a></li>
 <li><a class="edge" style="--h: 175" href="guardrails.html">Guardrails</a></li>
 <li><a class="edge cur" style="--h: 175" aria-current="page" href="glossary.html">Glossary</a></li>
 <li><a class="edge" style="--h: 175" href="report-problem.html">Report a problem</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Appendix &middot; 1 section &middot; page built 2026-12-11 09:03 UTC</p>
+  <p class="eyebrow">Appendix &middot; 1 section &middot; page built 2026-12-13 21:06 UTC</p>
   <div class="titlebar"><h1>Glossary</h1></div>
   <p class="lede">This page explains the terms the guide uses, in plain words and in alphabetical order. Each term has its own heading, so other pages can link straight to it.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
