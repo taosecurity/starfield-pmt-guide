@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Richard uses PMT | PMT guide</title>
+<meta name="description" content="This page shows how Richard uses the Public Modding Tools in his own work, stage by stage, from sizing up another author&#x27;s mod to keeping mods working after a game update.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/appendix/how-richard-uses-pmt.html">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* PMT guide: the rules this guide adds on top of the house style (colored chips, commands, callouts, tables, flows). */
+:root {
+  --prop-bg:#efe7f8; --prop-fg:#5b2a8c; --pub-bg:#e3eefc; --pub-fg:#1d4f9c;
+  --fork-bg:#fdf0dc; --fork-fg:#8a4b00; --priv-bg:#fbe8ec; --priv-fg:#9a2c45;
+  --new-bg:#e0f3ea; --new-fg:#17694b; --cl-bg:#eceef3; --cl-fg:#4a5265;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; } }
+:root[data-theme="dark"] {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+
+/* menu: the page list. The page you are on is marked with a.cur, and a page not built yet is plain text. */
+.toc a.cur { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc li.soon span { display: block; padding: 6px 10px; font-size: 14px; line-height: 1.3; opacity: .5; font-family: var(--body); color: var(--side-text); }
+
+/* header */
+header p { margin: 0; }
+.titlebar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.titlebar h1 { flex: 1 1 18rem; min-width: 0; }
+a.mirror { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: var(--pub-bg); color: var(--pub-fg); }
+a.mirror:hover { text-decoration: underline; }
+.mirror-end { margin: 0; }
+.draftbar { color: var(--fork-fg) !important; background: var(--fork-bg); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+mark.unv { background: #ffe14d; color: #3a2a00; padding: 0 3px; border-radius: 3px; font-weight: 700; outline: 2px solid #c88f00; }
+
+/* body text: explainer panels and the plain text before the first panel */
+.lead { display: grid; gap: 12px; min-width: 0; }
+.lead > p, section.cat > p { margin: 0; }
+section.cat h3, .lead > h3 { margin: 8px 0 0; font-size: 16.5px; scroll-margin-top: 16px; }
+section.cat ol, .lead ul, .lead ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat li > ul, section.cat li > ol { margin-top: 6px; }
+section.news li { overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .86em; background: var(--panel2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--panel2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inherit; }
+.ct { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* command blocks */
+.cmd { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0; }
+.cmdh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; background: var(--cl-bg); border-bottom: 1px solid var(--line); }
+.cmdh .lab { font: 700 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--cl-fg); }
+.cmd-ps .cmdh { background: var(--pub-bg); } .cmd-ps .lab { color: var(--pub-fg); }
+.cmd-ask .cmdh { background: var(--new-bg); } .cmd-ask .lab { color: var(--new-fg); }
+.cmd pre { border-radius: 0; background: var(--panel2) !important; }
+button.copy { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { border-color: var(--accent); outline: none; }
+pre.out { border: 1px dashed var(--line); }
+
+/* data tables keep plain frames */
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+
+/* callouts */
+.callout { border: 1px solid var(--line); border-left: 5px solid var(--cl-fg); border-radius: 8px; background: var(--surface); padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.callout p { margin: 0; }
+.callout .ct { color: var(--cl-fg); }
+.callout .more { font-size: 13px; }
+.c-note { border-left-color: var(--pub-fg); } .c-note .ct { color: var(--pub-fg); }
+.c-warning { border-left-color: var(--priv-fg); background: var(--priv-bg); } .c-warning .ct { color: var(--priv-fg); }
+.c-gap { border-left-color: var(--fork-fg); background: var(--fork-bg); } .c-gap .ct { color: var(--fork-fg); }
+.c-limit { border-left-color: var(--prop-fg); background: var(--prop-bg); } .c-limit .ct { color: var(--prop-fg); }
+
+/* step flows */
+section.cat ol.flow, ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; }
+ol.flow li { position: relative; flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+ol.flow li .n { font: 700 12px var(--mono); color: var(--accent); }
+ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 18px; height: 18px; margin-top: -9px; background: var(--muted);
+  clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
+
+@media (max-width: 860px) {
+  ol.flow { flex-direction: column; gap: 26px; }
+  ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
+}
+
+/* diagrams: inline SVG figures from diagrams.py ("@diagram <name>" lines; the Conflict handling page, 2026-12-13) */
+:root {
+  --dg-box: #ffffff; --dg-box-bd: #b9c1cf; --dg-layer: #e7ebf4; --dg-layer-bd: #8f9bb3;
+  --dg-good: #dcf2e3; --dg-good-bd: #4f9a6a; --dg-part: #fbedd2; --dg-part-bd: #c08a2e;
+  --dg-none: #eceef1; --dg-none-bd: #a7adb8; --dg-bad: #f8dcdc; --dg-bad-bd: #c0504d; --dg-arrow: #5d6678;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; } }
+:root[data-theme="dark"] {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; }
+figure.diagram { margin: 14px 0; display: grid; gap: 8px; min-width: 0; }
+figure.diagram .dg-scroll { min-width: 0; max-width: 100%; overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+figure.diagram figcaption { font-size: 14px; color: var(--muted); }
+svg.dg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+svg.dg .dg-t { font-size: 13px; font-weight: 650; fill: var(--fg); }
+svg.dg .dg-b { font-size: 12.5px; fill: var(--fg); }
+svg.dg .dg-h { font-size: 13px; font-weight: 700; fill: var(--fg); }
+svg.dg .dg-l { font-size: 11.5px; fill: var(--muted); }
+svg.dg .dg-a { stroke: var(--dg-arrow); stroke-width: 1.4; fill: none; }
+svg.dg .dg-ah { fill: var(--dg-arrow); }
+svg.dg .dg-box { fill: var(--dg-box); stroke: var(--dg-box-bd); }
+svg.dg .dg-layer { fill: var(--dg-layer); stroke: var(--dg-layer-bd); }
+svg.dg .dg-good { fill: var(--dg-good); stroke: var(--dg-good-bd); }
+svg.dg .dg-part { fill: var(--dg-part); stroke: var(--dg-part-bd); }
+svg.dg .dg-none { fill: var(--dg-none); stroke: var(--dg-none-bd); }
+svg.dg .dg-bad { fill: var(--dg-bad); stroke: var(--dg-bad-bd); }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Guide pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge" style="--h: 215" href="#how-the-work-is-split">How the work is split</a></li>
+<li><a class="sec edge" style="--h: 160" href="#evaluate">Evaluate</a></li>
+<li><a class="sec edge" style="--h: 265" href="#develop">Develop</a></li>
+<li><a class="sec edge" style="--h: 190" href="#patch">Patch</a></li>
+<li><a class="sec edge" style="--h: 320" href="#release">Release</a></li>
+<li><a class="sec edge" style="--h: 100" href="#update">Update</a></li>
+<li><a class="sec edge" style="--h: 240" href="#in-house-tools">In-house tools</a></li>
+<li><a class="sec edge" style="--h: 295" href="#what-stays-private">What stays private</a></li>
+<li class="grp">Home</li>
+<li><a class="edge" style="--h: 215" href="../index.html">Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge" style="--h: 160" href="../start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge" style="--h: 265" href="../manual/index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge" style="--h: 190" href="../manual/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 190" href="../manual/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 190" href="../manual/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 190" href="../manual/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 190" href="../manual/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge" style="--h: 320" href="../manual/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 320" href="../manual/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 320" href="../manual/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 320" href="../manual/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 320" href="../manual/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 320" href="../manual/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 320" href="../manual/m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge" style="--h: 100" href="../ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge" style="--h: 100" href="../ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge" style="--h: 240" href="../ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge" style="--h: 295" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge" style="--h: 175" href="tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="conflict-handling.html">Conflict handling</a></li>
+<li><a class="edge cur" style="--h: 175" aria-current="page" href="how-richard-uses-pmt.html">How Richard uses PMT</a></li>
+<li><a class="edge" style="--h: 175" href="guardrails.html">Guardrails</a></li>
+<li><a class="edge" style="--h: 175" href="glossary.html">Glossary</a></li>
+<li><a class="edge" style="--h: 175" href="report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Appendix &middot; 8 sections &middot; page built 2026-12-13 21:09 UTC</p>
+  <div class="titlebar"><h1>How Richard uses PMT</h1></div>
+  <p class="lede">This page shows how Richard uses the Public Modding Tools in his own work, stage by stage, from sizing up another author&#x27;s mod to keeping mods working after a game update. For each task it names the PMT command, what he adds on top, and the Claude Code skill or shortcut that runs it.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-13.</strong> This page joined the guide. It shows how Richard uses PMT in his own work, stage by stage, and the in-house tools that are still in use.</li></ul></section>
+
+<div class="lead"><p>The rest of this guide teaches each tool by task. This page shows how the tools fit together in one real setup. Richard builds and tests Starfield mods with Claude Code as the agent. Each stage below matches a question he asks of every mod or tool, and each table names the PMT command, what we add on top, and what runs it.</p><p>Most of what we add is glue that only fits our own setup. Where PMT has no tool for a task, the table says so. Where the glue has a public form, it is linked.</p></div>
+<section class="cat" id="how-the-work-is-split" style="--h: 215"><h2>How the work is split</h2><p>Claude Code works in one Windows account, and Richard plays in another. The play account can&#x27;t read the work account&#x27;s files. Test builds, logs, saves, and load-order exports move between them through shared folders, one folder for each direction. This keeps the agent away from the game install and the saves, and every change to the game is made by a person.</p><p>Skills and shortcuts are how the work gets started. A skill is a set of written instructions that Claude Code loads for one kind of task, such as <code>mod-build</code> or <code>update-patches</code>. A shortcut is a short word Richard types, such as LOR (&quot;logs ready&quot;), that loads the right skill. The skills themselves are private, because they name private projects and paths, but the PMT commands they run are all in this guide.</p></section>
+<section class="cat" id="evaluate" style="--h: 160"><h2>Evaluate</h2><p>What does a downloaded mod or an author&#x27;s update do, and does it touch our work?</p><div class="scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">PMT tool</th><th scope="col">What we add</th><th scope="col">Run by</th></tr></thead><tbody><tr><td>Size up another author&#x27;s mod (<a href="../manual/p2-evaluate-mod.html">P2</a>)</td><td><strong>sf-mod-check triage</strong> (0.33.0): one report of files, overrides with field diffs, ITMs, missing scripts, what each script calls, and each DLL&#x27;s imports.</td><td>A folder per mod with Claude&#x27;s recommendation, and a written evaluation when we decide whether to rebuild it.</td><td>MEVAL (mod evaluation)</td></tr><tr><td>Check an update to a tool we use</td><td><strong>sf-patch-day scan</strong> (0.6.0) on any program, and the same triage for mods.</td><td>A note on which new features we should adopt and whether anything we rely on broke.</td><td>UPD (update check)</td></tr><tr><td>Look inside scripts and archives (<a href="../manual/m7-more-modders.html">M7</a>)</td><td><strong>sf-pex-tools</strong> (0.1.0): compare compiled scripts and extract files from BA2 archives.</td><td>None. We run it as it is.</td><td>By hand, and inside MEVAL</td></tr><tr><td>Check Papyrus names</td><td><strong>sf-papyrus-ref</strong> (0.2.5): an offline lookup of every function and event, a <code>.psc</code> and <code>.pex</code> check, and a read-only MCP server so the agent looks names up instead of guessing.</td><td>None.</td><td>Claude, through the MCP server</td></tr><tr><td>Find cut content</td><td><strong>sf-cut-check</strong> (0.2.3): what is still hiding in the game&#x27;s files.</td><td>None.</td><td>By hand</td></tr><tr><td>One-off plugin lookups</td><td>Not PMT. SFSearch, another modder&#x27;s read-only search tool, is our second choice and never a gate.</td><td>An answer that matters is checked again with sf-mod-check before anything acts on it.</td><td>The <code>sfsearch</code> skill</td></tr></tbody></table></div></section>
+<section class="cat" id="develop" style="--h: 265"><h2>Develop</h2><p>Writing, building, and testing a mod: scripts, plugins, archives, test plans, and logs.</p><div class="scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">PMT tool</th><th scope="col">What we add</th><th scope="col">Run by</th></tr></thead><tbody><tr><td>Build a mod (<a href="../manual/m3-mechanics-mod.html">M3</a>, <a href="../manual/m4-quest-mod.html">M4</a>)</td><td><strong>BuildKit</strong> (0.7.0) for each mod&#x27;s builder code, and <strong>sf-mod-build</strong> (0.8.1): <code>doctor</code>, <code>validate</code>, and <code>build</code> (compile, plugin, pack, zip, and check). It writes one zip per plugin.</td><td>Each mod&#x27;s own builder and build script, and our Spriggit fork (0.41.1-taosecurity.5), which keeps NPC tint layers that Spriggit 0.41.0 drops.</td><td>The <code>mod-build</code> skill</td></tr><tr><td>Check the plugin (<a href="../manual/m1-fix-mod.html">M1</a>)</td><td><strong>sf-mod-check check</strong> and <strong>sf-mod-check gap</strong> (0.33.0): errors with fix hints, and the data that Mutagen 0.54.4 loses when it writes a plugin.</td><td>Every ERROR is fixed before the build goes on. A regression run checks each new Mutagen release.</td><td>The <code>mod-build</code> skill</td></tr><tr><td>Hand a test build to the play account</td><td>None. PMT has no hand-off step, because only a two-account setup needs one.</td><td>A test-package script puts the zip in the shared folder and tracks which copies are installed, passed, and retired.</td><td>The <code>mod-build</code> skill</td></tr><tr><td>Write and run the test plan (<a href="../manual/m5-test-debug.html">M5</a>)</td><td><strong>sf-test-plan</strong> (0.5.1): every plan is a Markdown file, and <code>check</code>, <code>import</code>, and <code>logs</code> work on it.</td><td>A house style file, a page with status drop-downs for each test, and snapshots of the results in each mod&#x27;s repository.</td><td>TRX (test results exported), and the <code>test-doc-ops</code> skill</td></tr><tr><td>Collect and read the logs (<a href="../manual/m5-test-debug.html">M5</a>)</td><td><strong>sf-log-collector</strong> (2.2.0) zips the Papyrus log, crash logs, Plugins.txt, and INIs. <strong>papyrus-log-check</strong> (0.5.1) lists the errors that matter.</td><td>A small launcher in the play account that runs the collector and drops the zip in the shared folder.</td><td>LOR (logs ready), through the <code>log-review</code> skill</td></tr><tr><td>Check a save (<a href="../manual/p4-more-players.html">P4</a>)</td><td><strong>sf-save-reader</strong> (0.3.0) reads and compares saves. <strong>sf-save-health</strong> (0.7.5) finds missing mods, data that removed mods left behind, and quests that a mod update broke.</td><td>A save archive that keeps each save once, by character, with each one&#x27;s verdicts.</td><td>LOR, and the archive&#x27;s own scripts</td></tr></tbody></table></div></section>
+<section class="cat" id="patch" style="--h: 190"><h2>Patch</h2><p>Making mods work together: conflicts, load order, and merged patches.</p><div class="scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">PMT tool</th><th scope="col">What we add</th><th scope="col">Run by</th></tr></thead><tbody><tr><td>Watch the load order (<a href="../manual/p1-load-order.html">P1</a>)</td><td><strong>sf-load-order</strong> (0.4.3) reads each Vortex export, rates the order, and suggests a better one.</td><td>The Load Order Tracker builds our own pages from sf-load-order&#x27;s report: one for each profile, a comparison, and the history.</td><td>LOW (load order watch), on each new export</td></tr><tr><td>Find conflicts and build a merged patch (<a href="../manual/p3-conflicts-patch.html">P3</a>)</td><td><strong>sf-mod-check conflict</strong> and <strong>sf-mod-check patch</strong> (0.33.0), cells and worldspaces included. <code>patch check</code> reads the result back.</td><td>One conflict patch for each Vortex profile, with a dated zip and a list of what it merged.</td><td>The <code>update-patches</code> skill</td></tr><tr><td>Check a candidate mod against a profile</td><td><strong>sf-load-order candidate</strong>: where a new plugin would go and what it would clash with.</td><td>package-check runs it on each release zip, against the newest export.</td><td>package-check</td></tr></tbody></table></div></section>
+<section class="cat" id="release" style="--h: 320"><h2>Release</h2><p>Checking a finished mod or tool and putting it out on Nexus, Creations, or GitHub.</p><div class="scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">PMT tool</th><th scope="col">What we add</th><th scope="col">Run by</th></tr></thead><tbody><tr><td>Look for broken parts before a release</td><td><strong>sf-mod-check</strong> reports, read by the agent.</td><td>A written audit of dialogue, quest logic, missing files, vanilla edits, conflicts, and player-facing text, with proof for every finding.</td><td>AUD (broken parts audit)</td></tr><tr><td>Gate a mod zip (<a href="../manual/m6-release.html">M6</a>)</td><td><strong>sf-mod-check release</strong> (0.33.0): one OK or FAIL, with the house and Creations profiles and the Papyrus lint.</td><td>package-check is a thin wrapper that adds only our house rules: our record-name prefix, the Spriggit fork round trip, and the permission note.</td><td>The <code>mod-build</code> skill, before every release</td></tr><tr><td>Prepare a mod&#x27;s store pages</td><td>None.</td><td>One features document per mod. A script turns it into the Nexus text, the Creations text, and the short description.</td><td>The <code>mod-build</code> skill, before an upload</td></tr><tr><td>Gate a public tool</td><td>Each PMT tool&#x27;s own tests and CI.</td><td>A release check, a README check, a code review and a security review, and a pre-push hook that blocks private files, game code, and secrets.</td><td>The <code>public-tool-release</code> skill</td></tr><tr><td>Record permission</td><td>None.</td><td>Each author&#x27;s reply is kept with the project, and nothing based on another author&#x27;s work is released without it.</td><td>The <code>permission-reply</code> skill</td></tr><tr><td>Publish our pages</td><td>None.</td><td>Pages are built locally all day and published once.</td><td>PUB (publish)</td></tr></tbody></table></div></section>
+<section class="cat" id="update" style="--h: 100"><h2>Update</h2><p>Keeping mods and tools working after a game update or a change upstream.</p><div class="scroll"><table><thead><tr><th scope="col">Task</th><th scope="col">PMT tool</th><th scope="col">What we add</th><th scope="col">Run by</th></tr></thead><tbody><tr><td>After a Starfield, Steam, or Creations update (<a href="../manual/p4-more-players.html">P4</a>)</td><td><strong>sf-patch-day</strong> (0.6.0): <code>dlls</code> judges each SFSE plugin against the game version, and <code>drift check --pex-tools &lt;folder&gt;</code> says whether records a mod relies on changed.</td><td>A check of our game backup against Steam&#x27;s file hashes.</td><td>By hand on patch day</td></tr><tr><td>Upstream changes</td><td>None.</td><td>Archives of the forks we keep, and a local page of what changed upstream.</td><td>The <code>upstream-refresh</code> skill</td></tr></tbody></table></div></section>
+<section class="cat" id="in-house-tools" style="--h: 240"><h2>In-house tools</h2><p>These are the tools we wrote for our own setup. Some still run every day. Others were retired when a PMT tool took over their job, and the table says which one.</p><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Mod builders</td><td>Each mod&#x27;s builder (C#, on Mutagen and BuildKit) writes its plugin from code, with fixed FormIDs and checks that fail the build if a vanilla fact it relies on changes.</td><td>In use for every build</td></tr><tr><td>Build scripts</td><td>One per mod: version check, compile, archive, builder, zip without <code>.psc</code> files, and package-check.</td><td>In use for every build</td></tr><tr><td>Spriggit fork</td><td>Spriggit 0.41.1-taosecurity.5 keeps NPC tint layers. Every build runs a round trip through it.</td><td>In use until a Spriggit release includes the fix</td></tr><tr><td>package-check</td><td>The release gate for every mod zip. The general checks run in sf-mod-check and sf-load-order, and it adds only our house rules.</td><td>In use for every release</td></tr><tr><td>Mutagen gap check</td><td>A regression run for each new Mutagen release. <code>sf-mod-check gap</code> runs the same rules on every build.</td><td>In use for each Mutagen release</td></tr><tr><td>Test-package script</td><td>Puts test builds in the shared folder and tracks installed, passed, and retired copies.</td><td>In use for every test</td></tr><tr><td>split_zip</td><td>Splits a zip into one plugin per zip.</td><td>Fallback only, for zips sf-mod-build didn&#x27;t make</td></tr><tr><td>Test plan house layer</td><td>Our style file, the test status page, and the result snapshots. Every plan is an sf-test-plan Markdown file.</td><td>In use for every test</td></tr><tr><td>Load Order Tracker</td><td>Builds our load-order pages from sf-load-order&#x27;s report. Every check runs in PMT.</td><td>In use on every Vortex export</td></tr><tr><td>Features and comparison pages</td><td>A features page for each mod, and a comparison of our mod with its predecessor.</td><td>In use</td></tr><tr><td>Release checks</td><td>A pre-push guard against private files and secrets, a README standard, and the release checks for public tools.</td><td>In use for every push and release</td></tr><tr><td>In-house test plan kit</td><td>Built each mod&#x27;s test plan page from its own format.</td><td>Retired 2026-11-23, replaced by sf-test-plan</td></tr><tr><td>In-house log collector 1.x</td><td>Collected logs in the play account.</td><td>Retired 2026-11-19, replaced by sf-log-collector 2.0.0</td></tr><tr><td>Conflict checker and merged patch</td><td>Whole load-order conflict report and a merged patch for each profile.</td><td>Retired 2026-11-20, replaced by sf-mod-check conflict and patch</td></tr><tr><td>Mod overlap check</td><td>Overlap, stale-copy, and field-diff checks between our mods and others&#x27;.</td><td>Retired 2026-11-11, replaced by sf-mod-check triage and conflict</td></tr><tr><td>ITM check</td><td>Counted overrides and identical-to-master records.</td><td>Retired, replaced by sf-mod-check check</td></tr><tr><td>Script compare and BA2 extract</td><td>Compared compiled scripts and pulled files out of archives.</td><td>Retired 2026-11-23, replaced by sf-pex-tools</td></tr><tr><td>Add-on drift check</td><td>A snapshot of the official add-on records our mods rely on, checked after each update.</td><td>Retired, replaced by sf-patch-day drift check</td></tr><tr><td>Record finder and voice-line list</td><td>Found records by EditorID or name, and listed every line an NPC speaks.</td><td>Not used since 2026-11-08; lookups moved to sf-mod-check and SFSearch</td></tr><tr><td>Star system generator</td><td>Built a star system from a JSON description.</td><td>Not used since its project finished on 2026-11-09</td></tr></tbody></table></div></section>
+<section class="cat" id="what-stays-private" style="--h: 295"><h2>What stays private</h2><p>A few things are never published, whatever the page:</p><ul><li>Game code. That means the game&#x27;s executables, anything decompiled from them, and Bethesda&#x27;s own script source. Symbol names and findings can be shared.</li><li>Other authors&#x27; mods that we rebuilt for our own game, until each author agrees to a release.</li><li>Our project tracking pages, which name unreleased work.</li><li>A small in-game test aid that supports one game version only. It helps with testing and is not a product.</li></ul></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
+</div>
+<script>
+// Copy buttons on the command blocks.
+(function () {
+  [].forEach.call(document.querySelectorAll('.cmd .copy'), function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.cmd').querySelector('pre').innerText;
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  });
+})();
+</script>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+</script>
+</body>
+</html>
