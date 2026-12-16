@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clean a mod | PMT guide</title>
+<meta name="description" content="sf-mod-check clean removes a plugin&#x27;s ITMs, undeletes and disables its deleted references, drops masters nothing uses and sets the header right, the way xEdit&#x27;s Quick Auto Clean does, without opening xEdit.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/m8-clean-mod.html">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>. Read Richard's <a>Public Modding Tools guide</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* PMT guide: the rules this guide adds on top of the house style (colored chips, commands, callouts, tables, flows). */
+:root {
+  --prop-bg:#efe7f8; --prop-fg:#5b2a8c; --pub-bg:#e3eefc; --pub-fg:#1d4f9c;
+  --fork-bg:#fdf0dc; --fork-fg:#8a4b00; --priv-bg:#fbe8ec; --priv-fg:#9a2c45;
+  --new-bg:#e0f3ea; --new-fg:#17694b; --cl-bg:#eceef3; --cl-fg:#4a5265;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; } }
+:root[data-theme="dark"] {
+  --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
+  --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
+  --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+
+/* menu: the page list. The page you are on is marked with a.cur, and a page not built yet is plain text. */
+.toc a.cur { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc li.soon span { display: block; padding: 6px 10px; font-size: 14px; line-height: 1.3; opacity: .5; font-family: var(--body); color: var(--side-text); }
+
+/* header */
+header p { margin: 0; }
+.titlebar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.titlebar h1 { flex: 1 1 18rem; min-width: 0; }
+a.mirror { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: var(--pub-bg); color: var(--pub-fg); }
+a.mirror:hover { text-decoration: underline; }
+.mirror-end { margin: 0; }
+.draftbar { color: var(--fork-fg) !important; background: var(--fork-bg); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+mark.unv { background: #ffe14d; color: #3a2a00; padding: 0 3px; border-radius: 3px; font-weight: 700; outline: 2px solid #c88f00; }
+
+/* body text: explainer panels and the plain text before the first panel */
+.lead { display: grid; gap: 12px; min-width: 0; }
+.lead > p, section.cat > p { margin: 0; }
+section.cat h3, .lead > h3 { margin: 8px 0 0; font-size: 16.5px; scroll-margin-top: 16px; }
+section.cat ol, .lead ul, .lead ol { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat li > ul, section.cat li > ol { margin-top: 6px; }
+section.news li { overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .86em; background: var(--panel2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--panel2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inherit; }
+.ct { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* command blocks */
+.cmd { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0; }
+.cmdh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; background: var(--cl-bg); border-bottom: 1px solid var(--line); }
+.cmdh .lab { font: 700 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--cl-fg); }
+.cmd-ps .cmdh { background: var(--pub-bg); } .cmd-ps .lab { color: var(--pub-fg); }
+.cmd-ask .cmdh { background: var(--new-bg); } .cmd-ask .lab { color: var(--new-fg); }
+.cmd pre { border-radius: 0; background: var(--panel2) !important; }
+button.copy { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { border-color: var(--accent); outline: none; }
+pre.out { border: 1px dashed var(--line); }
+
+/* data tables keep plain frames */
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+
+/* callouts */
+.callout { border: 1px solid var(--line); border-left: 5px solid var(--cl-fg); border-radius: 8px; background: var(--surface); padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.callout p { margin: 0; }
+.callout .ct { color: var(--cl-fg); }
+.callout .more { font-size: 13px; }
+.c-note { border-left-color: var(--pub-fg); } .c-note .ct { color: var(--pub-fg); }
+.c-warning { border-left-color: var(--priv-fg); background: var(--priv-bg); } .c-warning .ct { color: var(--priv-fg); }
+.c-gap { border-left-color: var(--fork-fg); background: var(--fork-bg); } .c-gap .ct { color: var(--fork-fg); }
+.c-limit { border-left-color: var(--prop-fg); background: var(--prop-bg); } .c-limit .ct { color: var(--prop-fg); }
+
+/* step flows */
+section.cat ol.flow, ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; }
+ol.flow li { position: relative; flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
+ol.flow li .n { font: 700 12px var(--mono); color: var(--accent); }
+ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 18px; height: 18px; margin-top: -9px; background: var(--muted);
+  clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
+
+@media (max-width: 860px) {
+  ol.flow { flex-direction: column; gap: 26px; }
+  ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
+}
+
+/* diagrams: inline SVG figures from diagrams.py ("@diagram <name>" lines; the Conflict handling page, 2026-12-13) */
+:root {
+  --dg-box: #ffffff; --dg-box-bd: #b9c1cf; --dg-layer: #e7ebf4; --dg-layer-bd: #8f9bb3;
+  --dg-good: #dcf2e3; --dg-good-bd: #4f9a6a; --dg-part: #fbedd2; --dg-part-bd: #c08a2e;
+  --dg-none: #eceef1; --dg-none-bd: #a7adb8; --dg-bad: #f8dcdc; --dg-bad-bd: #c0504d; --dg-arrow: #5d6678;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; } }
+:root[data-theme="dark"] {
+  --dg-box: #1b2029; --dg-box-bd: #3a4253; --dg-layer: #232a38; --dg-layer-bd: #5a6782;
+  --dg-good: #173325; --dg-good-bd: #4f9a6a; --dg-part: #3a2e14; --dg-part-bd: #c79a45;
+  --dg-none: #22262e; --dg-none-bd: #4a505c; --dg-bad: #3d1d1d; --dg-bad-bd: #d06a66; --dg-arrow: #9aa3b5; }
+figure.diagram { margin: 14px 0; display: grid; gap: 8px; min-width: 0; }
+figure.diagram .dg-scroll { min-width: 0; max-width: 100%; overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+figure.diagram figcaption { font-size: 14px; color: var(--muted); }
+svg.dg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--body); }
+svg.dg .dg-t { font-size: 13px; font-weight: 650; fill: var(--fg); }
+svg.dg .dg-b { font-size: 12.5px; fill: var(--fg); }
+svg.dg .dg-h { font-size: 13px; font-weight: 700; fill: var(--fg); }
+svg.dg .dg-l { font-size: 11.5px; fill: var(--muted); }
+svg.dg .dg-a { stroke: var(--dg-arrow); stroke-width: 1.4; fill: none; }
+svg.dg .dg-ah { fill: var(--dg-arrow); }
+svg.dg .dg-box { fill: var(--dg-box); stroke: var(--dg-box-bd); }
+svg.dg .dg-layer { fill: var(--dg-layer); stroke: var(--dg-layer-bd); }
+svg.dg .dg-good { fill: var(--dg-good); stroke: var(--dg-good-bd); }
+svg.dg .dg-part { fill: var(--dg-part); stroke: var(--dg-part-bd); }
+svg.dg .dg-none { fill: var(--dg-none); stroke: var(--dg-none-bd); }
+svg.dg .dg-bad { fill: var(--dg-bad); stroke: var(--dg-bad-bd); }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Guide pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge" style="--h: 215" href="#what-cleaning-is">What cleaning is</a></li>
+<li><a class="sec edge" style="--h: 160" href="#how-clean-compares-with-xedit">How clean compares with xEdit</a></li>
+<li><a class="sec edge" style="--h: 265" href="#when-to-clean">When to clean</a></li>
+<li><a class="sec edge" style="--h: 190" href="#what-you-need">What you need</a></li>
+<li><a class="sec edge" style="--h: 320" href="#steps">Steps</a></li>
+<li><a class="sec edge" style="--h: 100" href="#reading-the-results">Reading the results</a></li>
+<li><a class="sec edge" style="--h: 240" href="#when-pmt-isnt-enough">When PMT isn&#x27;t enough</a></li>
+<li><a class="sec edge" style="--h: 295" href="#for-ck-and-xedit-authors">For CK and xEdit authors</a></li>
+<li><a class="sec edge" style="--h: 215" href="#for-code-builders">For code builders</a></li>
+<li class="grp">Home</li>
+<li><a class="edge" style="--h: 215" href="../index.html">Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge" style="--h: 160" href="../start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge" style="--h: 265" href="index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge" style="--h: 190" href="p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 190" href="p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 190" href="p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 190" href="p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 190" href="p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge" style="--h: 320" href="m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 320" href="m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 320" href="m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 320" href="m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 320" href="m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 320" href="m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 320" href="m7-more-modders.html">M7. More tools</a></li>
+<li><a class="edge cur" style="--h: 320" aria-current="page" href="m8-clean-mod.html">M8. Clean a mod</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge" style="--h: 100" href="../ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge" style="--h: 100" href="../ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge" style="--h: 240" href="../ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge" style="--h: 240" href="../ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge" style="--h: 295" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
+<li><a class="edge" style="--h: 295" href="../ai/m8-clean-mod.html">M8. Clean a mod</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge" style="--h: 175" href="../appendix/tools.html">Other free tools</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/conflict-handling.html">Conflict handling</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/how-richard-uses-pmt.html">How Richard uses PMT</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/guardrails.html">Guardrails</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/glossary.html">Glossary</a></li>
+<li><a class="edge" style="--h: 175" href="../appendix/report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Part 1: For modders &middot; 9 sections &middot; page built 2026-12-16 06:38 UTC</p>
+  <div class="titlebar"><h1>Clean a mod</h1><a class="mirror" href="../ai/m8-clean-mod.html">Do this with an agent</a></div>
+  <p class="lede">sf-mod-check clean removes a plugin&#x27;s ITMs, undeletes and disables its deleted references, drops masters nothing uses and sets the header right, the way xEdit&#x27;s Quick Auto Clean does, without opening xEdit. It writes a cleaned copy into a new folder, keeps it only after three proofs pass, and explains every fix in a report.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news" style="--h: 25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-16.</strong> This page joined the guide. It teaches the clean command, new in version 0.34.0 of sf-mod-check, with real runs on real mods that had real problems, with the mods&#x27; names swapped for made-up ones.</li></ul></section>
+
+<div class="lead"><ol class="flow"><li><span class="n">1</span>Run clean, or clean --preview to look first.</li><li><span class="n">2</span>Read clean-report.html.</li><li><span class="n">3</span>Decide on the opt-in fixes it recommends.</li><li><span class="n">4</span>Check the cleaned copy.</li><li><span class="n">5</span>Install it, release it, or send the report to the author.</li></ol></div>
+<section class="cat" id="what-cleaning-is" style="--h: 215"><h2>What cleaning is</h2><p>A plugin can carry three kinds of leftovers that do nothing useful and can do harm. Cleaning takes them out without changing what the mod is for.</p><ul><li><strong>ITMs (identical to master).</strong> An ITM is a record the plugin copies from one of its masters without changing anything. It does nothing by itself. But a plugin loads after other mods, so its unchanged copy puts the master&#x27;s version back over any earlier mod that changed the same record. That quietly undoes the other mod&#x27;s change.</li><li><strong>Deleted references.</strong> A placed reference is an object put in the world, such as a rock, a light, a door or a character. Some mods delete one outright instead of disabling it. When a quest, a script or another mod still points at a deleted reference, the game can crash. Cleaning undeletes the reference and marks it Initially Disabled, so it stays just as hidden without that risk.</li><li><strong>Unused masters and wrong header counts.</strong> A master nothing uses still has to be installed and loaded. The header counts the plugin&#x27;s records, holds the next free ID, and lists in ONAM the temporary references of a master that the plugin changes. The game ignores a change to a temporary reference that ONAM doesn&#x27;t list.</li></ul></section>
+<section class="cat" id="how-clean-compares-with-xedit" style="--h: 160"><h2>How clean compares with xEdit</h2><p>The safe fixes are the ones xEdit&#x27;s Quick Auto Clean makes, and they run every time. <code>clean</code> also does things xEdit doesn&#x27;t do.</p><div class="scroll"><table><thead><tr><th scope="col">What</th><th scope="col">xEdit Quick Auto Clean</th><th scope="col">sf-mod-check clean</th></tr></thead><tbody><tr><td>Remove ITMs</td><td>Yes</td><td>Yes, repeated until nothing changes</td></tr><tr><td>Undelete and disable deleted references</td><td>Yes</td><td>Yes, the same way</td></tr><tr><td>Deleted navmeshes</td><td>Left deleted</td><td>Left deleted, unless you ask</td></tr><tr><td>Other deleted records</td><td>Left deleted</td><td>Left deleted, unless you ask</td></tr><tr><td>Nudges under 0.001</td><td>Kept</td><td>Kept, unless you ask</td></tr><tr><td>Drop unused masters and fix the header</td><td>Yes</td><td>Yes</td></tr></tbody></table></div><p><code>clean</code> never changes the original. It writes the cleaned copy into a new folder, keeps it only when three proofs pass, and explains every fix in a report with a note you can send to the author. It works on full, medium and light plugins, given as a single plugin, a mod archive, a folder or a whole load order. It refuses the official plugins.</p></section>
+<section class="cat" id="when-to-clean" style="--h: 265"><h2>When to clean</h2><ul><li><strong>Your own mod, before you release it.</strong> Clean it, install the cleaned copy, test it, and release that.</li><li><strong>Someone else&#x27;s mod.</strong> Run <code>clean</code> to see what it finds, then send the report to the mod&#x27;s author and don&#x27;t upload the cleaned copy yourself. The author can fix the plugin once, and every player gets the fix. The report has a &quot;For the mod&#x27;s author&quot; section and a &quot;Note for the mod&#x27;s page (ready to paste)&quot;.</li><li><strong>Your own game.</strong> A cleaned copy of someone else&#x27;s mod is fine for your own game. Share it only if the author agrees.</li></ul></section>
+<section class="cat" id="what-you-need" style="--h: 190"><h2>What you need</h2><ul><li><strong>sf-mod-check 0.34.0</strong>, version 0.34.0 or newer, installed as in <a href="../start.html">Getting started</a>. <code>clean</code> reads the masters from the game&#x27;s Data folder. The Steam default path is found by itself. For Game Pass, add <code>--data &quot;&lt;drive&gt;:\XboxGames\Starfield\Content\Data&quot;</code>. For a master that sits in another mod&#x27;s folder (a Vortex staging folder or an MO2 mod folder), add <code>--masters-dir &lt;folder&gt;</code>; it is searched first, then the Data folder.</li><li><strong>The plugin, the mod&#x27;s download or a folder of plugins.</strong> You don&#x27;t need a backup for <code>clean</code>, because it never changes the input. Keep the original anyway, so you can go back.</li><li><strong>Some free disk space</strong> beside the input, where the cleaned copy goes.</li></ul></section>
+<section class="cat" id="steps" style="--h: 320"><h2>Steps</h2><p>The examples below are real runs of version 0.34.0 on real, released mods that have real problems. The mods&#x27; names are swapped for made-up ones (TrafficMod, GateMod, CityExpansion, LargeCity and, in a load order, TownMod, OverridePatch, QuestMod and FactionQuests), the paths are shortened to <code>D:\Modding</code>, and the FormIDs of placed references, navmeshes and other records are shown as <code>&lt;ref&gt;</code>, <code>&lt;navmesh&gt;</code> and <code>&lt;record&gt;</code>. Every count, finding and time is as the run printed it. Each run starts with three lines (the tool&#x27;s name and version, where the output goes, and the input), which are left out here.</p><h3 id="1-clean-one-plugin">1. Clean one plugin</h3><p>Give the plugin&#x27;s path, or a bare name that is in the Data folder.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean TrafficMod.esm</code></pre></div><p>A real traffic mod had 52 ITMs and 2,285 deleted references:</p><pre class="out"><code>TrafficMod.esm:
+  deleted refs undeleted and disabled: 2285 (2285 REFR)
+  ITMs removed: 52 (2 CELL, 50 REFR) in 1 pass
+  masters dropped: none
+  header: record count 5583 -&gt; 5527; next object ID 00000804 -&gt; 000017A6; 50 ONAM entries removed
+  accidental edits? 3 placed refs only moved or turned from the master, by 0.001 or more (left as they are; a drag in the Creation Kit is the usual cause, so the author may want to look):
+    &lt;ref&gt;: rotation Z off by 0.785
+    &lt;ref&gt;: rotation Z off by 0.785
+    &lt;ref&gt;: rotation Z off by 1.57
+  light slot: this plugin can&#x27;t be light: it has 2,537 own records, and a light plugin holds up to 2,048.
+  proof diff: passed: only the intended changes: 2 header changes, 52 records removed (each re-proved), 2285 records undeleted (each re-proved), 2285 changed records, 0 renumbered without a change in meaning, 2987 the same
+  proof gap: passed: no new loss (0 error(s) and 28 warning(s), all in the input too)
+  proof check: passed: no new ERROR or ids/header WARNING (0 error(s) in all, each in the input too); 0 ITM(s) left, 52 in the input
+  kept D:\Modding\TrafficMod-cleaned\TrafficMod.esm (28.7 s), receipt TrafficMod.esm.clean.json
+report: D:\Modding\TrafficMod-cleaned\clean-report.html (and clean-report.md beside it)
+RESULT: CLEANED (1 cleaned; output folder: D:\Modding\TrafficMod-cleaned)</code></pre><p>The three proofs decide whether the copy is kept. The diff proof shows that only the intended changes were made. The gap proof shows that writing the plugin lost nothing new, and the check proof shows that no new error appeared. The warnings they count were all in the input already. The &quot;accidental edits&quot; and &quot;light slot&quot; lines are notes for the author. <code>clean</code> leaves those references as they are.</p><p>A bigger city mod shows the scale. It took 49.7 seconds to undelete 15,096 references and remove 246 ITMs. The input had 245 ITMs. The pass repeats until nothing changes, so a second pass removed one more record that the first pass had left identical to its master:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean LargeCity.esm --masters-dir D:\Modding\Data --out D:\Modding\LargeCity-cleaned</code></pre></div><pre class="out"><code>LargeCity.esm:
+  deleted refs undeleted and disabled: 15096 (1 PHZD, 15095 REFR; 84 persistent, their position kept)
+  undeleted refs the plugin kept in another cell than their master version: 27 moved into the master version&#x27;s cell
+  not changed: 528 deleted records (44 LAYR, 484 RFGP) the master still has; --restore-deleted brings them back (only if the mod didn&#x27;t delete them on purpose)
+  ITMs removed: 246 (1 ACTI, 102 CELL, 92 LMSW, 1 OTFT, 1 PACK, 1 PHZD, 45 REFR, 3 RFGP) in 2 passes
+  masters dropped: none
+  header: record count 52778 -&gt; 52423; 46 ONAM entries removed
+  light slot: this plugin can&#x27;t be light: it has 29,414 own records, and a light plugin holds up to 2,048.
+  proof diff: passed: only the intended changes: 1 header change, 246 records removed (each re-proved), 15096 records undeleted (each re-proved), 15096 changed records, 0 renumbered without a change in meaning, 36558 the same
+  proof gap: passed: no new loss (0 error(s) and 709 warning(s), all in the input too)
+  proof check: passed: no new ERROR or ids/header WARNING (0 error(s) in all, each in the input too); 0 ITM(s) left, 245 in the input
+  kept D:\Modding\LargeCity-cleaned\LargeCity.esm (49.7 s), receipt LargeCity.esm.clean.json
+report: D:\Modding\LargeCity-cleaned\clean-report.html (and clean-report.md beside it)
+RESULT: CLEANED (1 cleaned; output folder: D:\Modding\LargeCity-cleaned)</code></pre><p>This mod&#x27;s second master is another mod&#x27;s plugin, so <code>--masters-dir</code> names the folder that holds it, and <code>--out</code> names the output folder.</p><h3 id="2-clean-a-mod-download">2. Clean a mod download</h3><p>Give the <code>.zip</code>, <code>.7z</code> or <code>.rar</code> itself. The output folder copies the archive&#x27;s layout with the cleaned plugins in place, ready to install in place of the original.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean GateMod-1.0.zip</code></pre></div><pre class="out"><code>GateMod.esm:
+  deleted refs undeleted and disabled: 28 (28 REFR); left deleted: 66 (66 NAVM), e.g. &lt;navmesh&gt;: a navmesh (xEdit leaves deleted navmeshes too)
+  not changed: 66 deleted navmeshes the master still has; --restore-navmesh brings them back
+  ITMs removed: 93 (4 CELL, 89 NAVM) in 1 pass
+  masters dropped: none
+  header: record count 966 -&gt; 869
+  not recommended: --restore-navmesh: every one of the 66 deleted navmeshes sits in a cell where the plugin adds its own navmesh, so restoring them would put two navmeshes in one cell
+  proof diff: passed: only the intended changes: 1 header change, 93 records removed (each re-proved), 28 records undeleted (each re-proved), 28 changed records, 0 renumbered without a change in meaning, 806 the same
+  proof gap: passed: no new loss (1 error(s) and 1 warning(s), all in the input too)
+  proof check: passed: no new ERROR or ids/header WARNING (0 error(s) in all, each in the input too); 0 ITM(s) left, 93 in the input
+  kept D:\Modding\GateMod-1.0-cleaned\GateMod.esm (14.6 s), receipt GateMod.esm.clean.json
+report: D:\Modding\GateMod-1.0-cleaned\clean-report.html (and clean-report.md beside it)
+RESULT: CLEANED (1 cleaned; output folder: D:\Modding\GateMod-1.0-cleaned)</code></pre><p>The gap proof counts 1 error here, and it still passes, because that error was in the original too. A proof fails only on something new.</p><h3 id="3-clean-a-folder">3. Clean a folder</h3><p>Give a folder, and <code>clean</code> cleans every plugin in it (not in its subfolders). Each plugin gets its own block of lines, and the RESULT line counts them all.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean D:\Modding\ToClean</code></pre></div><p>A real run on a folder that held GateMod.esm and TrafficMod.esm printed the same two blocks as above and ended with <code>RESULT: CLEANED (2 cleaned; output folder: D:\Modding\ToClean-cleaned)</code> in 41 seconds.</p><h3 id="4-clean-without-typing">4. Clean without typing</h3><p>The release zip has a file named <code>Clean a mod.cmd</code>. Keep it beside <code>sf-mod-check.exe</code>, and drop one plugin or one mod zip on it in File Explorer. It runs <code>clean</code> on that file, shows the same lines as above, opens <code>clean-report.html</code>, and waits for a key before it closes. It takes one file at a time. The cleaned copy and the report go beside your file, or into <code>Documents\sf-mod-check cleaned</code> when the file is in the game&#x27;s Data folder. It never changes the original.</p><h3 id="5-look-first-with-preview">5. Look first with --preview</h3><p><code>--preview</code> runs everything, proofs included, and writes only the two reports. No plugin and no receipt is written. Use it on someone else&#x27;s mod, or before you clean a whole load order.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean CityExpansion.esm --preview</code></pre></div><p>A real city expansion mod gave this:</p><pre class="out"><code>CityExpansion.esm:
+  deleted refs undeleted and disabled: 6709 (6709 REFR; 9 persistent, their position kept); left deleted: 241 (241 NAVM), e.g. &lt;navmesh&gt;: a navmesh (xEdit leaves deleted navmeshes too)
+  undeleted refs the plugin kept in another cell than their master version: 588 moved into the master version&#x27;s cell
+  not changed: 163 deleted records (163 RFGP) the master still has; --restore-deleted brings them back (only if the mod didn&#x27;t delete them on purpose)
+  not changed: 241 deleted navmeshes the master still has; --restore-navmesh brings them back
+  ITMs removed: 232 (22 CELL, 1 LAYR, 2 LMSW, 206 NAVM, 1 RFGP) in 1 pass
+  masters dropped: none
+  header: record count 56060 -&gt; 55805; 206 ONAM entries removed
+  not recommended: --restore-navmesh: every one of the 241 deleted navmeshes sits in a cell where the plugin adds its own navmesh, so restoring them would put two navmeshes in one cell
+  proof diff: passed: only the intended changes: 1 header change, 232 records removed (each re-proved), 6709 records undeleted (each re-proved), 6709 changed records, 0 renumbered without a change in meaning, 48964 the same
+  proof gap: passed: no new loss (0 error(s) and 31 warning(s), all in the input too)
+  proof check: passed: no new ERROR or ids/header WARNING (0 error(s) in all, each in the input too); 0 ITM(s) left, 232 in the input
+  preview: every proof passed, not written (36.2 s)
+report: D:\Modding\CityExpansion-cleaned\clean-report.html (and clean-report.md beside it); a preview writes only the reports, no plugin and no receipt
+RESULT: PREVIEW (1 would be cleaned; only the reports written, in D:\Modding\CityExpansion-cleaned)</code></pre><p>Read the &quot;not changed&quot; and &quot;not recommended&quot; lines before you go on. They lead to the opt-in fixes.</p><h3 id="6-decide-on-the-opt-in-fixes">6. Decide on the opt-in fixes</h3><p>Three more fixes go beyond xEdit. Each runs only when you ask for it, and the report recommends it only when it is safe for the plugin in your load order.</p><ul><li><code>--restore-deleted</code> brings back the master&#x27;s version of records the mod deleted that aren&#x27;t placed references (dialogue, quests, scenes, recipes and more), and lists what uses each one. Some mods delete records on purpose, and restoring those undoes what the mod is for, so look at the list first.</li><li><code>--restore-navmesh</code> does the same for deleted navmeshes, and warns when the mod adds its own navmesh in that cell.</li><li><code>--remove-noise</code> removes placed references whose only change from the master is a nudge in position or rotation under 0.001. That is too small to see, and a slip in the Creation Kit&#x27;s render window is the usual cause. It lists each one with its largest difference.</li></ul><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean CityExpansion.esm --restore-deleted</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean CityExpansion.esm --restore-navmesh</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean CityExpansion.esm --remove-noise</code></pre></div><p>The city expansion mod shows why the advice matters. Its report said &quot;Not recommended&quot; for both restores. For <code>--restore-navmesh</code> it said every deleted navmesh sits in a cell where the mod adds its own. For <code>--restore-deleted</code> it said the game can crash when something uses a deleted record, but a mod may delete records on purpose, so ask its author or test it first. A run with <code>--restore-navmesh</code> anyway passed its proofs and kept the copy, and it printed this warning:</p><pre class="out"><code>  deleted records restored (the master&#x27;s version comes back): 241 (241 NAVM); 30 used by other records, e.g. &lt;navmesh&gt; by NAVM &lt;navmesh&gt; in Starfield.esm
+  WARNING: 241 of the restored navmeshes are in cells where the plugin adds its own navmesh, so both are there now (check those cells in the Creation Kit), e.g. &lt;navmesh&gt;</code></pre><p>Two navmeshes in one cell is a problem for the mod&#x27;s author to look at in the Creation Kit. In the real load order of step 7, another city mod (TownMod.esm here) got the other answer, with the reason and the catch in one line:</p><pre class="out"><code>  recommended: --restore-navmesh: 2 deleted navmeshes in cells where the plugin adds no navmesh of its own, so actors there may have no navmesh to walk on; 4 others sit in cells where it adds its own, and restoring those would put two navmeshes in one cell</code></pre><p>So follow the report: use an opt-in only when it says &quot;recommended&quot;, and only after you have read its whole line and its list in the report.</p><h3 id="7-clean-a-whole-load-order">7. Clean a whole load order</h3><p>Give your load order with <code>--plugins</code> (your Plugins.txt) or <code>--mo2</code> (your Mod Organizer 2 instance folder, with <code>--profile</code> to name the profile). With <code>--all</code>, <code>clean</code> looks at every active plugin, skips the official ones, and cleans each one that has something to fix. Start with <code>--preview</code>, because a load order can take a while and the report is long.</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot; --all --preview --out D:\Modding\LoadOrder-preview</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean --mo2 &quot;&lt;instance folder&gt;&quot; --profile &quot;&lt;profile name&gt;&quot; --all --preview --out D:\Modding\LoadOrder-preview</code></pre></div><p>A real load order of 157 active plugins took 771 seconds (about 13 minutes). The run first counts the plugins (<code>1 of 157: &lt;plugin&gt;</code> and so on), then prints one block per plugin, and ends like this:</p><pre class="out"><code>official plugins skipped (clean never changes those): 12 (Starfield.esm, SFBGS007.esm, SFBGS008.esm, SFBGS006.esm, SFBGS003.esm and more)
+...
+RESULT: PREVIEW (84 would be cleaned, 73 already clean, 12 skipped; only the reports written, in D:\Modding\LoadOrder-preview)</code></pre><p>Across the 84 plugins, it would remove 1,235 ITMs from 55 plugins and undelete 26,102 references in 21 plugins. Drop <code>--preview</code> to write the cleaned copies.</p><p><strong>What cleaning gives back.</strong> When you give a load order, the report also says which of your other mods&#x27; changes each plugin was undoing with its ITMs. Those are the changes you get back in game when you install the cleaned copy. You can ask this for one plugin too:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean OverridePatch.esm --plugins &quot;%LOCALAPPDATA%\Starfield\Plugins.txt&quot; --preview</code></pre></div><p>In the real load order, a patch plugin had 32 ITMs, and three of them were hiding other mods&#x27; changes:</p><pre class="out"><code>OverridePatch.esm:
+  deleted refs undeleted and disabled: 0
+  ITMs removed: 32 (1 ALCH, 1 CELL, 1 CLMT, 1 FACT, 24 GLOB, 1 GMST, 1 MISC, 1 NPC_, 1 RACE) in 1 pass
+  masters dropped: none
+  header: record count 1996 -&gt; 1963
+  what cleaning gives back: 3 records the plugin was undoing now show the earlier mod&#x27;s change again: QuestMod.esm (2), FactionQuests.esm (1)
+    &lt;record&gt;, ITM: QuestMod.esm&#x27;s Data wins again
+    &lt;record&gt;, ITM: QuestMod.esm&#x27;s Data wins again
+    &lt;record&gt;, ITM: FactionQuests.esm&#x27;s Weight, DefaultOutfit wins again</code></pre><p>For most plugins the line reads <code>what cleaning gives back: no other mod&#x27;s change was being undone</code>. If the plugin isn&#x27;t active in the load order you give, it says so: <code>nothing in this load order, where GateMod.esm isn&#x27;t active</code>.</p><h3 id="8-where-the-output-goes">8. Where the output goes</h3><ul><li><strong>The default folder</strong> is beside the input, named <code>&lt;name&gt;-cleaned</code>. For an input in the game&#x27;s Data folder it is <code>Documents\sf-mod-check cleaned\&lt;name&gt;-&lt;date&gt;</code>. If the default folder exists, the new one gets <code>-2</code>, <code>-3</code> and so on, so nothing is overwritten.</li><li><strong><code>--out &lt;folder&gt;</code></strong> names the folder yourself. It must be new or empty, and outside the game&#x27;s folder.</li><li><strong>What is in it:</strong> each cleaned plugin under its original name (so its strings and archives still match), a <code>&lt;plugin&gt;.clean.json</code> receipt beside each one, and <code>clean-report.md</code> and <code>clean-report.html</code>.</li><li><strong>What is never written:</strong> your original plugin, the archive it came from, and anything in the game&#x27;s Data folder.</li></ul><h3 id="9-check-the-result">9. Check the result</h3><p>Run <code>clean</code> again on the cleaned copy. A second run says there is nothing to clean. The real traffic mod&#x27;s second run took 8 seconds and ended with:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check clean D:\Modding\TrafficMod-cleaned\TrafficMod.esm</code></pre></div><pre class="out"><code>  already clean: nothing to fix (already cleaned by sf-mod-check &lt;version&gt; on 2026-12-16), not written
+RESULT: ALREADY CLEAN (1 already clean; only the reports written, in D:\Modding\TrafficMod-cleaned\TrafficMod-cleaned)</code></pre><p>The new reports went into a <code>TrafficMod-cleaned</code> folder beside the cleaned copy, because that is the default folder for that input.</p><p>Then check the cleaned plugin as you would any plugin, and compare it with the original. The gate mod&#x27;s zip is a good example, because its output folder keeps the zip&#x27;s layout. <code>check</code> on the original gave <code>RESULT: OK, 0 errors, 97 warnings (GateMod.esm: 927 records, 7218 links; 5.9 s)</code>, and 93 of those warnings were ITMs. On the cleaned copy:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check check D:\Modding\GateMod-1.0-cleaned\GateMod.esm</code></pre></div><pre class="out"><code>WARNING [records] 66 deleted NAVM record(s), e.g. &lt;navmesh&gt;, &lt;navmesh&gt;, &lt;navmesh&gt;; the Creation Kit does this when it replaces navmeshes; make sure no other mod uses them
+WARNING [navi] (no EditorID) [NAVI:000FF1:Starfield.esm] NVMI for navmesh &lt;navmesh&gt;: traversal to &lt;navmesh&gt; is a deleted navmesh
+WARNING [navi] (no EditorID) [NAVI:000FF1:Starfield.esm] NVMI for navmesh &lt;navmesh&gt;: traversal to &lt;navmesh&gt; is a deleted navmesh
+RESULT: OK, 0 errors, 3 warnings (GateMod.esm: 834 records, 7130 links; 5.7 s)</code></pre><p>The three warnings left are about the 66 deleted navmeshes, which <code>clean</code> leaves deleted as xEdit does. <code>diff</code> then lists what changed, record type by record type, and exits 1 because there are differences:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check diff GateMod.esm D:\Modding\GateMod-1.0-cleaned\GateMod.esm</code></pre></div><pre class="out"><code>== GateMod.esm ==
+  old: medium, 1 master, 927 records (637 own)
+  new: medium, 1 master, 834 records (637 own)
+  header: HEDR record count: 966 -&gt; 869 (information only)
+  own records: -; 637 the same
+  overrides:   93 removed, 28 changed; 169 the same
+  by record type (changed = fields differ; noise = the bytes differ but every field is equal, which is no difference):
+    CELL  own: -  |  overrides: 4 removed
+    NAVM  own: -  |  overrides: 89 removed
+    REFR  own: -  |  overrides: 28 changed
+RESULT: DIFFERENCES (1 plugin compared, 1 changed, 0 added, 0 removed; records: 0 added, 93 removed, 28 changed, 0 renumbered, 0 noise)</code></pre><p>The mod&#x27;s own 637 records are all the same. Only overrides of the game&#x27;s records changed.</p><div class="callout c-note" role="note"><div class="ct">Note</div><p><code>check</code> looks for the scripts, meshes and other files a plugin uses in loose files and archives. For a plugin you clean on its own, the output folder holds only the cleaned plugin, so put the mod&#x27;s other files beside it before you check it, or clean the mod&#x27;s zip instead. The traffic mod&#x27;s cleaned copy, checked alone, had 3 <code>ERROR [assets]</code> lines for scripts that sit in the mod&#x27;s own Scripts folder. The original, checked alone, had the same 3.</p></div><p>Last, install the cleaned copy and play-test the areas the mod changes. The report&#x27;s &quot;How to install and undo&quot; section says how for Vortex, Mod Organizer 2 and a manual install. The cleaned plugin has the same name as the original, so it must load in place of the original, never beside it.</p></section>
+<section class="cat" id="reading-the-results" style="--h: 100"><h2>Reading the results</h2><div class="scroll"><table><thead><tr><th scope="col">Result</th><th scope="col">What it means</th><th scope="col">Exit code</th></tr></thead><tbody><tr><td><code>RESULT: CLEANED</code></td><td>Every proof passed, and the cleaned copies were written.</td><td>0</td></tr><tr><td><code>RESULT: PREVIEW</code></td><td>Every proof passed, and only the reports were written.</td><td>0</td></tr><tr><td><code>RESULT: ALREADY CLEAN</code></td><td>Nothing to fix. Only the reports were written.</td><td>0</td></tr><tr><td>A proof failed</td><td>At least one plugin failed a proof and wasn&#x27;t written. The output folder says why.</td><td>1</td></tr><tr><td>Refused</td><td><code>clean</code> refused or couldn&#x27;t run, for example on an official plugin.</td><td>2</td></tr></tbody></table></div><ul><li><strong><code>clean-report.html</code></strong> opens in your browser. Start with &quot;Summary&quot;: its &quot;What to do&quot; line says whether anything is required, and its table shows each plugin&#x27;s result and what changed. Then one section per plugin explains each fix in three parts (what it is, why it matters in game, and what was done), with counts and examples. &quot;For the mod&#x27;s author&quot; holds the accidental edits and the light-slot note, which are the author&#x27;s to look at. &quot;Note for the mod&#x27;s page (ready to paste)&quot; is a short message for the author. &quot;How to install and undo&quot; is last. <code>clean-report.md</code> is the same report as text.</li><li><strong>The light-slot note</strong> says whether the plugin could be light. In the real load order, 81 plugins got &quot;this plugin could be light&quot;, with the command that does it on the cleaned copy (<code>sf-mod-check edit &lt;cleaned plugin&gt; --out &lt;new file&gt; --set-light</code>) and a reminder that a plugin that has this one as a master must then be saved again in the Creation Kit or xEdit. <a href="m1-fix-mod.html">Fix what an evaluation found</a> explains <code>edit</code>.</li><li><strong>The receipt</strong> (<code>&lt;plugin&gt;.clean.json</code>) holds the SHA-256 of the original and of the copy, the tool&#x27;s version, the date and the count of each fix, so a later run can tell the copy is already cleaned.</li><li><strong><code>--json</code></strong> prints the same facts as one JSON object, for a script.</li><li><strong><code>--log &lt;file&gt;</code></strong> writes a timed log of each step, for a bug report. <code>--verbose</code> prints that log as well.</li></ul><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>The report and the log show the folders on your computer that <code>clean</code> read and wrote, which can include your Windows user name. Check them before you send either one to anyone.</p></div></section>
+<section class="cat" id="when-pmt-isnt-enough" style="--h: 240"><h2>When PMT isn&#x27;t enough</h2><div class="callout c-limit" role="note"><div class="ct">By design</div><p><code>clean</code> fixes what xEdit&#x27;s Quick Auto Clean fixes, and three opt-in things more. It doesn&#x27;t decide whether a mod deleted something on purpose, and it can&#x27;t test the game: the proofs check the file. Deleted navmeshes in a cell where the mod adds its own stay a Creation Kit job for the author. Compacting a plugin&#x27;s FormIDs so it fits a light slot stays an xEdit or Creation Kit job; the report only says whether it is needed.</p></div><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>If the mod belongs to someone else, don&#x27;t upload the cleaned copy. Send the report to the author. A cleaned copy is for your own game unless the author agrees. See <a href="m2-extend-mod.html">Extend another author&#x27;s mod</a> for how to keep a permission record.</p></div></section>
+<section class="cat" id="for-ck-and-xedit-authors" style="--h: 295"><h2>For CK and xEdit authors</h2><p>Clean your plugin before every release, and release the cleaned copy after you test it. The accidental-edit lines name references that are only moved or turned from the master, so open each one in the Creation Kit and decide whether you meant it. After you change the plugin in the Creation Kit again, run <code>clean</code> again on the new save.</p></section>
+<section class="cat" id="for-code-builders" style="--h: 215"><h2>For code builders</h2><p>Run <code>clean --preview</code> on the built plugin as a check. If it finds something, fix the builder, not the plugin, and rebuild with <code>sf-mod-build build</code>, so the next build doesn&#x27;t bring it back.</p></section>
+
+<p class="mirror-end"><a class="mirror" href="../ai/m8-clean-mod.html">Do this with an agent</a></p>
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
+</div>
+<script>
+// Copy buttons on the command blocks.
+(function () {
+  [].forEach.call(document.querySelectorAll('.cmd .copy'), function (b) {
+    b.addEventListener('click', function () {
+      var code = b.closest('.cmd').querySelector('pre').innerText;
+      function done(ok) { b.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+      } else { done(false); }
+    });
+  });
+})();
+</script>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+</script>
+</body>
+</html>
