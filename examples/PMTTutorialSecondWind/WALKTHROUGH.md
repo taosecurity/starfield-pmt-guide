@@ -7,7 +7,7 @@ from here.
 
 **Paths in this file.** The run used scratch folders. To keep private folder names out of the guide, the excerpts
 write the mod's parent folder as `C:\Mods`, each unzipped tool as `C:\Tools\<tool>-<version>`, a folder for
-throwaway reports as `C:\Scratch`, and the user's own folders as `%USERPROFILE%` and `%LOCALAPPDATA%`. Nothing else in the output was changed; `...` marks lines left out.
+throwaway reports as `C:\Scratch`, and the reader's own folders as `%USERPROFILE%` and `%LOCALAPPDATA%`. Nothing else in the output was changed; `...` marks lines left out.
 
 ## Tools and versions
 
