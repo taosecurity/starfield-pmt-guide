@@ -1,4 +1,3 @@
-/* PMT guide: the rules this guide adds on top of the house style (colored chips, commands, callouts, tables, flows). */
 :root {
   --prop-bg:#efe7f8; --prop-fg:#5b2a8c; --pub-bg:#e3eefc; --pub-fg:#1d4f9c;
   --fork-bg:#fdf0dc; --fork-fg:#8a4b00; --priv-bg:#fbe8ec; --priv-fg:#9a2c45;
@@ -12,15 +11,10 @@
   --prop-bg:#2e2340; --prop-fg:#d3b6f5; --pub-bg:#1f2c45; --pub-fg:#a9c6ff;
   --fork-bg:#3a2a12; --fork-fg:#f3c27a; --priv-bg:#3a1c25; --priv-fg:#f2a7b8;
   --new-bg:#163428; --new-fg:#86dcb4; --cl-bg:#232836; --cl-fg:#b4bccc; }
-
 html { -webkit-text-size-adjust: 100%; }
 body { overflow-wrap: break-word; }
-
-/* menu: the page list. The page you are on is marked with a.cur, and a page not built yet is plain text. */
 .toc a.cur { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
 .toc li.soon span { display: block; padding: 6px 10px; font-size: 14px; line-height: 1.3; opacity: .5; font-family: var(--body); color: var(--side-text); }
-
-/* header */
 header p { margin: 0; }
 .titlebar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
 .titlebar h1 { flex: 1 1 18rem; min-width: 0; }
@@ -29,8 +23,6 @@ a.mirror:hover { text-decoration: underline; }
 .mirror-end { margin: 0; }
 .draftbar { color: var(--fork-fg) !important; background: var(--fork-bg); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
 mark.unv { background: #ffe14d; color: #3a2a00; padding: 0 3px; border-radius: 3px; font-weight: 700; outline: 2px solid #c88f00; }
-
-/* body text: explainer panels and the plain text before the first panel */
 .lead { display: grid; gap: 12px; min-width: 0; }
 .lead > p, section.cat > p { margin: 0; }
 section.cat h3, .lead > h3 { margin: 8px 0 0; font-size: 16.5px; scroll-margin-top: 16px; }
@@ -41,8 +33,6 @@ code { font-family: var(--mono); font-size: .86em; background: var(--panel2); pa
 pre { margin: 0; background: var(--panel2); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
 pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inherit; }
 .ct { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-
-/* command blocks */
 .cmd { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); min-width: 0; }
 .cmdh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; background: var(--cl-bg); border-bottom: 1px solid var(--line); }
 .cmdh .lab { font: 700 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--cl-fg); }
@@ -52,14 +42,10 @@ pre code { background: none; padding: 0; overflow-wrap: normal; font-size: inher
 button.copy { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
 button.copy:hover, button.copy:focus-visible { border-color: var(--accent); outline: none; }
 pre.out { border: 1px dashed var(--line); }
-
-/* data tables keep plain frames */
 .scroll { overflow-x: auto; min-width: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 th, td { text-align: left; padding: 6px 12px 6px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
-
-/* callouts */
 .callout { border: 1px solid var(--line); border-left: 5px solid var(--cl-fg); border-radius: 8px; background: var(--surface); padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
 .callout p { margin: 0; }
 .callout .ct { color: var(--cl-fg); }
@@ -68,28 +54,21 @@ thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; co
 .c-warning { border-left-color: var(--priv-fg); background: var(--priv-bg); } .c-warning .ct { color: var(--priv-fg); }
 .c-gap { border-left-color: var(--fork-fg); background: var(--fork-bg); } .c-gap .ct { color: var(--fork-fg); }
 .c-limit { border-left-color: var(--prop-fg); background: var(--prop-bg); } .c-limit .ct { color: var(--prop-fg); }
-
-/* folds: long output the reader opens on demand */
 details.fold { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 0; }
 details.fold > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; color: var(--accent); }
 details.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 details.fold[open] > summary { border-bottom: 1px solid var(--line); }
 details.fold .fold-body { display: grid; gap: 10px; padding: 10px 12px; min-width: 0; }
 details.fold .fold-body p { margin: 0; }
-
-/* step flows */
 section.cat ol.flow, ol.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; }
 ol.flow li { position: relative; flex: 1 1 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; font-size: 14px; }
 ol.flow li .n { font: 700 12px var(--mono); color: var(--accent); }
 ol.flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -23px; width: 18px; height: 18px; margin-top: -9px; background: var(--muted);
   clip-path: polygon(0 35%, 55% 35%, 55% 10%, 100% 50%, 55% 90%, 55% 65%, 0 65%); }
-
 @media (max-width: 860px) {
   ol.flow { flex-direction: column; gap: 26px; }
   ol.flow li:not(:last-child)::after { top: auto; right: auto; left: 50%; bottom: -22px; margin: 0 0 0 -9px; transform: rotate(90deg); }
 }
-
-/* diagrams: inline SVG figures from diagrams.py ("@diagram <name>" lines; the Conflict handling page, 2026-12-13) */
 :root {
   --dg-box: #ffffff; --dg-box-bd: #b9c1cf; --dg-layer: #e7ebf4; --dg-layer-bd: #8f9bb3;
   --dg-good: #dcf2e3; --dg-good-bd: #4f9a6a; --dg-part: #fbedd2; --dg-part-bd: #c08a2e;
