@@ -1,5 +1,7 @@
 # Walkthrough: building Second Wind (PMTTutorialSecondWind) with public PMT tools
 
+> Note, 2026-12-17: this walkthrough is the record of the 2026-11-24 run, with that day's versions (BuildKit 0.5.0, Mutagen 0.54.4, .NET 9). The project files in this folder now pin BuildKit 0.8.1 and Mutagen 0.55.0 on .NET 10, so follow the README for setup and read the version steps below as history.
+
 This is the record of one real run, made on 2026-11-24, for the guide's page M3 ("Build a mechanics mod for PC and
 console"). Every command below was run exactly as shown, in a Command Prompt (`cmd.exe`), with the tool folders on
 PATH. Each command has a short excerpt of its real output and its exit code. The page writers can copy the commands
