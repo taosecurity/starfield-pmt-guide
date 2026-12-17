@@ -16,8 +16,9 @@
 //   KYWD QuestTypeActivities (0475F8)      puts the quest under Activities in the Missions menu
 //   BOOK Trait_KidStuff_Backpack_Note      read only, to copy the shape (model, keywords) of a plain note
 //
-// BuildKit 0.5.0 has Quests.New for the quest shell but no helpers for stages, objectives or aliases
-// (PMT gap G08), so those are written below with plain Mutagen calls. sf-mod-check gap runs after the write.
+// This builder was written when BuildKit had Quests.New for the quest shell but no helpers for stages, objectives
+// or aliases (PMT gap G08), so those are written below with plain Mutagen calls. Newer BuildKit has quest helpers;
+// the tutorial keeps the plain calls so it shows what they write. sf-mod-check gap runs after the write.
 using BuildKit;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;

@@ -42,17 +42,17 @@ PlayStation can't write the Papyrus log or show debug lines.
 
 ## Build it yourself
 
-You need the .NET 9 SDK, Starfield on Steam with the Creation Kit installed (for its Papyrus compiler and
-Archive2), sf-mod-build 0.4.2 and sf-mod-check 0.16.2, the versions the guide uses. (The run recorded in
-WALKTHROUGH.md used the older sf-mod-build 0.4.1 and sf-mod-check 0.15.2.) Then, in this folder:
+You need the .NET 10 SDK, Starfield on Steam with the Creation Kit installed (for its Papyrus compiler and
+Archive2), and the current sf-mod-build and sf-mod-check. (The run recorded in WALKTHROUGH.md used the older
+sf-mod-build 0.4.1, sf-mod-check 0.15.2 and BuildKit 0.5.0.) Then, in this folder:
 
 ```
 sf-mod-build doctor
 sf-mod-build build
 ```
 
-`build` compiles `Scripts\Source\PTSW\SecondWindQuestScript.psc`, runs the builder in `Builder` (BuildKit 0.5.0 and
-Mutagen 0.54.4), packs the script into `dist\PMTTutorialSecondWind - Main.ba2`, writes `PMTTutorialSecondWind-0.1.0.zip`
+`build` compiles `Scripts\Source\PTSW\SecondWindQuestScript.psc`, runs the builder in `Builder` (BuildKit 0.8.1 and
+Mutagen 0.55.0), packs the script into `dist\PMTTutorialSecondWind - Main.ba2`, writes `PMTTutorialSecondWind-0.1.0.zip`
 and checks it. With `"xbox": true` in `sfmod.json`, it also writes the Creations set, with
 `PMTTutorialSecondWind - Main_xbox.ba2`, into `creations-out`. `WALKTHROUGH.md` has every command and its output.
 
