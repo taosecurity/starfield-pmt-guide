@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Richard writes mod descriptions | PMT guide</title>
+<meta name="description" content="This page shows how Richard writes the description of every mod he publishes on Nexus Mods and Creations.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/appendix/mod-descriptions.html">
+<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="../assets/guide.09e1c3c40a.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge h215" href="#the-aim">The aim</a></li>
+<li><a class="sec edge h160" href="#two-files">Two files</a></li>
+<li><a class="sec edge h265" href="#section-order">Section order</a></li>
+<li><a class="sec edge h190" href="#bullet-sections">Bullet sections</a></li>
+<li><a class="sec edge h320" href="#how-each-site-looks">How each site looks</a></li>
+<li><a class="sec edge h100" href="#what-a-tool-does-for-you">What a tool does for you</a></li>
+<li class="grp">Home</li>
+<li><a class="edge h215" href="../index.html">Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge h160" href="../start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge h265" href="../manual/index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge h190" href="../manual/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge h190" href="../manual/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge h190" href="../manual/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge h190" href="../manual/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge h190" href="../manual/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge h320" href="../manual/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge h320" href="../manual/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge h320" href="../manual/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge h320" href="../manual/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge h320" href="../manual/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge h320" href="../manual/m6-release.html">M6. Release</a></li>
+<li><a class="edge h320" href="../manual/m7-more-modders.html">M7. More tools</a></li>
+<li><a class="edge h320" href="../manual/m8-clean-mod.html">M8. Clean a mod</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge h100" href="../ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge h100" href="../ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge h240" href="../ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge h240" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge h240" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge h240" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge h240" href="../ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge h295" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge h295" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge h295" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge h295" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge h295" href="../ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge h295" href="../ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge h295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
+<li><a class="edge h295" href="../ai/m8-clean-mod.html">M8. Clean a mod</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge h175" href="tools.html">Other free tools</a></li>
+<li><a class="edge h175" href="conflict-handling.html">Conflict handling</a></li>
+<li><a class="edge h175" href="how-richard-uses-pmt.html">How Richard uses PMT</a></li>
+<li><a class="edge cur h175" aria-current="page" href="mod-descriptions.html">Mod descriptions</a></li>
+<li><a class="edge h175" href="guardrails.html">Guardrails</a></li>
+<li><a class="edge h175" href="glossary.html">Glossary</a></li>
+<li><a class="edge h175" href="report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Appendix &middot; 6 sections &middot; page built 2026-12-19</p>
+  <div class="titlebar"><h1>How Richard writes mod descriptions</h1></div>
+  <p class="lede">This page shows how Richard writes the description of every mod he publishes on Nexus Mods and Creations. It covers the aim, the two files, the twelve sections and their order, the shape of a bulleted section, and how the text looks on each site.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods h350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-19.</strong> This page joined the guide. It shows how Richard writes the description of every mod he publishes on Nexus Mods and Creations, with live examples, and which part sf-mod-build description does for you.</li></ul></section>
+
+<div class="lead"><p>Every mod Richard publishes has the same kind of description on Nexus Mods and Creations, so a player who has read one knows where to look in the next. This page sets out that format. Use it as is, change it, or take only the parts you like. Nothing in PMT requires it.</p></div>
+<section class="cat h215" id="the-aim"><h2>The aim</h2><p>Every description is written for the player, not for other modders.</p><ul><li><strong>Lead with the benefit.</strong> Each section tells the player what the mod does for their game and why it is fun.</li><li><strong>Leave out the history.</strong> The text never mentions earlier versions, test results, or other minutiae. Changes between versions go in the Nexus Mods changelog and the GitHub release notes.</li><li><strong>Never name the mod&#x27;s version.</strong> The description stays right after every update because it names no version of the mod. It calls the download by the mod&#x27;s name, never by its zip file name. Plugin names carry no version, so they stay. A version the reader needs stays too, such as the game version the mod was tested on or the version of a tool that builds it.</li><li><strong>Use full sentences.</strong> Every sentence is complete, in American spelling, with no private names or local paths.</li><li><strong>Use the Oxford comma.</strong> A list of three or more items has a comma before the final &quot;and&quot; or &quot;or&quot;.</li></ul><p>The &quot;Right&quot; lines below are live sentences: the first from <a href="https://www.nexusmods.com/starfield/mods/19097" target="_blank" rel="noopener">Fresh Start</a> on Nexus Mods, and the second from <a href="https://www.nexusmods.com/starfield/mods/19107" target="_blank" rel="noopener">DLC Start Control Trackers Alliance</a> on both sites. Each &quot;Wrong&quot; line is the same sentence, changed to break the rule.</p><pre class="out"><code>Wrong: Install FreshStart-0.8.7.zip with Vortex or another mod manager, then enable FreshStart.esm.
+Right: Install Fresh Start with Vortex or another mod manager, then enable FreshStart.esm.
+
+Wrong: She doesn&#x27;t wait for you at any spaceport, nobody calls out to you and &quot;The Trackers Alliance&quot; stays out of your mission log.
+Right: She doesn&#x27;t wait for you at any spaceport, nobody calls out to you, and &quot;The Trackers Alliance&quot; stays out of your mission log.</code></pre></section>
+<section class="cat h160" id="two-files"><h2>Two files</h2><p>Each mod has two separate description files.</p><ul><li><strong>The short description.</strong> It is 180 characters or fewer, and the same text goes on both sites. The Creations Overview allows 180 characters, and the Nexus Mods summary allows 350. Richard usually writes it himself, and his agent may draft one.</li><li><strong>The main description.</strong> It holds the sections below, in their order. The Creations description is at most 10,000 characters.</li></ul></section>
+<section class="cat h265" id="section-order"><h2>Section order</h2><p>The main description uses these sections in this order. Sections 1 to 9 appear on both sites. Sections 10 to 12 appear on Nexus Mods only. A section is never dropped: when it does not apply, its header is followed by &quot;None.&quot;</p><div class="scroll"><table><thead><tr><th scope="col">#</th><th scope="col">Section</th><th scope="col">Creations</th><th scope="col">Nexus Mods</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td>1</td><td>Introduction</td><td>Yes</td><td>Yes</td><td>One paragraph that explains the benefit to the player. Richard usually writes it himself. Each of his Quest Completion mods adds a second paragraph, the same word for word across that family, that explains what the family is for.</td></tr><tr><td>2</td><td>Features</td><td>Yes</td><td>Yes</td><td>Bullet points describing what the mod does. The first bullet always tells the player where to begin, such as a menu path, a vendor, an item, or a quest. Setting defaults go in Settings.</td></tr><tr><td>3</td><td>Settings</td><td>Yes</td><td>Yes</td><td>Where to find the gameplay settings, such as Settings &gt; Gameplay Options, and one bullet per setting with what it does and its default. A mod with no settings says &quot;None.&quot;</td></tr><tr><td>4</td><td>Fixes</td><td>Yes</td><td>Yes</td><td>Bullet points on what the mod fixes in an existing mod, or how it improves on that mod. A mod that doesn&#x27;t reimplement or improve another mod says &quot;None.&quot;</td></tr><tr><td>5</td><td>Tested game version, potential issues, and help needed</td><td>Yes</td><td>Yes</td><td>The game version the mod was tested on, then bullet points for any concerns and any requests for player testing. Each game script the mod replaces is always listed here with the conflict it causes. When there is nothing to list, the section says &quot;None.&quot;</td></tr><tr><td>6</td><td>Adding to or removing from a save</td><td>Yes</td><td>Yes</td><td>The steps for adding the mod to a save and removing it from one.</td></tr><tr><td>7</td><td>License and permissions</td><td>Yes</td><td>Yes</td><td>A short section on the license and what it allows.</td></tr><tr><td>8</td><td>Credits and thank yous</td><td>Yes</td><td>Yes</td><td>Bullet points naming the people and tools that helped. The last item is always the line crediting Claude, the AI agent Richard works with.</td></tr><tr><td>9</td><td>Requirements</td><td>Yes</td><td>Yes, as Requirements and installation</td><td>On Creations, one line naming what the mod needs beyond the base game, such as Shattered Space or another Creation, or &quot;None.&quot; when the base game is enough. On Nexus Mods, what the mod needs and how to install it by hand or with a mod manager. It sits in the same spot on both sites.</td></tr><tr><td>10</td><td>Logging</td><td>No</td><td>Yes</td><td>How to turn logging on: the mod&#x27;s &quot;Show Debug Messages (PC only)&quot; setting where it has one, and the Papyrus lines for <code>StarfieldCustom.ini</code>. It ends with &quot;For additional assistance on PC see Help Richard Help You,&quot; linked to <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">taosecurity.github.io/starfield-help-richard-help-you</a>.</td></tr><tr><td>11</td><td>Building from source</td><td>No</td><td>Yes</td><td>How to get the source from GitHub and how to build it.</td></tr><tr><td>12</td><td>Built with Richard&#x27;s Public Modding Tools</td><td>No</td><td>Yes</td><td>The fixed text below.</td></tr></tbody></table></div><p>The fixed text of section 12 reads:</p><pre class="out"><code>Richard built this mod using his Public Modding Tools. Learn more about them at taosecurity.github.io/starfield-pmt-guide, and see his other Starfield modding resources at taosecurity.github.io.</code></pre><p>A section that doesn&#x27;t apply keeps its header:</p><pre class="out"><code>Fixes
+
+None.</code></pre></section>
+<section class="cat h190" id="bullet-sections"><h2>Bullet sections</h2><p>Every section that uses bullet points has the same shape: a header, one sentence introducing the section, then the bullets. Each bullet is two or more full sentences, and the first sentence works as its label. These are the first two bullets of the Features section and the whole Settings section of DLC Start Control Trackers Alliance, as they read on Creations.</p><pre class="out"><code>FEATURES
+
+The mod gives the Trackers Alliance one switch and changes nothing else.
+
+- Begin in Gameplay Options. Open Settings &gt; Gameplay Options &gt; DLC Start Control - Trackers Alliance. The Start Trackers Alliance setting is Disable by default.
+- Disable hides Inevitable. She doesn&#x27;t wait for you at any spaceport, nobody calls out to you, and &quot;The Trackers Alliance&quot; stays out of your mission log.
+
+SETTINGS
+
+Both options are in Settings &gt; Gameplay Options &gt; DLC Start Control - Trackers Alliance. The menu shows each one as Disable or Enable.
+
+- Start Trackers Alliance is Disable by default. Disable hides Inevitable until you are ready. Enable shows her and lets the Trackers Alliance begin the normal way.
+- Show Debug Messages (PC only) is Disable by default. Enable shows the mod&#x27;s log lines on screen.</code></pre></section>
+<section class="cat h320" id="how-each-site-looks"><h2>How each site looks</h2><p>The sections and their order are the same on both sites, but each site has its own look.</p><ul><li><strong>Nexus Mods uses BBCode.</strong> Section headers are bold, size 4, and light blue (<code>#6fa8dc</code>, the &quot;light blue 1&quot; swatch in the Nexus Mods editor&#x27;s color palette). The first sentence of each bullet is a bold orange (<code>#d98f40</code>) label. File names, console commands, and settings are bold, and links show a readable address.</li><li><strong>Creations uses plain text.</strong> Section headers are in ALL CAPS on their own line, with a blank line after them. The file uses Windows line endings, because the Creation Kit drops plain line breaks, and links are bare addresses.</li></ul><p>This is the start of the Features section above on Nexus Mods:</p><pre class="out"><code>[size=4][b][color=#6fa8dc]Features[/color][/b][/size]
+The mod gives the Trackers Alliance one switch and changes nothing else.
+
+[list]
+[*][b][color=#d98f40]Begin in Gameplay Options.[/color][/b] Open Settings &gt; Gameplay Options &gt; DLC Start Control - Trackers Alliance. The Start Trackers Alliance setting is Disable by default.</code></pre></section>
+<section class="cat h100" id="what-a-tool-does-for-you"><h2>What a tool does for you</h2><p>Richard keeps each mod&#x27;s description in one Markdown file, called FEATURES, with one <code>##</code> heading per section. One public tool turns it into store text.</p><ul><li><strong>sf-mod-build description writes the Creations text.</strong> It turns the headings into ALL CAPS lines and the bullets into <code>- </code> lines, writes Windows line endings, and counts the result against the 10,000-character limit. The <code>creations</code> section of the mod&#x27;s <code>sfmod.json</code> names the sections to leave out. Here they are the three Nexus Mods sections and Installation, the Nexus Mods half of Requirements and installation. The page fields, such as the title, the version, and the short description, are listed rather than put in the text. <a href="../manual/m6-release.html">Release a mod</a> shows the command and its options.</li><li><strong>The rest is Richard&#x27;s own habit.</strong> The section order, the &quot;None.&quot; rule, the Oxford comma, and the rule against version numbers are his choices, not PMT checks. His Nexus Mods BBCode comes from his own scripts, which are not public. You can write the BBCode by hand from the same FEATURES file.</li></ul><p>This is a real run of <code>sf-mod-build description</code> on 2026-12-19, on the FEATURES file of DLC Start Control Trackers Alliance, with its path shortened. The text it wrote is byte for byte the same as the mod&#x27;s live Creations description. Without <code>--out</code> the text goes to the screen, so only the tool&#x27;s notes are shown here. In this form the run ends with the character count and prints no RESULT line.</p><pre class="out"><code>&gt; sf-mod-build description --features TrackersAlliance\FEATURES-DLCStartControl-TrackersAlliance.md
+from: ...\TrackersAlliance\FEATURES-DLCStartControl-TrackersAlliance.md
+title: DLC Start Control Trackers Alliance
+version: 1.0.1
+short description (133 characters): Control when the Trackers Alliance mission starts. By default, the Tracker will not bother you. One gameplay setting brings her back.
+not in the description: Version: 1.0.1
+not in the description: Category: Gameplay
+not in the description: Also fits: Utilities
+not in the description: Why: It lets the player decide when the Trackers Alliance storyline begins, instead of meeting its tracker at every spaceport from the first hour.
+left out: Installation
+left out: Logging
+left out: Building from source
+left out: Built with Richard&#x27;s Public Modding Tools
+(4,246 characters of 10,000, a line break counted as two)</code></pre></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/spy.4c040438c5.js"></script>
+<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+</body>
+</html>
