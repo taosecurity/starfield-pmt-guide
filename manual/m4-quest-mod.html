@@ -7,13 +7,14 @@
 <title>Build a quest mod for PC and console | PMT guide</title>
 <meta name="description" content="Follow the tutorial quest A Courier&#x27;s Request, with three stages, two objectives and two aliases, from an empty project to a checked build for PC and Creations.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/m4-quest-mod.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -93,7 +94,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Plan the stages, objectives and aliases.</li><li><span class="n">2</span>Make the project and write the scripts.</li><li><span class="n">3</span>Build the quest records.</li><li><span class="n">4</span>Build and check.</li><li><span class="n">5</span>Test each stage, and confirm the quest finishes.</li></ol></div>
 <section class="cat h215" id="what-you-need"><h2>What you need</h2><ul><li>The same tools and setup as <a href="m3-mechanics-mod.html">Build a mechanics mod</a>: <strong>sf-mod-build 0.9.0</strong> and its template, <strong>BuildKit</strong> (the template pins version 0.8.1 of BuildKit, with Mutagen 0.55.0), <strong>sf-mod-check 0.35.1</strong>, <strong>sf-papyrus-ref 0.2.6</strong>, <strong>sf-cut-check 0.3.0</strong>, <strong>sf-test-plan 0.5.2</strong>, Starfield on Steam with the Creation Kit (CK), and the .NET 10 SDK. Install them as in <a href="../start.html">Getting started</a>.</li><li><strong>sf-save-reader 0.4.0</strong> (the .NET 10 runtime) to read a quest&#x27;s stages from a save.</li><li><strong>The tutorial&#x27;s source</strong>, if you want to follow along. It is in the folder <code>examples/PMTTutorialCourier/</code> of this guide&#x27;s repository (https://github.com/taosecurity/starfield-pmt-guide). Its <code>WALKTHROUGH.md</code> has every command and its real output, including sections on what changed in 0.1.1 and 0.1.2.</li><li><strong>A new character</strong> for the test, and a backup of your saves.</li></ul></section>
@@ -143,8 +144,8 @@ sf-test-plan build PMTTutorialCourier.testplan.md --rules PMTTutorialCourier.log
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

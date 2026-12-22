@@ -7,13 +7,14 @@
 <title>Agents and the other modding tools | PMT guide</title>
 <meta name="description" content="An agent can fully drive only PMT, whose tools run from a command line (all but one window and one library) and reports back in text.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/ai/p5-compare.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -90,7 +91,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <section class="cat h215" id="what-to-ask"><h2>What to ask</h2><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>I just sorted my load order with LOOT. Check it with sf-load-order and explain the Top 10 findings.</code></pre></div><div class="cmd cmd-ask"><div class="cmdh"><span class="lab">Ask your agent</span><button class="copy" type="button" aria-label="Copy this Ask your agent block">Copy</button></div><pre><code>I reordered my Creations in the in-game menu. Check the game&#x27;s Plugins.txt and tell me what to move, but don&#x27;t change anything.</code></pre></div></section>
 <section class="cat h160" id="which-tools-an-agent-can-drive"><h2>Which tools an agent can drive</h2><p>An agent works by running commands and reading files. It can drive a tool only when that tool has a command line and prints its results as text.</p><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Can an agent drive it?</th><th scope="col">Docs for agents</th></tr></thead><tbody><tr><td>PMT</td><td>Yes. Every tool has a command line, except StarfieldVoiceTool&#x27;s window (its <code>starfieldvt-export</code> command works) and BuildKit, which is a library the agent writes code for.</td><td>Yes. An AGENTS.md in every tool, plus the starfield-agent plugin for Claude Code.</td></tr><tr><td>LOOT</td><td>Partly. <code>--game=Starfield --auto-sort</code> sorts, applies the order and quits, with no report. It changes your load order with no preview.</td><td>No. The LOOT and libloot repositories have no AGENTS.md or similar file.</td></tr><tr><td>Vortex</td><td>Partly. <code>--install-archive &lt;path&gt;</code> starts installing a zip in Vortex, <code>--get &lt;path&gt;</code> prints a value from Vortex&#x27;s stored state (profiles and mods included), and <code>--set</code>, <code>--del</code> and <code>--restore</code> change it. It has no command to deploy, sort or report a result.</td><td>Partly. Its repository has an AGENTS.md, but it is for people who change Vortex&#x27;s code.</td></tr><tr><td>MO2</td><td>Partly. <code>ModOrganizer.exe run -e &quot;&lt;configured executable name&gt;&quot;</code> starts a program you set up in MO2. It returns 0 or 1, never the program&#x27;s own exit code.</td><td>No. None of the ten MO2 repositories we listed on GitHub on 2026-11-24 has an AGENTS.md or similar file.</td></tr><tr><td>xEdit</td><td>Partly. <code>xDump.exe</code> reads and checks plugins from the command line. Its exit code is always 0, so a run counts only when its error output ends with &quot;All Done.&quot;.</td><td>No. The xEdit repository has no AGENTS.md or similar file.</td></tr><tr><td>Creations menu</td><td>No. It is inside the game.</td><td>No.</td></tr></tbody></table></div><p>We read the command lines in each tool&#x27;s source or documentation on 2026-11-24: LOOT&#x27;s <a href="https://loot.readthedocs.io/en/latest/app/usage/initialisation.html" target="_blank" rel="noopener">command line parameters</a>, Vortex&#x27;s <code>src/main/src/cli.ts</code> (lines 204 to 263 at v2.11.0) and MO2&#x27;s <code>modorganizer/src/commandline.cpp</code> (lines 698 to 790 in the 2.5.3 beta 12 source). We have run xDump on 4.1.5r hotfix 2 and 4.1.5s, and we haven&#x27;t run the others. For Vortex, MO2 and LOOT, the agent has to read what the program wrote, such as Plugins.txt or a PMT report, to learn whether the run worked.</p><p>The full chart, with sources for every cell, is on <a href="../manual/p5-compare.html">How PMT compares with other tools</a>.</p></section>
@@ -108,8 +109,8 @@
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

@@ -7,13 +7,14 @@
 <title>Evaluate a mod before you install it | PMT guide</title>
 <meta name="description" content="Three commands tell you where to start reading a download (sf-mod-check triage), which files and records it shares with the mods you already have (sf-load-order candidate), and which records it changes once it is installed (sf-mod-check conflict).">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/p2-evaluate-mod.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -88,7 +89,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Read the mod page yourself.</li><li><span class="n">2</span>Run triage on the download.</li><li><span class="n">3</span>Run candidate for file and record overlap.</li><li><span class="n">4</span>Install, then run the load order check and the conflict report.</li><li><span class="n">5</span>Remove the mod if the results are bad.</li></ol></div>
 <section class="cat h215" id="what-you-need"><h2>What you need</h2><ul><li><strong>sf-mod-check 0.35.1</strong> and <strong>sf-load-order 0.4.4</strong>, installed as in <a href="../start.html">Getting started</a>.</li><li><strong>The download.</strong> Keep the zip, 7z or rar file that the mod page gave you. <code>SomeMod-1.2.0.zip</code> stands in for it below. To use <code>candidate</code> on a <code>.7z</code> or <code>.rar</code>, install <a href="https://www.7-zip.org/" target="_blank" rel="noopener">7-Zip</a>.</li><li><strong>sf-mod-check on your PATH</strong> (0.8.0 or newer), or its path given with <code>--sf-mod-check</code>. <code>candidate</code> needs it for the record check.</li><li><strong>Your setup.</strong> Steam or Game Pass, with Vortex, Mod Organizer 2 (MO2), no manager, or only the Creations menu. The commands below don&#x27;t change by setup, except that <code>candidate</code> and the load order check take the same load order options as <a href="p1-load-order.html">P1</a>.</li><li><strong>A way back.</strong> Install through Vortex or MO2 so you can disable or remove the mod again. Back up your load order first.</li></ul></section>
@@ -105,8 +106,8 @@
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

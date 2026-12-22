@@ -7,13 +7,14 @@
 <title>How PMT compares with other tools | PMT guide</title>
 <meta name="description" content="This page compares PMT with Vortex, Mod Organizer 2, LOOT, xEdit and the in-game Creations menu, and says when to use PMT together with each one.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/p5-compare.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -90,7 +91,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <section class="cat h215" id="the-short-answer"><h2>The short answer</h2><p>PMT doesn&#x27;t replace the tools you already use. Vortex and Mod Organizer 2 (MO2) install and remove mods. LOOT sorts a load order. xEdit edits records. The in-game Creations menu installs and orders Creations. PMT checks what those tools produced, explains problems in plain words, checks saves and logs, and builds mods from code. It never installs, applies a load order, edits another author&#x27;s plugin or uploads. sf-load-order <code>sort</code> builds an order, but you apply it.</p><div class="callout c-note" role="note"><div class="ct">Note</div><p>Starfield reads Plugins.txt itself when it starts, and the game rewrites that file when it launches and when you move a Creation in the Creations menu. See <a href="https://taosecurity.github.io/starfield-load-order-facts/" target="_blank" rel="noopener">Starfield Load Order Facts</a> for the tests behind this. Some older xEdit documentation says the game doesn&#x27;t read Plugins.txt. That is out of date.</p></div></section>
 <section class="cat h160" id="versions-compared"><h2>Versions compared</h2><p>These are the versions this page describes, as seen on 2026-11-24.</p><div class="scroll"><table><thead><tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Source</th></tr></thead><tbody><tr><td>PMT</td><td>The 15 tools at the versions on <a href="../start.html">Getting started</a></td><td>Each tool&#x27;s release</td></tr><tr><td>Vortex</td><td>2.11.0 (2026-11-18)</td><td><a href="https://github.com/Nexus-Mods/Vortex/releases" target="_blank" rel="noopener">Vortex releases</a> and the <a href="https://github.com/Nexus-Mods/Vortex/tree/v2.11.0" target="_blank" rel="noopener">v2.11.0 source</a></td></tr><tr><td>Mod Organizer 2</td><td>2.5.2 (2024-08-04) is the last stable release. 2.5.3 beta 12 (2026-05-23) is shared on the MO2 Discord.</td><td><a href="https://github.com/ModOrganizer2/modorganizer/releases" target="_blank" rel="noopener">MO2 releases</a> and the <a href="https://github.com/ModOrganizer2/modorganizer-game_bethesda" target="_blank" rel="noopener">Starfield support</a></td></tr><tr><td>LOOT</td><td>0.29.2 (2026-08-16), with the Starfield masterlist on its v0.29 branch (last changed 2026-06-19)</td><td><a href="https://github.com/loot/loot/releases" target="_blank" rel="noopener">LOOT releases</a> and the <a href="https://github.com/loot/starfield/tree/v0.29" target="_blank" rel="noopener">Starfield masterlist</a></td></tr><tr><td>xEdit</td><td>4.1.5s (2026-11-20) is the newest tagged build on GitHub, with its notes in whatsnew.md. The newest GitHub release with files is still 4.1.5f (2024-04-28), and newer builds are shared on the xEdit Discord.</td><td>The <a href="https://github.com/TES5Edit/TES5Edit/releases" target="_blank" rel="noopener">GitHub releases</a> and the <a href="https://github.com/TES5Edit/TES5Edit/blob/xedit-4.1.5s/whatsnew.md" target="_blank" rel="noopener">4.1.5s notes</a></td></tr><tr><td>Creations menu</td><td>Built into Starfield</td><td><a href="https://help.bethesda.net/app/answers/detail/a_id/63978/" target="_blank" rel="noopener">Bethesda support</a></td></tr></tbody></table></div></section>
@@ -108,8 +109,8 @@
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

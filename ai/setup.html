@@ -7,13 +7,14 @@
 <title>Set up an AI agent | PMT guide</title>
 <meta name="description" content="This page sets up an AI coding agent to run the PMT tools for you.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/ai/setup.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -91,7 +92,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <section class="cat h215" id="what-you-need"><h2>What you need</h2><ul><li><strong>The tools.</strong> Install the PMT tools you want first, as described in <a href="../start.html">Getting started</a>. The agent runs them, so they must work by hand.</li><li><strong>An AI coding agent.</strong> Claude Code is the one starfield-agent was built for. It needs version 2.1.330 or newer.</li><li><strong>Python 3.9 or newer on your PATH, as <code>python</code>.</strong> The plugin&#x27;s guards are Python scripts. Without Python, the guards refuse every call they cover, on purpose. The Python tools (sf-load-order, sf-patch-day, sf-test-plan, papyrus-log-check, sf-papyrus-ref and sf-pex-tools) need Python 3.11 or newer, so give the agent a Python that new if it runs one of them.</li><li><strong>Git.</strong> The game-code guard and the skills that commit need it.</li><li><strong>Optional: the .NET 10 SDK</strong>, for sf-mod-build and BuildKit. With it, the agent can also install sf-mod-check from nuget.org (since version 0.18.0) with <code>dotnet tool install --global sf-mod-check</code>, and update it later with <code>dotnet tool update --global sf-mod-check</code>. Ask it to show you the command before it runs it.</li></ul><div class="callout c-warning" role="note"><div class="ct">Warning</div><p>The tools are free, but an AI agent is a paid service. Its service sees what the agent reads, including file names and log text. Don&#x27;t let it read what you wouldn&#x27;t share.</p></div></section>
 <section class="cat h160" id="install-starfield-agent-in-claude-code"><h2>Install starfield-agent in Claude Code</h2><p>starfield-agent is a Claude Code plugin and its own plugin marketplace. It adds fourteen skills, two guard hooks and a Papyrus lookup server. There is nothing to download: its GitHub release (0.4.1) has no files, because Claude Code reads the plugin straight from the GitHub repository. In Claude Code, the two commands are <code>/plugin marketplace add taosecurity/starfield-agent</code> and <code>/plugin install starfield-agent@starfield-agent</code>. The plugin&#x27;s README gives the same two commands for a terminal, with <code>claude plugin</code> in front. This guide&#x27;s command run on 2026-11-24 did not try the install, so if a command isn&#x27;t accepted, use the <code>/plugin</code> form inside Claude Code:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>claude plugin marketplace add taosecurity/starfield-agent</code></pre></div><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>claude plugin install starfield-agent@starfield-agent</code></pre></div><p>Restart Claude Code afterward. If you used the older plugin called starfield-modding, uninstall it first and set your plugin options again.</p></section>
@@ -110,8 +111,8 @@
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

@@ -7,13 +7,14 @@
 <title>Find conflicts and build a patch | PMT guide</title>
 <meta name="description" content="sf-mod-check conflict shows which records two or more of your mods change, and sf-mod-check patch can build a local patch for your own game that picks a winner.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/p3-conflicts-patch.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -88,7 +89,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Run the conflict report.</li><li><span class="n">2</span>Open report.html and read the conflicts.</li><li><span class="n">3</span>Build a patch, choosing winners with --pick if you want.</li><li><span class="n">4</span>Load ConflictPatch.esm last.</li><li><span class="n">5</span>After any mod changes, run patch check.</li></ol></div>
 <section class="cat h215" id="what-you-need"><h2>What you need</h2><ul><li><strong>sf-mod-check 0.35.1</strong>, installed as in <a href="../start.html">Getting started</a>. It needs the game&#x27;s Data folder for masters. The Steam default path is found by itself. For Game Pass, add <code>--data &quot;&lt;drive&gt;:\XboxGames\Starfield\Content\Data&quot;</code>.</li><li><strong>Your load order.</strong> By default the commands read the game&#x27;s own Plugins.txt.</li><li><strong>Your setup.</strong> Vortex deploys mods into the real Data folder, so the commands work as they are. Under Mod Organizer 2 (MO2), add <code>--mo2 &quot;&lt;instance folder&gt;&quot;</code> (and <code>--profile &quot;&lt;profile name&gt;&quot;</code> if you don&#x27;t use MO2&#x27;s selected profile) to <code>conflict</code>, <code>patch</code> and <code>find</code>. They need sf-mod-check 0.16.0 or newer.</li><li><strong>A backup.</strong> The patch is a new plugin and changes nothing else, but back up your load order before you add it.</li><li><strong>Enough memory.</strong> The tool can stop with <code>--max-memory</code> if a run grows too large. Never run <code>check</code> on Starfield.esm, which needs over 30 GB of RAM.</li></ul></section>
@@ -117,8 +118,8 @@ RESULT: FOUND 1 record (22 s)</code></pre><p>A real conflict between two other a
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

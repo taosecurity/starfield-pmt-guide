@@ -7,13 +7,14 @@
 <title>Fix what an evaluation found | PMT guide</title>
 <meta name="description" content="When sf-mod-check check, release or triage reports a problem in a plugin, you find the record, fix it in xEdit or the Creation Kit (or rebuild it from code), and run the same check again until it is clean.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/manual/m1-fix-mod.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -91,7 +92,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-16.</strong> The section on cleaning ITMs and deleted references now points to the new page Clean a mod.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-16.</strong> The section on cleaning ITMs and deleted references now points to the new page Clean a mod.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li></ul><details class="news-older"><summary>Earlier changes (1)</summary><ul><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></details></section>
 
 <div class="lead"><ol class="flow"><li><span class="n">1</span>Run the check and read each finding.</li><li><span class="n">2</span>Find the record it names.</li><li><span class="n">3</span>Fix it in xEdit, the Creation Kit or your builder.</li><li><span class="n">4</span>Run the same check again.</li><li><span class="n">5</span>Repeat until the result is clean.</li></ol></div>
 <section class="cat h215" id="what-you-need"><h2>What you need</h2><ul><li><strong>sf-mod-check 0.35.1</strong>, installed as in <a href="../start.html">Getting started</a>. It needs the game&#x27;s Data folder for masters. The Steam default path is found by itself. For Game Pass, add <code>--data &quot;&lt;drive&gt;:\XboxGames\Starfield\Content\Data&quot;</code>.</li><li><strong>A tool that can edit the plugin.</strong> That is xEdit or the Creation Kit (CK) for most authors. Code builders use BuildKit and sf-mod-build instead. See the <a href="../appendix/tools.html">other free tools</a> for links.</li><li><strong>Vortex or MO2.</strong> Vortex deploys into the Data folder, so the checks work as they are. For a plugin that sits in a Vortex staging folder, add <code>--data</code> pointing at the real Data folder. For Mod Organizer 2 (MO2), give the plugin path inside <code>mods\</code>, add <code>--data</code> for the real Data folder, and add <code>--masters-dir</code> for each master mod&#x27;s folder. (<code>check</code> doesn&#x27;t take <code>--mo2</code>. <code>conflict</code>, <code>patch</code> and <code>find</code> do.)</li><li><strong>A backup.</strong> Copy the plugin before you change it. The tools only read, so any damage would come from your editor.</li></ul></section>
@@ -118,8 +119,8 @@ RESULT: KEPT (3 proofs passed; Demo-fixed.esm; 14.2 s)</code></pre><p>The new fi
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>

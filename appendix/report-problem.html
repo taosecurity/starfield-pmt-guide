@@ -7,13 +7,14 @@
 <title>Report a problem with a tool | PMT guide</title>
 <meta name="description" content="This page says how to report a problem with a PMT tool.">
 <link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/appendix/report-problem.html">
-<link rel="stylesheet" href="../assets/house.839a8aa387.css">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
 <link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
 <link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Pages and sections" data-spy="a.sec"><ul>
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
 <li><a class="sec" href="#top">Top</a></li>
 <li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
 <li class="grp">On this page</li>
@@ -87,7 +88,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools. When you hide the menu, it now stays hidden on every page of this site.</li><li><strong>2026-12-03.</strong> The page now has a Richard is modding panel that links to Richard&#x27;s mods at Creations and Nexus Mods, and to Help Richard Help You.</li><li><strong>2026-11-29.</strong> This page has a new look, the same as the other Richard Presents pages, with a menu that lights the section you are reading, a short summary at the top and this What&#x27;s new box.</li></ul></section>
 
 <div class="lead"><p>Each PMT tool has its own repository at <code>https://github.com/taosecurity/&lt;tool name&gt;</code>, for example <code>https://github.com/taosecurity/sf-load-order</code>. Open an issue on the repository of the tool that has the problem, using its Issues tab.</p><p>If you are not sure which tool is at fault, use the repository of the first tool in your command. Check the tool&#x27;s README first, because some behavior is by design.</p></div>
 <section class="cat h215" id="what-to-include"><h2>What to include</h2><ul><li><strong>The tool and its version.</strong> Most tools print it with <code>--version</code>. You can also use the version in the release name.</li><li><strong>The exact command</strong>, with any file names changed to stand-ins such as <code>MyMod.esm</code>.</li><li><strong>The exit code</strong> and the <code>RESULT:</code> line, if the tool printed one.</li><li><strong>Your setup:</strong> Steam or Game Pass, Vortex, MO2 or no manager, and the Starfield version.</li><li><strong>The log file.</strong> Run the command again with <code>--verbose</code> or <code>--log &lt;file&gt;</code>, then attach the file. Most PMT tools take these options, and each tool&#x27;s AGENTS.md says to use them for troubleshooting. For a tool that has no such option, see its README.</li><li><strong>What you expected and what happened.</strong></li></ul><p>Example of a command with a log:</p><div class="cmd cmd-cmd"><div class="cmdh"><span class="lab">Command Prompt</span><button class="copy" type="button" aria-label="Copy this Command Prompt block">Copy</button></div><pre><code>sf-mod-check check MyMod.esm --log sf-mod-check.log</code></pre></div></section>
@@ -103,8 +104,8 @@
 </footer>
 </main>
 </div>
-<script src="../assets/kit.f498950157.js"></script>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
 <script src="../assets/spy.4c040438c5.js"></script>
-<script src="../assets/menu-toggle.a6ccdea9df.js"></script>
+<script src="../assets/menu-toggle.6bfcdd509d.js"></script>
 </body>
 </html>
