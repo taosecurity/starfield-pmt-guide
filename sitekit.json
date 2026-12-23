@@ -75,11 +75,11 @@
   },
   "ai/m3-mechanics-mod.html": {
    "date": "2026-12-22",
-   "hash": "fe598d58e8331a0ce43aa5aed1ba71fa3b39d45608749d2ec87f59749c0544c6"
+   "hash": "65b6ef77a11a7ee4f9fca5eb141f1c3ff0d878d66afac5192f7bddee7fb11c2f"
   },
   "ai/m4-quest-mod.html": {
-   "date": "2026-12-21",
-   "hash": "ebda9d0a62ddca56467a290996da76d8b70367f0f5acceb8649bd5c43f118bd1"
+   "date": "2026-12-22",
+   "hash": "f5ef9e526328681aad54189b8718943a05b0d90b6c3089212fd933b410c73c2a"
   },
   "ai/m5-test-debug.html": {
    "date": "2026-12-21",
@@ -87,11 +87,11 @@
   },
   "ai/m6-release.html": {
    "date": "2026-12-22",
-   "hash": "3091367115c4500ba88126cc62666853932bed1b6b8172a803d54c9ab9769d22"
+   "hash": "28a7c03530525f9526c260d4ae53ab9ce8731c305acc897c6a2816bd6c70bd08"
   },
   "ai/m7-more-modders.html": {
-   "date": "2026-12-21",
-   "hash": "fc68314f5fa0e739f037092de0ed1f7070ff7d7d68b59378f61762c5ff7eee89"
+   "date": "2026-12-22",
+   "hash": "00d7864e5f32eaccc9b4d0b77e69e9c5f919cd4af2f5b49624a469505d861337"
   },
   "ai/m8-clean-mod.html": {
    "date": "2026-12-21",
@@ -99,7 +99,7 @@
   },
   "ai/p1-load-order.html": {
    "date": "2026-12-22",
-   "hash": "60e22048ee2d9f2a773eb50327b2b7a6cf70ee4e430cd2753464ee71fe3c3dcc"
+   "hash": "05e7913dbea9b10246d5643e36389dadac05d9c8aa3a25134062f022252c7b1e"
   },
   "ai/p2-evaluate-mod.html": {
    "date": "2026-12-21",
@@ -107,7 +107,7 @@
   },
   "ai/p3-conflicts-patch.html": {
    "date": "2026-12-22",
-   "hash": "96bba5eeab5248019a4ad6c9ca274e76e84c703712a505e969fd56446d42b273"
+   "hash": "78372f527a55589855992558910a6392b539f75bc115a7d735105ae47b03a9f5"
   },
   "ai/p4-more-players.html": {
    "date": "2026-12-22",
@@ -123,7 +123,7 @@
   },
   "appendix/command-list.html": {
    "date": "2026-12-22",
-   "hash": "9294576a2f23bd1b19b38ce9636e4487b789b28da61e39e4c60d3b7168f76e93"
+   "hash": "af76408e8ac10cf669f3ead9028da2ea61947404ae14216607c2fcad2c006cc3"
   },
   "appendix/conflict-handling.html": {
    "date": "2026-12-22",
@@ -147,7 +147,7 @@
   },
   "appendix/mod-descriptions.html": {
    "date": "2026-12-22",
-   "hash": "19383a876b4a87d8d7e1df3136eb579847348f1c52926937dbfd6a5261b8c6b7"
+   "hash": "dbc39f5e1a35683f74bc7d47ec41cc70c6d7f80f52222749750fd7e4c89b08fd"
   },
   "appendix/report-problem.html": {
    "date": "2026-12-21",
@@ -158,8 +158,8 @@
    "hash": "2efbbb637ead3f38f0d806a6c770b2d11f32124e1fd6c991479cced57e7e0e14"
   },
   "appendix/tools.html": {
-   "date": "2026-12-21",
-   "hash": "afc96e864c45adb4103986908dde2d42f06660ad84a560b0d75acb975097ee58"
+   "date": "2026-12-22",
+   "hash": "a3404865d0f70a514e14726b0e95acbcba38bb331516fc88a1ee93abadc89a6d"
   },
   "index.html": {
    "date": "2026-12-22",
@@ -179,11 +179,11 @@
   },
   "manual/m3-mechanics-mod.html": {
    "date": "2026-12-22",
-   "hash": "cd4d55dae9841622c7e6a3f1b27e940259b908b3ca4aa87000009a9adb69d23f"
+   "hash": "26926ab409bab1844ca5211a4899ba14da3024b2865dd945050fd2492416431b"
   },
   "manual/m4-quest-mod.html": {
    "date": "2026-12-22",
-   "hash": "16f4aff28619166710aff137e296855efd06b8ccf5761ca61c4f97f22d25f2ee"
+   "hash": "e7bfa21de2f8ccf7b2b88ef16d6446a2407ea06fd56fb5bf236fc406cccf7d56"
   },
   "manual/m5-test-debug.html": {
    "date": "2026-12-22",
@@ -191,7 +191,7 @@
   },
   "manual/m6-release.html": {
    "date": "2026-12-22",
-   "hash": "afc20da1e2bf530daf016260b9654bc91906a43dce4503f1086464bf31fa282e"
+   "hash": "6aaca25174cddd935ac21592d0fc9db583d371c0e8e2787b60e71e7e9d6817dc"
   },
   "manual/m7-more-modders.html": {
    "date": "2026-12-22",
@@ -203,7 +203,7 @@
   },
   "manual/p1-load-order.html": {
    "date": "2026-12-22",
-   "hash": "480222c484fac26731dbfd9281c52f841e6c2f16dad439f0c25c91ff814ac23b"
+   "hash": "c0cf8830aa51531fd2d3797fbdcea49f601687412b0ab48e9b1015603403eb24"
   },
   "manual/p2-evaluate-mod.html": {
    "date": "2026-12-22",
@@ -211,7 +211,7 @@
   },
   "manual/p3-conflicts-patch.html": {
    "date": "2026-12-22",
-   "hash": "e9e5f58c1a13f20fb5c2e1ad8cc86d8c1af225b9e80aa34ebbdf4f27d022f8e0"
+   "hash": "75550efe2eee1ac5d7078127eacfc54f59d8909df7cc9ab56b8e41eaf43daa79"
   },
   "manual/p4-more-players.html": {
    "date": "2026-12-22",
@@ -223,7 +223,7 @@
   },
   "start.html": {
    "date": "2026-12-22",
-   "hash": "d0247cc8f420e29c7b15d0d65d3f2ba5a6a341ea86a5c093640d941268d4d8e6"
+   "hash": "ce64d6d29faabe99daa57b83643bf2317f35b21206036c03f5e801930d4aeabd"
   }
  },
  "schema": 1
