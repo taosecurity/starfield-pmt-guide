@@ -87,7 +87,7 @@
   },
   "ai/m6-release.html": {
    "date": "2026-12-22",
-   "hash": "d978a6c23285c102dbc6169fe89643e6c19b54a64ada8e0c934cd6819ff505e1"
+   "hash": "3091367115c4500ba88126cc62666853932bed1b6b8172a803d54c9ab9769d22"
   },
   "ai/m7-more-modders.html": {
    "date": "2026-12-21",
@@ -143,7 +143,7 @@
   },
   "appendix/how-richard-uses-pmt.html": {
    "date": "2026-12-22",
-   "hash": "5a7ffea7a5688decf4a9d6c96977064fd51d9586881be5eabd7e634608d540cb"
+   "hash": "2ea1b65e0d036647c12f8e55780d9bce70a182c51651a7537e42a575456b17da"
   },
   "appendix/mod-descriptions.html": {
    "date": "2026-12-22",
@@ -191,11 +191,11 @@
   },
   "manual/m6-release.html": {
    "date": "2026-12-22",
-   "hash": "5e71d05619f828733b2c985aacdda87f31554655cdf797f60dfa9fca3dcb6963"
+   "hash": "afc20da1e2bf530daf016260b9654bc91906a43dce4503f1086464bf31fa282e"
   },
   "manual/m7-more-modders.html": {
    "date": "2026-12-22",
-   "hash": "75a2055c332b1c57afa2bc2cdee6173ddafff074afe1c217f32ac5447063516a"
+   "hash": "3aefb7135438b06309b20f24083fbe76d34dad13989f58839357e2c17459a54f"
   },
   "manual/m8-clean-mod.html": {
    "date": "2026-12-22",
@@ -223,7 +223,7 @@
   },
   "start.html": {
    "date": "2026-12-22",
-   "hash": "62cc5f87a55e2ba5e73ca70ebb406c138b6dca9d00810b433161db0644869e0f"
+   "hash": "d0247cc8f420e29c7b15d0d65d3f2ba5a6a341ea86a5c093640d941268d4d8e6"
   }
  },
  "schema": 1
