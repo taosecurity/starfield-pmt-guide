@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PMT command list v1 | PMT guide</title>
+<meta name="description" content="This page defines the list a PMT tool prints to describe its own commands.">
+<link rel="canonical" href="https://taosecurity.github.io/starfield-pmt-guide/appendix/command-list.html">
+<link rel="stylesheet" href="../assets/house.1b1444414a.css">
+<link rel="stylesheet" href="../assets/kit.bca1a2c808.css">
+<link rel="stylesheet" href="../assets/guide.e80a5f27c4.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Pages and sections" data-spy="a.sec" data-menu-key="pmt-guide"><ul>
+<li class="hub"><a href="https://taosecurity.github.io/">Richard Presents Dev Hub</a></li>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge h25" href="#whats-new">What&#x27;s new</a></li>
+<li class="grp">On this page</li>
+<li><a class="sec edge h215" href="#ask-a-tool-for-its-list">Ask a tool for its list</a></li>
+<li><a class="sec edge h160" href="#the-top-level">The top level</a></li>
+<li><a class="sec edge h265" href="#a-command">A command</a></li>
+<li><a class="sec edge h190" href="#an-argument-or-an-option">An argument or an option</a></li>
+<li><a class="sec edge h320" href="#types">Types</a></li>
+<li><a class="sec edge h100" href="#options-that-go-together">Options that go together</a></li>
+<li><a class="sec edge h240" href="#what-a-command-writes">What a command writes</a></li>
+<li><a class="sec edge h295" href="#what-a-command-returns">What a command returns</a></li>
+<li><a class="sec edge h215" href="#exit-codes">Exit codes</a></li>
+<li><a class="sec edge h160" href="#what-a-reading-program-must-do">What a reading program must do</a></li>
+<li><a class="sec edge h265" href="#how-the-format-changes">How the format changes</a></li>
+<li><a class="sec edge h190" href="#a-complete-example">A complete example</a></li>
+<li><a class="sec edge h320" href="#what-a-tool-must-test">What a tool must test</a></li>
+<li class="grp">Home</li>
+<li><a class="edge h215" href="../index.html">PMT Guide Home</a></li>
+<li class="grp">Getting started</li>
+<li><a class="edge h160" href="../start.html">Getting started</a></li>
+<li class="grp">Part 1: Manual</li>
+<li><a class="edge h265" href="../manual/index.html">Part 1: Manual</a></li>
+<li class="grp">Part 1: For players</li>
+<li><a class="edge h190" href="../manual/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge h190" href="../manual/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge h190" href="../manual/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge h190" href="../manual/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge h190" href="../manual/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 1: For modders</li>
+<li><a class="edge h320" href="../manual/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge h320" href="../manual/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge h320" href="../manual/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge h320" href="../manual/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge h320" href="../manual/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge h320" href="../manual/m6-release.html">M6. Release</a></li>
+<li><a class="edge h320" href="../manual/m7-more-modders.html">M7. More tools</a></li>
+<li><a class="edge h320" href="../manual/m8-clean-mod.html">M8. Clean a mod</a></li>
+<li class="grp">Part 2: AI-assisted</li>
+<li><a class="edge h100" href="../ai/index.html">Part 2: AI-assisted</a></li>
+<li><a class="edge h100" href="../ai/setup.html">Set up an agent</a></li>
+<li class="grp">Part 2: For players</li>
+<li><a class="edge h240" href="../ai/p1-load-order.html">P1. Load order</a></li>
+<li><a class="edge h240" href="../ai/p2-evaluate-mod.html">P2. Evaluate a mod</a></li>
+<li><a class="edge h240" href="../ai/p3-conflicts-patch.html">P3. Conflicts and patch</a></li>
+<li><a class="edge h240" href="../ai/p4-more-players.html">P4. Saves and bug reports</a></li>
+<li><a class="edge h240" href="../ai/p5-compare.html">P5. Compare</a></li>
+<li class="grp">Part 2: For modders</li>
+<li><a class="edge h295" href="../ai/m1-fix-mod.html">M1. Fix a mod</a></li>
+<li><a class="edge h295" href="../ai/m2-extend-mod.html">M2. Extend a mod</a></li>
+<li><a class="edge h295" href="../ai/m3-mechanics-mod.html">M3. Mechanics mod</a></li>
+<li><a class="edge h295" href="../ai/m4-quest-mod.html">M4. Quest mod</a></li>
+<li><a class="edge h295" href="../ai/m5-test-debug.html">M5. Test and debug</a></li>
+<li><a class="edge h295" href="../ai/m6-release.html">M6. Release</a></li>
+<li><a class="edge h295" href="../ai/m7-more-modders.html">M7. More tools</a></li>
+<li><a class="edge h295" href="../ai/m8-clean-mod.html">M8. Clean a mod</a></li>
+<li class="grp">Appendix</li>
+<li><a class="edge h175" href="tools.html">Other free tools</a></li>
+<li><a class="edge h175" href="conflict-handling.html">Conflict handling</a></li>
+<li><a class="edge h175" href="how-richard-uses-pmt.html">How Richard uses PMT</a></li>
+<li><a class="edge h175" href="shortcuts-and-skills.html">Shortcuts and Skills</a></li>
+<li><a class="edge h175" href="how-richard-deploys-genesis.html">How Richard deploys Genesis</a></li>
+<li><a class="edge h175" href="mod-descriptions.html">Mod descriptions</a></li>
+<li><a class="edge h175" href="guardrails.html">Guardrails</a></li>
+<li><a class="edge cur h175" aria-current="page" href="command-list.html">PMT command list</a></li>
+<li><a class="edge h175" href="glossary.html">Glossary</a></li>
+<li><a class="edge h175" href="report-problem.html">Report a problem</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Appendix &middot; 13 sections &middot; page built 2026-12-22</p>
+  <div class="titlebar"><h1>PMT command list v1</h1></div>
+  <p class="lede">This page defines the list a PMT tool prints to describe its own commands. The list describes every command and option, so that another program can build menus and forms from it.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+  
+</header>
+
+<section id="richards-mods" class="cat mods h350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
+  </ul>
+</section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-22.</strong> This page joined the guide. It defines the list a PMT tool prints to describe its own commands, with a JSON Schema that checks the shape of a list.</li></ul></section>
+
+<div class="lead"><p>Each PMT tool can describe its own commands. A program such as a plugin browser reads that list, shows the tool&#x27;s commands in a menu and builds a form for each one. When the tool gains a command or an option, the program shows it as soon as you update the tool.</p><p>The page and its <a href="https://taosecurity.github.io/starfield-pmt-guide/appendix/command-list.schema.json" target="_blank" rel="noopener">JSON Schema</a> are the only home of these rules. The schema checks the shape of a list. The rules that a schema can&#x27;t check are under <a href="#what-a-tool-must-test">What a tool must test</a>.</p><ol class="flow"><li><span class="n">1</span>The reading program runs the tool with <code>commands --json</code>.</li><li><span class="n">2</span>It checks the format name and the format version.</li><li><span class="n">3</span>It builds the menu and a form for each command.</li><li><span class="n">4</span>It shows the exact command line, and asks first when the command writes something.</li><li><span class="n">5</span>It runs the command and explains the exit code.</li></ol></div>
+<section class="cat h215" id="ask-a-tool-for-its-list"><h2>Ask a tool for its list</h2><p>Run the tool with the two words <code>commands --json</code>:</p><pre class="out"><code>sf-mod-check commands --json</code></pre><ul><li>The tool prints one JSON object in UTF-8 on standard output, prints nothing else there, and ends with exit code 0.</li><li>It needs no game files, no network and no other option, and it changes nothing.</li><li>A tool that doesn&#x27;t have the list yet gives an error or prints something else. A reading program treats any answer other than exit code 0 with a JSON object whose <code>format</code> is <code>pmt-command-list</code> as &quot;this tool has no list&quot;.</li></ul><p>sf-mod-check has printed its list since version 0.36.0. As of 2026-12-22, the other PMT tools don&#x27;t have one yet.</p></section>
+<section class="cat h160" id="the-top-level"><h2>The top level</h2><div class="scroll"><table><thead><tr><th scope="col">Field name</th><th scope="col">Required</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>format</code></td><td>yes</td><td>Always <code>pmt-command-list</code>.</td></tr><tr><td><code>formatVersion</code></td><td>yes</td><td>The number of this format, 1. See <a href="#how-the-format-changes">How the format changes</a>.</td></tr><tr><td><code>tool</code></td><td>yes</td><td>The tool&#x27;s name, for example <code>sf-mod-check</code>.</td></tr><tr><td><code>toolVersion</code></td><td>yes</td><td>The tool&#x27;s version, as <code>--version</code> shows it.</td></tr><tr><td><code>commands</code></td><td>yes</td><td>The commands, in the order a menu should show them.</td></tr></tbody></table></div><p>A field that isn&#x27;t required is left out when it doesn&#x27;t apply. It is never <code>null</code>.</p></section>
+<section class="cat h265" id="a-command"><h2>A command</h2><div class="scroll"><table><thead><tr><th scope="col">Field name</th><th scope="col">Required</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>name</code></td><td>yes</td><td>The words that pick the command, with one space between them: <code>find</code>, or <code>ba2 find</code>. Each word is passed to the tool on its own. The name is empty for a tool that has no command words.</td></tr><tr><td><code>summary</code></td><td>yes</td><td>One line that says what the command does.</td></tr><tr><td><code>help</code></td><td>no</td><td>More text, in plain sentences.</td></tr><tr><td><code>arguments</code></td><td>no</td><td>The values given without an option name, in the order the tool reads them.</td></tr><tr><td><code>options</code></td><td>no</td><td>The options, in the order a form should show them.</td></tr><tr><td><code>oneOf</code></td><td>no</td><td>Groups of names. Exactly one name of each group must be given.</td></tr><tr><td><code>writes</code></td><td>yes</td><td>What the command writes. See <a href="#what-a-command-writes">What a command writes</a>.</td></tr><tr><td><code>writesTo</code></td><td>no</td><td>The option that sets where it writes.</td></tr><tr><td><code>preview</code></td><td>no</td><td>How to try the command first. See <a href="#what-a-command-writes">What a command writes</a>.</td></tr><tr><td><code>returns</code></td><td>yes</td><td>What the command gives back. See <a href="#what-a-command-returns">What a command returns</a>.</td></tr><tr><td><code>exitCodes</code></td><td>yes</td><td>Every exit code and its meaning. See <a href="#exit-codes">Exit codes</a>.</td></tr></tbody></table></div><p>The list holds every command that the tool&#x27;s <code>--help</code> shows. It leaves out <code>--help</code> and <code>--version</code>, which every tool has.</p></section>
+<section class="cat h190" id="an-argument-or-an-option"><h2>An argument or an option</h2><div class="scroll"><table><thead><tr><th scope="col">Field name</th><th scope="col">Required</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>name</code></td><td>yes</td><td>An option&#x27;s name with its dashes, such as <code>--data</code>. An argument&#x27;s name is a plain word, such as <code>plugin</code>, and is used only in the form and in this list.</td></tr><tr><td><code>accepts</code></td><td>yes</td><td>The types of value it takes. See <a href="#types">Types</a>.</td></tr><tr><td><code>help</code></td><td>yes</td><td>What it does, in plain text.</td></tr><tr><td><code>required</code></td><td>no</td><td><code>true</code> when the command always needs it. Left out means <code>false</code>.</td></tr><tr><td><code>repeatable</code></td><td>no</td><td><code>true</code> when it can be given more than once. Left out means <code>false</code>. An option&#x27;s name is written again before each value, and an argument&#x27;s values follow each other.</td></tr><tr><td><code>default</code></td><td>no</td><td>The value the tool uses when it isn&#x27;t given, written as you would type it. A default that depends on something else is explained in <code>help</code> instead.</td></tr><tr><td><code>valueName</code></td><td>no</td><td>A short label for the value, such as <code>new plugin</code>.</td></tr><tr><td><code>separator</code></td><td>no</td><td>One character. The value can then hold several entries with this character between them, as in <code>BOOK,MESG</code>.</td></tr><tr><td><code>output</code></td><td>no</td><td>Options only. <code>true</code> when the option names a file or folder that the tool writes.</td></tr><tr><td><code>belongsTo</code>, <code>needs</code>, <code>excludes</code></td><td>no</td><td>How it goes with other options. See <a href="#options-that-go-together">Options that go together</a>.</td></tr></tbody></table></div><p>These fields narrow a type:</p><ul><li><code>recordTypes</code> lists the four-letter record types that a <code>record</code> value can be, such as <code>NPC_</code>.</li><li><code>extensions</code> lists the file name endings that a <code>file</code>, <code>plugin</code> or <code>archive</code> value can have, in lower case with the dot.</li><li><code>minimum</code> and <code>maximum</code> limit an <code>integer</code> or a <code>number</code>. Both limits are allowed values.</li><li><code>choices</code> lists the values of a <code>choice</code>. Each has a <code>value</code> and can have its own <code>help</code>.</li><li><code>parts</code> lists the values of a <code>group</code>, in order. Each part has a <code>name</code>, <code>accepts</code> and <code>help</code>, and can have the fields above that describe one value.</li></ul></section>
+<section class="cat h320" id="types"><h2>Types</h2><p><code>accepts</code> is always an array, because one place on the command line often takes several kinds of value. For example, <code>[&quot;plugin&quot;, &quot;archive&quot;, &quot;folder&quot;]</code> takes any of the three.</p><div class="scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">The value</th><th scope="col">What a reading program can fill in</th></tr></thead><tbody><tr><td><code>plugin</code></td><td>A path to an <code>.esm</code>, <code>.esp</code> or <code>.esl</code> file</td><td>The open plugin</td></tr><tr><td><code>archive</code></td><td>A path to a <code>.ba2</code>, <code>.zip</code>, <code>.7z</code> or <code>.rar</code> file</td><td>The open mod or archive</td></tr><tr><td><code>folder</code></td><td>A path to any other folder</td><td></td></tr><tr><td><code>file</code></td><td>A path to any other file</td><td></td></tr><tr><td><code>load-order</code></td><td>A path to a <code>Plugins.txt</code> file</td><td>The open load order</td></tr><tr><td><code>mo2-folder</code></td><td>A path to a Mod Organizer 2 folder</td><td>The open load order, when it came from Mod Organizer 2</td></tr><tr><td><code>data-folder</code></td><td>A path to the game&#x27;s Data folder</td><td>The Data folder in use</td></tr><tr><td><code>record</code></td><td>An EditorID, a FormKey (<code>000801:MyMod.esm</code>) or a console FormID (<code>01000801</code>)</td><td>The selected record, as a FormKey</td></tr><tr><td><code>record-type</code></td><td>A four-letter record type, such as <code>MISC</code></td><td>The selected record&#x27;s type</td></tr><tr><td><code>text</code></td><td>Any text</td><td></td></tr><tr><td><code>integer</code></td><td>A whole number</td><td></td></tr><tr><td><code>number</code></td><td>A number, with a point for decimals</td><td></td></tr><tr><td><code>choice</code></td><td>One of <code>choices</code></td><td></td></tr><tr><td><code>switch</code></td><td>Nothing: the option is given or left out</td><td></td></tr><tr><td><code>group</code></td><td>Several values in a row after one option, listed in <code>parts</code></td><td></td></tr></tbody></table></div><p><code>switch</code> and <code>group</code> are for options only, and each stands alone in <code>accepts</code>. <code>help</code> says so when a value takes only some forms of its type.</p></section>
+<section class="cat h100" id="options-that-go-together"><h2>Options that go together</h2><ul><li><strong><code>belongsTo</code></strong> names the option that this one describes. It is written after that option&#x27;s value and before the next time that option is given. When the first option is repeatable, each use has its own. A <code>required</code> option with <code>belongsTo</code> is required each time the first option is given, and not otherwise.</li><li><strong><code>needs</code></strong> lists other names. At least one of them must be given too.</li><li><strong><code>excludes</code></strong> lists names that can&#x27;t be given with this one. The rule works both ways, so it is enough for one of the two to list it.</li></ul><p>For example, sf-mod-check&#x27;s <code>edit</code> command takes <code>--text</code> after <code>--set-text</code>, once for each dialogue line or message:</p><pre class="out"><code>sf-mod-check edit MyMod.esm --out new\MyMod.esm --set-text MyMessage01 --text &quot;First text&quot; --set-text MyMessage02 --text &quot;Second text&quot;</code></pre><p>The list doesn&#x27;t have to describe every rule of a command. The tool still checks what it is given, and says what is wrong when it refuses.</p></section>
+<section class="cat h240" id="what-a-command-writes"><h2>What a command writes</h2><ul><li><strong><code>writes</code></strong> says what the command writes when it runs without its preview and with only the options it needs. It is <code>nothing</code>, <code>file</code> or <code>folder</code>. The tool&#x27;s own cache doesn&#x27;t count.</li><li><strong><code>writesTo</code></strong> names the option that sets the place. When that option isn&#x27;t required, its <code>help</code> says where the output goes without it.</li><li><strong>An option with <code>output</code></strong> writes to the place it names whenever it is given, even when the command&#x27;s <code>writes</code> is <code>nothing</code>. A <code>--log</code> option is one example.</li><li><strong><code>preview</code></strong> has two fields. <code>option</code> names the switch that turns a run into a preview, and <code>writes</code> says what the preview itself writes, because a preview can still write its report.</li></ul><p>A command never changes a file it was given. A tool that needs to do that needs a new version of this format first.</p></section>
+<section class="cat h295" id="what-a-command-returns"><h2>What a command returns</h2><p><code>returns</code> lists each thing a run can give back:</p><div class="scroll"><table><thead><tr><th scope="col">Field name</th><th scope="col">Required</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td><code>kind</code></td><td>yes</td><td><code>text</code>, <code>json</code>, <code>tsv</code>, <code>html</code>, <code>markdown</code>, <code>plugin</code>, or <code>files</code> for any other files.</td></tr><tr><td><code>where</code></td><td>yes</td><td><code>stdout</code> for standard output, or the option that names the file or folder. When that option isn&#x27;t given, the output is in the option&#x27;s default place.</td></tr><tr><td><code>with</code></td><td>no</td><td>The options that must all be given to get it. Left out means that a plain run gives it.</td></tr><tr><td><code>file</code></td><td>no</td><td>The file&#x27;s name inside the folder. <code>*</code> stands for any characters.</td></tr><tr><td><code>records</code></td><td>no</td><td>For <code>json</code>: the path to an array of records, with a point between the names. Each entry has a <code>formKey</code>.</td></tr></tbody></table></div><p>When the JSON goes to standard output, it comes first, and a line that starts with <code>RESULT:</code> can follow it. Messages go to standard error.</p></section>
+<section class="cat h215" id="exit-codes"><h2>Exit codes</h2><p>Each entry has a <code>code</code>, a <code>result</code> and a one-line <code>meaning</code>. The <code>result</code> is one of these:</p><ul><li><strong><code>ok</code>:</strong> the command did its job, and nothing needs your attention.</li><li><strong><code>attention</code>:</strong> the command did its job and found something to look at, or found nothing that matched.</li><li><strong><code>failed</code>:</strong> the command didn&#x27;t do its job. It refused, it couldn&#x27;t run, or its own checks failed.</li></ul><p>The list names every code the command can end with on purpose. A reading program treats any other code as <code>failed</code>.</p></section>
+<section class="cat h160" id="what-a-reading-program-must-do"><h2>What a reading program must do</h2><ul><li><strong>Run only the tools it was given.</strong> Never run a program because a list or a mod names it.</li><li><strong>Pass the arguments as a list, never through a shell.</strong> The order is the words of <code>name</code>, then the arguments, then the options. An option and its value are two separate entries, not <code>--name=value</code>.</li><li><strong>Show all text as plain text.</strong> Names and help text are never markup.</li><li><strong>Ask before a run that writes.</strong> A run writes when the command&#x27;s <code>writes</code> isn&#x27;t <code>nothing</code>, or when an option with <code>output</code> is given. Show where the output goes, and offer the preview first when there is one.</li><li><strong>Never offer the game&#x27;s Data folder or the open plugin&#x27;s own folder as an output place.</strong></li><li><strong>Give the tool no keyboard input.</strong> A command in the list never waits for an answer when it has none.</li><li><strong>Ignore what it doesn&#x27;t know.</strong> An unknown field is skipped. An unknown type is a <code>text</code> box, an unknown <code>writes</code> counts as writing, and an unknown <code>kind</code> is shown as text or as a file.</li></ul></section>
+<section class="cat h265" id="how-the-format-changes"><h2>How the format changes</h2><ul><li><strong>The number stays 1</strong> when something is added that an older reading program can ignore under the last rule above, such as a new field or a new type. This page and the schema change first, and then the tools.</li><li><strong>The number goes up</strong> when a field is removed, gets another meaning or becomes required, or when ignoring something new would make an older program run the wrong command line.</li><li><strong>A reading program that meets a higher number</strong> doesn&#x27;t guess. It says that the tool is newer than it can read, and offers to run the tool with arguments you type.</li></ul><p>The format&#x27;s number has nothing to do with the tool&#x27;s version.</p></section>
+<section class="cat h190" id="a-complete-example"><h2>A complete example</h2><p>This shortened list was written by hand to show the fields. It holds two of sf-mod-check&#x27;s commands with some of their options and shorter help texts, so a real list is longer.</p><pre class="out"><code>{
+  &quot;format&quot;: &quot;pmt-command-list&quot;,
+  &quot;formatVersion&quot;: 1,
+  &quot;tool&quot;: &quot;sf-mod-check&quot;,
+  &quot;toolVersion&quot;: &quot;1.2.3&quot;,
+  &quot;commands&quot;: [
+    {
+      &quot;name&quot;: &quot;cell&quot;,
+      &quot;summary&quot;: &quot;List what a cell holds.&quot;,
+      &quot;arguments&quot;: [
+        { &quot;name&quot;: &quot;cell&quot;, &quot;accepts&quot;: [&quot;record&quot;], &quot;recordTypes&quot;: [&quot;CELL&quot;], &quot;help&quot;: &quot;The cell to list.&quot; }
+      ],
+      &quot;options&quot;: [
+        { &quot;name&quot;: &quot;--ref&quot;, &quot;accepts&quot;: [&quot;record&quot;], &quot;help&quot;: &quot;List the cell that holds this placed reference.&quot; },
+        {
+          &quot;name&quot;: &quot;--near&quot;,
+          &quot;accepts&quot;: [&quot;group&quot;],
+          &quot;help&quot;: &quot;List the references near a point in a worldspace, nearest first.&quot;,
+          &quot;parts&quot;: [
+            { &quot;name&quot;: &quot;worldspace&quot;, &quot;accepts&quot;: [&quot;record&quot;], &quot;recordTypes&quot;: [&quot;WRLD&quot;], &quot;help&quot;: &quot;The worldspace.&quot; },
+            { &quot;name&quot;: &quot;x&quot;, &quot;accepts&quot;: [&quot;number&quot;], &quot;help&quot;: &quot;The point&#x27;s X position.&quot; },
+            { &quot;name&quot;: &quot;y&quot;, &quot;accepts&quot;: [&quot;number&quot;], &quot;help&quot;: &quot;The point&#x27;s Y position.&quot; },
+            { &quot;name&quot;: &quot;radius&quot;, &quot;accepts&quot;: [&quot;number&quot;], &quot;help&quot;: &quot;How far to look, in the game&#x27;s units. It must be above 0.&quot; }
+          ]
+        },
+        { &quot;name&quot;: &quot;--plugins&quot;, &quot;accepts&quot;: [&quot;load-order&quot;], &quot;help&quot;: &quot;The load order to read.&quot; },
+        { &quot;name&quot;: &quot;--mo2&quot;, &quot;accepts&quot;: [&quot;mo2-folder&quot;], &quot;excludes&quot;: [&quot;--plugins&quot;], &quot;help&quot;: &quot;Read the load order of a Mod Organizer 2 profile.&quot; },
+        { &quot;name&quot;: &quot;--profile&quot;, &quot;accepts&quot;: [&quot;text&quot;], &quot;needs&quot;: [&quot;--mo2&quot;], &quot;help&quot;: &quot;The Mod Organizer 2 profile&#x27;s name.&quot; },
+        { &quot;name&quot;: &quot;--max&quot;, &quot;accepts&quot;: [&quot;integer&quot;], &quot;minimum&quot;: 0, &quot;default&quot;: &quot;100&quot;, &quot;help&quot;: &quot;List at most this many references. 0 lists them all.&quot; },
+        { &quot;name&quot;: &quot;--json&quot;, &quot;accepts&quot;: [&quot;switch&quot;], &quot;help&quot;: &quot;Print one JSON object.&quot; },
+        { &quot;name&quot;: &quot;--log&quot;, &quot;accepts&quot;: [&quot;file&quot;], &quot;output&quot;: true, &quot;help&quot;: &quot;Write a log to this file, for a bug report.&quot; }
+      ],
+      &quot;oneOf&quot;: [[&quot;cell&quot;, &quot;--ref&quot;, &quot;--near&quot;]],
+      &quot;writes&quot;: &quot;nothing&quot;,
+      &quot;returns&quot;: [
+        { &quot;kind&quot;: &quot;text&quot;, &quot;where&quot;: &quot;stdout&quot; },
+        { &quot;kind&quot;: &quot;json&quot;, &quot;where&quot;: &quot;stdout&quot;, &quot;with&quot;: [&quot;--json&quot;], &quot;records&quot;: &quot;references&quot; }
+      ],
+      &quot;exitCodes&quot;: [
+        { &quot;code&quot;: 0, &quot;result&quot;: &quot;ok&quot;, &quot;meaning&quot;: &quot;The cell or point was found and listed.&quot; },
+        { &quot;code&quot;: 2, &quot;result&quot;: &quot;failed&quot;, &quot;meaning&quot;: &quot;It could not run, or the cell, reference or worldspace was not found.&quot; }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;edit&quot;,
+      &quot;summary&quot;: &quot;Make a few safe changes to a finished plugin, in a new file.&quot;,
+      &quot;arguments&quot;: [
+        { &quot;name&quot;: &quot;plugin&quot;, &quot;accepts&quot;: [&quot;plugin&quot;], &quot;required&quot;: true, &quot;help&quot;: &quot;The plugin to read. It is never changed.&quot; }
+      ],
+      &quot;options&quot;: [
+        { &quot;name&quot;: &quot;--out&quot;, &quot;accepts&quot;: [&quot;plugin&quot;], &quot;required&quot;: true, &quot;output&quot;: true, &quot;valueName&quot;: &quot;new plugin&quot;, &quot;help&quot;: &quot;The new plugin file. It must not exist yet.&quot; },
+        { &quot;name&quot;: &quot;--set-text&quot;, &quot;accepts&quot;: [&quot;record&quot;], &quot;recordTypes&quot;: [&quot;INFO&quot;, &quot;MESG&quot;], &quot;repeatable&quot;: true, &quot;help&quot;: &quot;Replace the text of this dialogue line (INFO) or message (MESG).&quot; },
+        { &quot;name&quot;: &quot;--text&quot;, &quot;accepts&quot;: [&quot;text&quot;], &quot;belongsTo&quot;: &quot;--set-text&quot;, &quot;required&quot;: true, &quot;help&quot;: &quot;The new text.&quot; },
+        { &quot;name&quot;: &quot;--response&quot;, &quot;accepts&quot;: [&quot;integer&quot;], &quot;belongsTo&quot;: &quot;--set-text&quot;, &quot;minimum&quot;: 1, &quot;default&quot;: &quot;1&quot;, &quot;help&quot;: &quot;Which response of an INFO to change, counted from 1.&quot; }
+      ],
+      &quot;writes&quot;: &quot;file&quot;,
+      &quot;writesTo&quot;: &quot;--out&quot;,
+      &quot;returns&quot;: [
+        { &quot;kind&quot;: &quot;text&quot;, &quot;where&quot;: &quot;stdout&quot; },
+        { &quot;kind&quot;: &quot;plugin&quot;, &quot;where&quot;: &quot;--out&quot; }
+      ],
+      &quot;exitCodes&quot;: [
+        { &quot;code&quot;: 0, &quot;result&quot;: &quot;ok&quot;, &quot;meaning&quot;: &quot;The new file was kept.&quot; },
+        { &quot;code&quot;: 1, &quot;result&quot;: &quot;failed&quot;, &quot;meaning&quot;: &quot;A proof failed, so nothing was kept.&quot; },
+        { &quot;code&quot;: 2, &quot;result&quot;: &quot;failed&quot;, &quot;meaning&quot;: &quot;It refused or could not run.&quot; }
+      ]
+    }
+  ]
+}</code></pre></section>
+<section class="cat h320" id="what-a-tool-must-test"><h2>What a tool must test</h2><p>A tool declares its commands and options once, and both its argument reading and its list come from that one place. Its own tests check that:</p><ul><li>The list passes the <a href="https://taosecurity.github.io/starfield-pmt-guide/appendix/command-list.schema.json" target="_blank" rel="noopener">JSON Schema</a>.</li><li>Every command and option in <code>--help</code> is in the list, and everything in the list is in <code>--help</code>.</li><li>No command name appears twice, and no argument or option name appears twice in one command.</li><li>Every name in <code>oneOf</code>, <code>belongsTo</code>, <code>needs</code>, <code>excludes</code>, <code>writesTo</code>, <code>preview</code>, <code>where</code> and <code>with</code> is an argument or option of the same command. The option in <code>writesTo</code> has <code>output</code>, and the one in <code>preview</code> is a <code>switch</code>.</li><li>No required argument comes after one that isn&#x27;t required, and only the last argument is repeatable.</li><li>A command whose <code>writes</code> is <code>nothing</code> writes nothing when it runs without an <code>output</code> option.</li></ul></section>
+
+
+<footer>
+  <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
+  <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-pmt-guide" target="_blank" rel="noopener">github.com/taosecurity/starfield-pmt-guide</a>.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/kit.fe2c1f35d0.js"></script>
+<script src="../assets/spy.4c040438c5.js"></script>
+<script src="../assets/menu-toggle.649989d7c1.js"></script>
+</body>
+</html>

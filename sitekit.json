@@ -25,6 +25,7 @@
   "ai/p4-more-players.html",
   "ai/p5-compare.html",
   "ai/setup.html",
+  "appendix/command-list.html",
   "appendix/conflict-handling.html",
   "appendix/glossary.html",
   "appendix/guardrails.html",
@@ -57,168 +58,172 @@
   "manual/p5-compare.html",
   "start.html"
  ],
- "fingerprint": "sha256:b6029f0dd7ce158d546b7f972d00fc603e883cf20b3a3756d2fe034b8b2998ee",
+ "fingerprint": "sha256:7a081ce023823abf257eb35708285da912fbf3992af6824386505f11b5d3c4cf",
  "kit": "1",
  "pages": {
   "ai/index.html": {
    "date": "2026-12-21",
-   "hash": "1b80d42a0ac702bb7a6c862c335f3f9db11be586ea6635bf3d58712366781a0c"
+   "hash": "8a08c78622649584d92684799af13d56d5136e95dacdf6270b26c4c535f26e35"
   },
   "ai/m1-fix-mod.html": {
    "date": "2026-12-21",
-   "hash": "e3b92ecefe9341faa79121169668fb4c6c114c29d22462818ffd8060b32dfab9"
+   "hash": "1e5c10df824155ecfc7d2cf6ee67204a4414c5d40bc193953cbb813f35a9d3ca"
   },
   "ai/m2-extend-mod.html": {
    "date": "2026-12-21",
-   "hash": "632949bb680f127d6bf46552aff9b777fa4742cdbcaba25c3539163655439a76"
+   "hash": "42129f897b962eb55580716accab0404d1d69d2e6faf8a7aa350145618eb9782"
   },
   "ai/m3-mechanics-mod.html": {
-   "date": "2026-12-21",
-   "hash": "59567a4910a0c121471d8fa5db24d6c5d35842f584f07afaea4459f0e7813d0a"
+   "date": "2026-12-22",
+   "hash": "fe598d58e8331a0ce43aa5aed1ba71fa3b39d45608749d2ec87f59749c0544c6"
   },
   "ai/m4-quest-mod.html": {
    "date": "2026-12-21",
-   "hash": "4dfefd9729f0e13b0a66a48118f084ce5c1b3c25e07aa919f28c1a29e52ef653"
+   "hash": "ebda9d0a62ddca56467a290996da76d8b70367f0f5acceb8649bd5c43f118bd1"
   },
   "ai/m5-test-debug.html": {
    "date": "2026-12-21",
-   "hash": "dd9333c8c5d6f3cbfd05c2457c289e5038d1f51ba827320791e48a3b0f6c8e75"
+   "hash": "a9b4a13a2f5dc089e76961358424f266206405c6fadbaa20018beeb8d8f8f40f"
   },
   "ai/m6-release.html": {
-   "date": "2026-12-21",
-   "hash": "947d9d9c261c802d5a658b5dff663724059f1a4b7a53730a452c3bb60c38bb96"
+   "date": "2026-12-22",
+   "hash": "d978a6c23285c102dbc6169fe89643e6c19b54a64ada8e0c934cd6819ff505e1"
   },
   "ai/m7-more-modders.html": {
    "date": "2026-12-21",
-   "hash": "d4aa18c17b24d41be1a4fa8e8d1ded90f6e49725c7b5b42502c0a00ced5a4aec"
+   "hash": "fc68314f5fa0e739f037092de0ed1f7070ff7d7d68b59378f61762c5ff7eee89"
   },
   "ai/m8-clean-mod.html": {
    "date": "2026-12-21",
-   "hash": "25afd6a1da8245e0ea764d10019d4adc0a0e576c701d9c04d249f96c4c0a3ebf"
+   "hash": "c981e9ff529345d1fb449a3a6ac10d597bbe1e8838f975449e7e68789f5c55e4"
   },
   "ai/p1-load-order.html": {
-   "date": "2026-12-21",
-   "hash": "30fef9072a6cbaa06edc5de3007adfed334d0c6d621a3085ac862f8d6ea142af"
+   "date": "2026-12-22",
+   "hash": "60e22048ee2d9f2a773eb50327b2b7a6cf70ee4e430cd2753464ee71fe3c3dcc"
   },
   "ai/p2-evaluate-mod.html": {
    "date": "2026-12-21",
-   "hash": "771bb4afc711934c23b07eabe17dcb886f8e0fd7f2ee004e5623f494c71a8d23"
+   "hash": "6cf47695f73d3c7673f8de1476784374bd361ff29a8880bdcb01db61b2e07c7e"
   },
   "ai/p3-conflicts-patch.html": {
-   "date": "2026-12-21",
-   "hash": "879fa4b54d25b607399c0d42b47219b75e8e558f9c25bd43d843fca53abb76d7"
+   "date": "2026-12-22",
+   "hash": "96bba5eeab5248019a4ad6c9ca274e76e84c703712a505e969fd56446d42b273"
   },
   "ai/p4-more-players.html": {
-   "date": "2026-12-21",
-   "hash": "eb19d338a60d64d359512cc6d7e8e0b1dac174e519274d9a06a8e51b9ff82115"
+   "date": "2026-12-22",
+   "hash": "05e1ab4e64973200b67c8c2b3f52b0d1729fd89adb37bbd255567d6ec0fc49de"
   },
   "ai/p5-compare.html": {
    "date": "2026-12-21",
-   "hash": "185244a1e2fb605ad3aef444eac88894349bfddc31579532e1a09a0a2cace49c"
+   "hash": "9d7f1f457566c01b68c5b805c6beed9c01e5bb08cf217773f06c55dfc8eddf0a"
   },
   "ai/setup.html": {
    "date": "2026-12-21",
-   "hash": "6e02d54883357cc2162649a1ac609093ad024431d1395e75472eb82713514e60"
+   "hash": "feb13aef161040816cc0e9b2a599adb1600f5c81810687bbd18fb643a68bec95"
+  },
+  "appendix/command-list.html": {
+   "date": "2026-12-22",
+   "hash": "9294576a2f23bd1b19b38ce9636e4487b789b28da61e39e4c60d3b7168f76e93"
   },
   "appendix/conflict-handling.html": {
-   "date": "2026-12-21",
-   "hash": "097015b11fd3ef095f982a0298448b2b81bb264c1a2faf14f7c8a3754c3d8f73"
+   "date": "2026-12-22",
+   "hash": "f4f22cde9810536d701deff8aa580c29aab3626241bbcd517fed34489ba617a2"
   },
   "appendix/glossary.html": {
    "date": "2026-12-21",
-   "hash": "1306e42b6d4cee70c53d0a9a86e5f9df0365bc03ee00207a6efb4744e180181c"
+   "hash": "ced7d4e1b1a62e1960b5502ee0fce0f56b594256bee3676c0f1792cba943c3f5"
   },
   "appendix/guardrails.html": {
    "date": "2026-12-21",
-   "hash": "4c0008cb5a104343ecae0e5115a588cb0f572edffc27f9adc74272ba196501ee"
+   "hash": "d9b99830d5587614c4089b8d45413f1a7dddd5b2c2ce12154cb922fd7587cc91"
   },
   "appendix/how-richard-deploys-genesis.html": {
    "date": "2026-12-21",
-   "hash": "dc78c59a565112397d305f577c40fa4ce37882a89393420e55a78b4cf8a54252"
+   "hash": "1a526c1c47f51cc95a2ef1028184df80c770124346522534725cb0e3d7019e16"
   },
   "appendix/how-richard-uses-pmt.html": {
-   "date": "2026-12-21",
-   "hash": "310d49023848c32c5cdae97db60ff9fddea2ea3818415e7d353255fdfaee3dd7"
+   "date": "2026-12-22",
+   "hash": "5a7ffea7a5688decf4a9d6c96977064fd51d9586881be5eabd7e634608d540cb"
   },
   "appendix/mod-descriptions.html": {
-   "date": "2026-12-21",
-   "hash": "bbc034db5bd462cf215df056a3365e89b581833fec29aef6a7f62955d699cc60"
+   "date": "2026-12-22",
+   "hash": "19383a876b4a87d8d7e1df3136eb579847348f1c52926937dbfd6a5261b8c6b7"
   },
   "appendix/report-problem.html": {
    "date": "2026-12-21",
-   "hash": "5181b88131dcb536ee6b7e559193b6fe9825e2b9b0fbf2b884d7c7b4fcfdbd0a"
+   "hash": "8116a7cfd7bac2481427f4ba20c0723ecb6d3fafe0b1a315f588115217127e6f"
   },
   "appendix/shortcuts-and-skills.html": {
    "date": "2026-12-21",
-   "hash": "57a180ab9575af1c48ae39aec84ec102eec98ec143c16b32e0da540e244629fd"
+   "hash": "2efbbb637ead3f38f0d806a6c770b2d11f32124e1fd6c991479cced57e7e0e14"
   },
   "appendix/tools.html": {
    "date": "2026-12-21",
-   "hash": "91c92c63f81e59e8636433798d55f6e84f9795652a565bf5daa8d977e0e35453"
+   "hash": "afc96e864c45adb4103986908dde2d42f06660ad84a560b0d75acb975097ee58"
   },
   "index.html": {
-   "date": "2026-12-21",
-   "hash": "4db5c7dff503846185ebde0f0e57c031d3a4511e7bf51ed28ae99753e11c5416"
+   "date": "2026-12-22",
+   "hash": "9b5623f7e487b589895c1dded01c209290a12f86831b78f9240768e0449e8128"
   },
   "manual/index.html": {
    "date": "2026-12-21",
-   "hash": "a70dec3a567c06c94ba649ae90d8fd614b43091048dae81cc49c346053dba625"
+   "hash": "d71fcd0b0bf21c2886bf730175a8f68834b8e90c52e18c380ef6532ec837ef48"
   },
   "manual/m1-fix-mod.html": {
-   "date": "2026-12-21",
-   "hash": "fcb80b6f011b19e8073b37ddf0f3b0d0fbec36bcbd9de76b74ca35ccaaeffd2b"
+   "date": "2026-12-22",
+   "hash": "234693fd2d374e22ad5c1dfac97d24de1d51c4d9eea9339ff75c9af8e561d909"
   },
   "manual/m2-extend-mod.html": {
-   "date": "2026-12-21",
-   "hash": "f74218bf909909d0465714589d311e80d4ea82f18e92f7176e12729a98d51a6b"
+   "date": "2026-12-22",
+   "hash": "871cecd7afa07d1a0f77db523cde811440a67a4d9e54b26e80762d1ec1a102dc"
   },
   "manual/m3-mechanics-mod.html": {
-   "date": "2026-12-21",
-   "hash": "0a2699597680c0b35949cb762d28a9b216f2a0af4b2285cacc5301ca00b5cbe8"
+   "date": "2026-12-22",
+   "hash": "cd4d55dae9841622c7e6a3f1b27e940259b908b3ca4aa87000009a9adb69d23f"
   },
   "manual/m4-quest-mod.html": {
-   "date": "2026-12-21",
-   "hash": "37fb528c285950a0a6ec0d77301bf507154ce486401368e7a308bd33a96763d5"
+   "date": "2026-12-22",
+   "hash": "16f4aff28619166710aff137e296855efd06b8ccf5761ca61c4f97f22d25f2ee"
   },
   "manual/m5-test-debug.html": {
-   "date": "2026-12-21",
-   "hash": "8282988086de71e20c1ebf8633a0b223484d01c6a74dc9de298d961fa09e6cc3"
+   "date": "2026-12-22",
+   "hash": "696399aaaa047b644c61d7c9a28c1d54d429c39589ab99378c34e9e3f90e59ea"
   },
   "manual/m6-release.html": {
-   "date": "2026-12-21",
-   "hash": "db4abe2c2eabed9110c1f415c581f9e02dd50a3f4ad7bc3fd31aebefafbb2094"
+   "date": "2026-12-22",
+   "hash": "5e71d05619f828733b2c985aacdda87f31554655cdf797f60dfa9fca3dcb6963"
   },
   "manual/m7-more-modders.html": {
-   "date": "2026-12-21",
-   "hash": "61201ba73dba3b96f08883b535df6b30d0b698de92572d4e0dd048bafdc27199"
+   "date": "2026-12-22",
+   "hash": "75a2055c332b1c57afa2bc2cdee6173ddafff074afe1c217f32ac5447063516a"
   },
   "manual/m8-clean-mod.html": {
-   "date": "2026-12-21",
-   "hash": "a43b476ee6578469008d7a777a0b5b72d8887074c4461a8173049b4f27dcba89"
+   "date": "2026-12-22",
+   "hash": "3b1a4dea83714abbac0f6012181b9a8af8ac026b235945d6ee1f5ed1ace6d7db"
   },
   "manual/p1-load-order.html": {
-   "date": "2026-12-21",
-   "hash": "ddb9219817a6edeae9e143decde803a0463328db9d85cab56b0a9675c2085945"
+   "date": "2026-12-22",
+   "hash": "480222c484fac26731dbfd9281c52f841e6c2f16dad439f0c25c91ff814ac23b"
   },
   "manual/p2-evaluate-mod.html": {
-   "date": "2026-12-21",
-   "hash": "19d03327ad8c5c8da33c383b4055cdc0ca4c0d4bebed88c3e7735fa11b2729b9"
+   "date": "2026-12-22",
+   "hash": "a9dc74be0d8d2cc9992b7eeebab61b005cbcfd26b6af71e867c2f135df1b4366"
   },
   "manual/p3-conflicts-patch.html": {
-   "date": "2026-12-21",
-   "hash": "6eabe427ccf5df60cc47066cdf47df24552ba9471cd298f8955fd48fbefa8395"
+   "date": "2026-12-22",
+   "hash": "e9e5f58c1a13f20fb5c2e1ad8cc86d8c1af225b9e80aa34ebbdf4f27d022f8e0"
   },
   "manual/p4-more-players.html": {
-   "date": "2026-12-21",
-   "hash": "2fe824f30ca4c2adb781601d874e51dc865736457f03ffda07bc671f8b935f80"
+   "date": "2026-12-22",
+   "hash": "9275034fd8e2416d73eede37669c1ff6f432b3ef3829b83c978f7415c22a4d75"
   },
   "manual/p5-compare.html": {
-   "date": "2026-12-21",
-   "hash": "f5cf7ba1aee4282d23321ee55599f613554488c1b85e2826a79e163661cf5393"
+   "date": "2026-12-22",
+   "hash": "f9bb06c3b12c1393bff908bd63f1196d4ab89f7f5e111c29a21bf0a2255f382b"
   },
   "start.html": {
-   "date": "2026-12-21",
-   "hash": "16a5bb6eda3f03fe18bc200c19d864de6e77ea6bb70cc3e8b103422a5e25c9fb"
+   "date": "2026-12-22",
+   "hash": "62cc5f87a55e2ba5e73ca70ebb406c138b6dca9d00810b433161db0644869e0f"
   }
  },
  "schema": 1
