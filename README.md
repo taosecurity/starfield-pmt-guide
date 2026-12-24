@@ -35,4 +35,4 @@ Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.
 
 This is an unofficial guide, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The guide holds no game code or game files.
 
-The pages and the example source are MIT licensed; see [LICENSE](LICENSE). The screenshots in `images/genesis` show other people's work (DeityVengy's Genesis mod list, Wabbajack and Vortex), which stays theirs and isn't covered by that license. Starfield and its names, text and data belong to their owners.
+The page code and the example source are MIT licensed; see [LICENSE](LICENSE). The screenshots in `images/genesis` show other people's work (DeityVengy's Genesis mod list, Wabbajack and Vortex), which stays theirs and isn't covered by that license. Starfield and its names, text and data belong to their owners.
