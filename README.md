@@ -29,10 +29,10 @@ Found a mistake, an old command or a page that doesn't match what a tool does? O
 
 Please name the page, the command you ran and the text that was printed.
 
-## Credits and License
+## Credits and license
 
 Richard Bejtlich of [Richard Presents Starfield Essentials](https://www.youtube.com/@RichardBejtlich) made this guide. I am the developer, and Claude is the programmer. Built with Claude Code. More Starfield tools and references are on the [Richard Presents Development Hub](https://taosecurity.github.io/).
 
 This is an unofficial guide, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. The guide holds no game code or game files.
 
-The pages and the example source are MIT licensed; see [LICENSE](LICENSE). The screenshots in `images/genesis` show other people's work (DeityVengy's Genesis mod list, Wabbajack and Vortex), which stays theirs and isn't covered by that license.
+The pages and the example source are MIT licensed; see [LICENSE](LICENSE). The screenshots in `images/genesis` show other people's work (DeityVengy's Genesis mod list, Wabbajack and Vortex), which stays theirs and isn't covered by that license. Starfield and its names, text and data belong to their owners.
