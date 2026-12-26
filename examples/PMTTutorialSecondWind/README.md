@@ -12,7 +12,8 @@ happen once every 120 seconds.
 
 ## Install
 
-Install `PMTTutorialSecondWind-0.1.0.zip` with Vortex or Mod Organizer 2, or copy `PMTTutorialSecondWind.esm` and
+Download [PMTTutorialSecondWind-0.1.0.zip](https://github.com/taosecurity/starfield-pmt-guide/releases/download/tutorial-mods-2026-12-26/PMTTutorialSecondWind-0.1.0.zip).
+Install it with Vortex or Mod Organizer 2, or copy `PMTTutorialSecondWind.esm` and
 `PMTTutorialSecondWind - Main.ba2` into the game's `Data` folder and add the plugin to your load order. A new
 character is the cleanest test.
 

@@ -13,7 +13,7 @@ For AI assistants: instructions for working with this repository are in [AGENTS.
   - `examples/PMTTutorialSecondWind`: a small mechanics mod.
   - `examples/PMTTutorialCourier`: a small quest mod.
 
-  Each folder has the builder source, the Papyrus script source (`Scripts/Source`), the test plan, the log rules, a README, a CHANGELOG where there is one, and a `WALKTHROUGH.md` that records the commands run. Built plugins, archives and zips are not included. You build them yourself by following the guide.
+  Each folder has the builder source, the Papyrus script source (`Scripts/Source`), the test plan, the log rules, a README, a CHANGELOG where there is one, and a `WALKTHROUGH.md` that records the commands run. Built plugins, archives and zips are not in these folders. You can build them yourself by following the guide, or download the finished mods from the [tutorial mods release](https://github.com/taosecurity/starfield-pmt-guide/releases/tag/tutorial-mods-2026-12-26).
 
 ## Example
 

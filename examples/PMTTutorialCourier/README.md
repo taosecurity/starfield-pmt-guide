@@ -19,7 +19,8 @@ A Courier's Request is the quest mod from the PMT guide's tutorial. It is a smal
 
 ## Install
 
-Install `PMTTutorialCourier-0.1.3.zip` with Vortex or Mod Organizer 2, or copy `PMTTutorialCourier.esm` and
+Download [PMTTutorialCourier-0.1.3.zip](https://github.com/taosecurity/starfield-pmt-guide/releases/download/tutorial-mods-2026-12-26/PMTTutorialCourier-0.1.3.zip).
+Install it with Vortex or Mod Organizer 2, or copy `PMTTutorialCourier.esm` and
 `PMTTutorialCourier - Main.ba2` into the game's `Data` folder and add the plugin to your load order. A new
 character is the cleanest test. On a character who is already in New Atlantis, the note arrives as soon as the mod
 loads.
