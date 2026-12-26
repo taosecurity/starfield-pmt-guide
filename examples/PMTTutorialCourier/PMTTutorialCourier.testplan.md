@@ -1,16 +1,17 @@
 # PMTTutorialCourier test plan
-run: pmttutorialcourier-0.1.2b
+run: pmttutorialcourier-0.1.3
 mod: PMTTutorialCourier
-version: 0.1.2
-zip: PMTTutorialCourier-0.1.2.zip
+version: 0.1.3
+zip: PMTTutorialCourier-0.1.3.zip
 
-This plan tests A Courier's Request (PMTTutorialCourier) 0.1.2, the quest mod from the PMT guide's tutorial. The quest has three stages: stage 10 gives you a note (a quest item) when you first reach New Atlantis, stage 20 starts when you read the note and asks for 5 Iron, and stage 30 pays 100 credits, completes and stops the quest once you hold 5 Iron, and shows a HUD line about 3 seconds later. Version 0.1.1 fixes two problems found in the play-test of 0.1.0: the quest kept running after it completed, and the HUD line was lost among the pickup notices. (The 0.1.2 test showed that a finished Activity is never listed under Completed, vanilla ones included, so that tab is not a sign of either.) Version 0.1.2 makes the note a quest item until the quest ends, so you can't drop, sell or store it before you read it (a review found that a dropped note could stay invisible, which would stick the quest at stage 10). Start with the smoke test; the deep checks try the edge cases.
+This plan tests A Courier's Request (PMTTutorialCourier) 0.1.3, the quest mod from the PMT guide's tutorial. The quest has three stages: stage 10 gives you a note (a quest item) when you first reach New Atlantis, stage 20 starts when you read the note and asks for 5 Iron, and stage 30 pays 100 credits, completes and stops the quest once you hold 5 Iron, and shows a HUD line about 3 seconds later. Version 0.1.1 fixes two problems found in the play-test of 0.1.0: the quest kept running after it completed, and the HUD line was lost among the pickup notices. (The 0.1.2 test showed that a finished Activity is never listed under Completed, vanilla ones included, so that tab is not a sign of either.) Version 0.1.2 makes the note a quest item until the quest ends, so you can't drop, sell or store it before you read it (a review found that a dropped note could stay invisible, which would stick the quest at stage 10). Version 0.1.3 plays the same as 0.1.2. It renames the mod's records (`BejPTCR_`) and updates the text of its one setting. Start with the smoke test; the deep checks try the edge cases.
 
 ## Before you start
 
-- Install PMTTutorialCourier-0.1.2.zip with your mod manager and enable it.
+- Install PMTTutorialCourier-0.1.3.zip with your mod manager and enable it.
 - Turn on Papyrus logging (the mod's README says how), so the log shows the mod's `[PTCR]` lines.
 - Start a new character, so an old save doesn't hide problems.
+- Find the quest's number for the console commands below, because the console doesn't find a light plugin's quest by its name in `setstage`. The number is `FE`, then the plugin's three-character light index, then `802`. Make a save with the mod installed and run `sf-save-reader quests <save.sfs> --data --filter BejPTCR`: the line starts with the number, such as `FE08D802`. Type yours where a command says `FExxx802`. Look it up again after you add, remove or move a light plugin.
 
 ## 1 Install and load
 
@@ -19,9 +20,9 @@ This plan tests A Courier's Request (PMTTutorialCourier) 0.1.2, the quest mod fr
   smoke: yes
   log: started
 - [ ] Open Settings > Gameplay Options.
-  Expect: a group named "A Courier's Request (PMT Tutorial)" with "Show Debug Messages (PC only)", set to off.
+  Expect: a group named "A Courier's Request (PMT Tutorial)" with "Show Debug Messages (PC only)", set to Disable.
   smoke: yes
-- [ ] Before you reach New Atlantis, open the console and type `getstage PTCR_Quest`.
+- [ ] Before you reach New Atlantis, open the console and type `getstage FExxx802`.
   Expect: 0, because no stage has been set yet.
 
 ## 2 Stage 10: the note
@@ -37,12 +38,12 @@ This plan tests A Courier's Request (PMTTutorialCourier) 0.1.2, the quest mod fr
   Expect: the note can't be dropped or sold (since 0.1.2 it's a quest item until the quest ends, as the game's own quest notes are): the game won't drop it, it isn't in the vendor's sell list, and it can't be stored. The objective stays at "Read the courier's note".
   smoke: yes
   log: note-alias
-  note: If the note does drop, look for it on the ground and say whether you can see it: 0.1.1 placed it disabled, so a dropped note could stay invisible. If you can't read it, type `getstage PTCR_Quest` (it should say 10), then type `setstage PTCR_Quest 20` to go on. Mark this check Fail either way.
+  note: If the note does drop, look for it on the ground and say whether you can see it: 0.1.1 placed it disabled, so a dropped note could stay invisible. If you can't read it, type `getstage FExxx802` (it should say 10), then type `setstage FExxx802 20` to go on. Mark this check Fail either way.
 - [ ] Look at the ground where you stood when the note arrived.
   Expect: no copy of the note lies in the world; the only copy is in your inventory.
-- [ ] Type `getstage PTCR_Quest` in the console.
+- [ ] Type `getstage FExxx802` in the console.
   Expect: 10.
-  note: If stage 10 never starts, note what `getstage PTCR_Quest` says, then type `setstage PTCR_Quest 10` to go on, and mark this group Fail with a note of where you were.
+  note: If stage 10 never starts, note what `getstage FExxx802` says, then type `setstage FExxx802 10` to go on, and mark this group Fail with a note of where you were.
 
 ## 3 Stage 20: read the note
 
@@ -50,11 +51,11 @@ This plan tests A Courier's Request (PMTTutorialCourier) 0.1.2, the quest mod fr
   Expect: the note's text asks for 5 Iron. The first objective is completed, and "Collect 5 Iron" appears.
   smoke: yes
   log: onread
-  note: Only the `OnRead` log line proves the read: `setstage PTCR_Quest 20` writes the same stage 20 line as a read does.
-- [ ] Type `getstage PTCR_Quest` in the console.
+  note: Only the `OnRead` log line proves the read: `setstage FExxx802 20` writes the same stage 20 line as a read does.
+- [ ] Type `getstage FExxx802` in the console.
   Expect: 20.
   log: stage-20
-  note: If reading the note doesn't start stage 20, note what `getstage PTCR_Quest` says, then type `setstage PTCR_Quest 20` to go on, and mark this check and the one before it Fail.
+  note: If reading the note doesn't start stage 20, note what `getstage FExxx802` says, then type `setstage FExxx802 20` to go on, and mark this check and the one before it Fail.
 - [ ] Save now, while the quest is at stage 20, quit to the main menu and load the save.
   Expect: the objective "Collect 5 Iron" is still shown, and collecting the Iron in the next section still moves the quest on.
   smoke: yes
@@ -75,7 +76,7 @@ This plan tests A Courier's Request (PMTTutorialCourier) 0.1.2, the quest mod fr
   smoke: yes
   log: stage-30-stopped
   note: Mark this check Fail only if the quest is still listed under Activities; say what that tab shows. An empty Completed tab is expected and is not a failure.
-- [ ] Type `getstage PTCR_Quest` in the console.
+- [ ] Type `getstage FExxx802` in the console.
   Expect: 30.
 - [ ] Open your inventory, select the note and drop it.
   Expect: the note leaves your inventory, because it is a normal item again once the quest ends.

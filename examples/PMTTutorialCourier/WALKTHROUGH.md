@@ -2,6 +2,8 @@
 
 > Note, 2026-12-17: this walkthrough is the record of the 2026-11-24 run, with that day's versions (BuildKit 0.5.0, Mutagen 0.54.4, .NET 9). The project files in this folder now pin BuildKit 0.8.1 and Mutagen 0.55.0 on .NET 10, so follow the README for setup and read the version steps below as history.
 
+> Note, 2026-12-26: since version 0.1.3 the records are named `BejPTCR_...` (`PTCR_Quest` is now `BejPTCR_Quest`). The outputs below keep the names of the day they were made.
+
 This is the record of one real run, made on 2026-11-24, for the guide's page M4 ("Build a quest mod for PC and
 console"). Every command below was run exactly as shown, in a Command Prompt (`cmd.exe`), with the tool folders on
 PATH. Each command has a short excerpt of its real output and its exit code.
@@ -412,8 +414,8 @@ Starter plan: PMTTutorialCourier.testplan.md. Edit it, then run: sf-test-plan bu
 ```
 
 Exit code 0. The starter was replaced with the quest's steps (`PMTTutorialCourier.testplan.md` in this folder): one
-group per stage, with the console commands `getstage PTCR_Quest`, `setstage PTCR_Quest <stage>` (a way past a stage
-that doesn't start) and `player.additem 0000556E 5` in backticks, so the page gives them Copy buttons.
+group per stage, with the console commands `getstage FExxx802`, `setstage FExxx802 <stage>` (a way past a stage
+that doesn't start; section 5 explains the number) and `player.additem 0000556E 5` in backticks, so the page gives them Copy buttons.
 
 ```
 sf-test-plan check PMTTutorialCourier.testplan.md
@@ -472,14 +474,16 @@ made after stage 30. (UNVERIFIED: the exact output; sf-save-reader 0.1.3 wasn't 
 
 ## 5. Testing the stages
 
-- Console: `getstage PTCR_Quest` shows the stage; `setstage PTCR_Quest 20` moves the quest on by hand, which tests
-  each stage's work without playing to it.
+- Console: `getstage FExxx802` shows the stage; `setstage FExxx802 20` moves the quest on by hand, which tests
+  each stage's work without playing to it. The console doesn't find a light plugin's quest by its name in
+  `setstage`, so use its number: `FE`, then the plugin's three-character light index, then `802`. The first column of
+  `sf-save-reader quests <save.sfs>` shows it.
 - Trace lines: each stage writes one `[PTCR] stage <n>: ...` line, and the rule file turns them into PASS, FAIL or
   NOT SEEN.
 - Saves: `sf-save-reader quests ... --details` (above).
 - **Confirmed by the in-game test on 2026-11-24:** `OnRead` reaches the remote event for a note read from the
   inventory (the stage 20 check passed without `setstage`). The note is a persistent reference (held in a script variable), and the game's own quests listen for `OnRead`
-  the same way on aliases. If stage 20 doesn't start, the test plan says to use `setstage PTCR_Quest 20` and mark
+  the same way on aliases. If stage 20 doesn't start, the test plan says to use `setstage FExxx802 20` and mark
   the step Fail.
 
 ## Doc gaps and PMT gaps found in this run

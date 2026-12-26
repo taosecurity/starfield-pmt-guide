@@ -2,13 +2,13 @@
 //   dotnet run -c Release --project Builder -- <Starfield Data folder> <output folder> <script source folder>
 // (the arguments come from builder.args in sfmod.json).
 //
-// Records (all new, prefix PTCR_; no vanilla record is edited; Starfield.esm is opened for lookups
+// Records (all new, prefix BejPTCR_; no vanilla record is edited; Starfield.esm is opened for lookups
 // and becomes a master because the records point into it):
-//   QUST PTCR_Quest            "A Courier's Request": stages 10, 20, 30, objectives 10 and 20, two aliases (Player, Note)
-//   BOOK PTCR_Note             the courier's note (a copy of a vanilla note's shape, with our own name and text)
-//   MESG PTCR_Msg_Done         the HUD line at the end (a Message also shows on Xbox and PlayStation)
-//   GMOP PTCR_Option_Debug     Settings > Gameplay Options: "Show Debug Messages (PC only)", off by default
-//   GPOG PTCR_Options          the mod's own "A Courier's Request (PMT Tutorial)" group in Gameplay Options
+//   QUST BejPTCR_Quest            "A Courier's Request": stages 10, 20, 30, objectives 10 and 20, two aliases (Player, Note)
+//   BOOK BejPTCR_Note             the courier's note (a copy of a vanilla note's shape, with our own name and text)
+//   MESG BejPTCR_Msg_Done         the HUD line at the end (a Message also shows on Xbox and PlayStation)
+//   GPOF BejPTCR_Option_Debug     Settings > Gameplay Options: "Show Debug Messages (PC only)", Disable by default
+//   GPOG BejPTCR_Options          the mod's own "A Courier's Request (PMT Tutorial)" group in Gameplay Options
 // Vanilla records it only points to (looked up by EditorID, never changed):
 //   LCTN CityNewAtlantisLocation (01295A)  where stage 10 starts
 //   MISC InorgCommonIron (00556E)          the Iron resource for stage 20
@@ -68,7 +68,7 @@ Console.WriteLine($"vanilla: CityNewAtlantisLocation = {newAtlantis.FormKey} ({n
 // A new record of our own, copied from a plain vanilla note so it has a model, keywords and sounds;
 // the vanilla note itself is not changed and not in our plugin.
 var note = (Book)noteShape.Duplicate(mod.GetNextFormKey());
-note.EditorID = "PTCR_Note";
+note.EditorID = "BejPTCR_Note";
 note.Name = "A Courier's Request";
 note.Text = "To whoever finds this,\n\nI run supplies for a workshop in the Commercial District, and my last " +
             "shipment never arrived. If you can bring together 5 Iron, the workshop will pay you for your trouble." +
@@ -77,10 +77,10 @@ note.VirtualMachineAdapter = null;
 mod.Books.Add(note);
 
 // ---- the HUD message ----------------------------------------------------------------------------
-var done = Messages.Hud(mod, "PTCR_Msg_Done", "A Courier's Request: done. The workshop paid you 100 credits.", 4);
+var done = Messages.Hud(mod, "BejPTCR_Msg_Done", "A Courier's Request: done. The workshop paid you 100 credits.", 4);
 
 // ---- the quest shell (BuildKit) -----------------------------------------------------------------
-var quest = Quests.New(mod, "PTCR_Quest");
+var quest = Quests.New(mod, "BejPTCR_Quest");
 quest.Name = "A Courier's Request";
 quest.Data = new QuestData { Flags = Quest.Flag.StartGameEnabled | Quest.Flag.StartsEnabled | Quest.Flag.RunOnce, Priority = 50 };
 quest.QuestType.SetTo(activities);
@@ -130,18 +130,18 @@ quest.Aliases.Add(new QuestReferenceAlias
 });
 
 // ---- gameplay options (options first, group last) ----------------------------------------------
-var optDebug = GameplayOptions.Debug(mod, "PTCR_Option_Debug", "A Courier's Request's log lines on screen");
-GameplayOptions.Group(mod, "PTCR_Options", "A Courier's Request (PMT Tutorial)", [optDebug]);
+var optDebug = GameplayOptions.Debug(mod, "BejPTCR_Option_Debug", "A Courier's Request's log lines on screen");
+GameplayOptions.Group(mod, "BejPTCR_Options", "A Courier's Request (PMT Tutorial)", [optDebug]);
 
 // ---- scripts and their properties (names match the Property lines in the .psc files) -----------
 static ScriptObjectProperty Prop(string name, FormKey target) =>
     new() { Name = name, Object = target.ToLink<IStarfieldMajorRecordGetter>() };
 
 var questScript = new ScriptEntry { Name = "PTCR:CourierQuestScript", Flags = ScriptEntry.Flag.Local };
-questScript.Properties.Add(Prop("PTCR_Option_Debug", optDebug.FormKey));
-questScript.Properties.Add(Prop("PTCR_Note", note.FormKey));
+questScript.Properties.Add(Prop("BejPTCR_Option_Debug", optDebug.FormKey));
+questScript.Properties.Add(Prop("BejPTCR_Note", note.FormKey));
 questScript.Properties.Add(Prop("InorgCommonIron", iron.FormKey));
-questScript.Properties.Add(Prop("PTCR_Msg_Done", done.FormKey));
+questScript.Properties.Add(Prop("BejPTCR_Msg_Done", done.FormKey));
 // An alias property points at the quest and the alias ID.
 questScript.Properties.Add(new ScriptObjectProperty { Name = "Alias_Note", Object = quest.ToLink<IStarfieldMajorRecordGetter>(), Alias = NoteAliasId });
 

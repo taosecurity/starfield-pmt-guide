@@ -9,8 +9,8 @@ A Courier's Request is the quest mod from the PMT guide's tutorial. It is a smal
 3. Stage 30: when you hold 5 Iron, the workshop pays you 100 credits, the quest completes and stops (it leaves Activities in the Missions menu; the game never lists a finished Activity under Completed), and about 3 seconds later the HUD says so.
    You keep the Iron.
 
-- Version 0.1.2 passed its in-game test on 2026-11-26. It makes the note a quest item, so a dropped, sold or
-  stored note can no longer leave the quest stuck at stage 10 (see CHANGELOG.md).
+- Version 0.1.3 plays the same as 0.1.2, which passed its in-game test on 2026-11-26. It gives the mod's records
+  names that start with `BejPTCR_` and updates the text of the debug setting (see CHANGELOG.md).
 - Plugin: `PMTTutorialCourier.esm`, a light master. Its only master is Starfield.esm.
 - It edits no vanilla records and places nothing in vanilla cells. It adds one quest (with two aliases, the player and the note),
   one note, one HUD message and a "Show Debug Messages (PC only)" switch in its own Gameplay Options group.
@@ -19,22 +19,23 @@ A Courier's Request is the quest mod from the PMT guide's tutorial. It is a smal
 
 ## Install
 
-Install `PMTTutorialCourier-0.1.2.zip` with Vortex or Mod Organizer 2, or copy `PMTTutorialCourier.esm` and
+Install `PMTTutorialCourier-0.1.3.zip` with Vortex or Mod Organizer 2, or copy `PMTTutorialCourier.esm` and
 `PMTTutorialCourier - Main.ba2` into the game's `Data` folder and add the plugin to your load order. A new
 character is the cleanest test. On a character who is already in New Atlantis, the note arrives as soon as the mod
 loads.
 
 ## Settings
 
-Settings > Gameplay Options > A Courier's Request (PMT Tutorial) > Show Debug Messages (PC only). It is off by
-default. When it is on, the mod's log lines also show on screen (PC only).
+Settings > Gameplay Options > A Courier's Request (PMT Tutorial) > Show Debug Messages (PC only). It is set to
+Disable by default. When it is set to Enable, the mod's log lines also show on screen (PC only).
 
 ## If a stage doesn't start
 
 The game's console doesn't find a light plugin's quest by its name in `setstage`, so use the quest's number: `FE`,
-then the plugin's three-digit light index, then `802`. With the light index `08D`, type `getstage FE08D802` to see
-the stage. To move the quest on by hand, type `setstage FE08D802 10`, `setstage FE08D802 20` or
-`setstage FE08D802 30`.
+then the plugin's three-character light index, then `802`. To look the number up, run
+`sf-save-reader quests <save.sfs> --data --filter BejPTCR` on a save made with the mod: the line starts with it. With
+the light index `08D`, type `getstage FE08D802` to see the stage. To move the quest on by hand, type
+`setstage FE08D802 10`, `setstage FE08D802 20` or `setstage FE08D802 30`.
 
 ## Turning on Papyrus logging
 
@@ -66,7 +67,7 @@ sf-mod-build build
 
 `build` compiles the two scripts in `Scripts\Source\PTCR`, runs the builder in `Builder` (BuildKit 0.8.1 and Mutagen
 0.55.0; the quest's stages, objectives and aliases are written with plain Mutagen calls), packs the scripts into
-`dist\PMTTutorialCourier - Main.ba2`, writes `PMTTutorialCourier-0.1.2.zip` and checks it. With `"xbox": true` in
+`dist\PMTTutorialCourier - Main.ba2`, writes `PMTTutorialCourier-0.1.3.zip` and checks it. With `"xbox": true` in
 `sfmod.json`, it also writes the Creations set, with `PMTTutorialCourier - Main_xbox.ba2`, into `creations-out`.
 `WALKTHROUGH.md` has every command and its output, and `PMTTutorialCourier.testplan.md` is the test plan.
 

@@ -4,4 +4,5 @@ obj/
 dist/
 creations-out/
 *.zip
+*.zip.files.sha256
 .vs/

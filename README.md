@@ -17,11 +17,11 @@ For AI assistants: instructions for working with this repository are in [AGENTS.
 
 ## Example
 
-The guide's checks look like this. A made-up add-on, `MyMod.esm`, has a script packed in its own archive, `dist\MyMod - Main.ba2`, and `empty\` is an empty folder. sf-mod-check 0.16.2 checks it:
+The guide's checks look like this. In the folder of the quest tutorial, after a build, sf-mod-check 0.38.0 checks the plugin:
 
-    > sf-mod-check check dist\MyMod.esm --masters-dir empty
-    sf-mod-check 0.16.2 check: MyMod.esm (light master, 1 masters, 6 records, 0 overrides (0 ITM), 8 links)
-    RESULT: OK, 0 errors, 0 warnings (MyMod.esm: 6 records, 8 links; 3.9 s)
+    > sf-mod-check check dist\PMTTutorialCourier.esm
+    sf-mod-check 0.38.0 check: PMTTutorialCourier.esm (light master, 1 masters, 5 records, 0 overrides (0 ITM), 14 links, 8 with no type to test)
+    RESULT: OK, 0 errors, 0 warnings (PMTTutorialCourier.esm: 5 records, 14 links, 8 with no type to test; 9.4 s)
 
 ## Report a problem
 

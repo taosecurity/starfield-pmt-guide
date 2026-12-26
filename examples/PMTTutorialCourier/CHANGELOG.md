@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.3 (2026-12-26)
+
+New record names and newer build libraries. The quest plays the same as in 0.1.2.
+
+- The mod's five records are named `BejPTCR_...` instead of `PTCR_...`, so all of them show when a modder types
+  `Bej` in the Creation Kit's Object Window filter. The FormIDs, the scripts' names and the `[PTCR]` log prefix
+  stay the same. Renamed with `sf-mod-build rename`.
+- The builder moved to .NET 10 (`net10.0`), BuildKit 0.8.1 and Mutagen 0.55.0. That changes one text in the game:
+  the debug setting's description now says ENABLE and DISABLE instead of on and OFF.
+- The test plan, the rule file and the README use the quest's number in console commands, because the console
+  doesn't find a light plugin's quest by its name in `setstage`.
+- Built with sf-mod-build 0.12.2 and sf-mod-check 0.38.0.
+
 ## 0.1.2 (2026-11-24)
 
 Makes the courier's note a quest item, so the quest can't get stuck at stage 10.

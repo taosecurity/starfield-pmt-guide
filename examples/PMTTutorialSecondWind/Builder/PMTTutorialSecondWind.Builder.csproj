@@ -5,7 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <!-- Runs on a newer .NET too (for example a machine with only the .NET 10 SDK). -->
+    <!-- Runs on a newer .NET too (for example a machine with only the .NET 11 SDK). -->
     <RollForward>Major</RollForward>
     <!-- Lock transitive dependency versions so every restore gets the same packages. Commit packages.lock.json. -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

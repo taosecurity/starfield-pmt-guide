@@ -9,13 +9,13 @@ The player alias script (PTCR:CourierPlayerAliasScript) watches the player and s
 Log lines start with "[PTCR]". To also see them on screen (PC only):
 Settings > Gameplay Options > A Courier's Request (PMT Tutorial) > Show Debug Messages (PC only).}
 
-GameplayOption Property PTCR_Option_Debug Auto Const Mandatory
+GameplayOption Property BejPTCR_Option_Debug Auto Const Mandatory
 {The "Show Debug Messages (PC only)" switch, off by default.}
-Book Property PTCR_Note Auto Const Mandatory
+Book Property BejPTCR_Note Auto Const Mandatory
 {The mod's own note, "A Courier's Request".}
 MiscObject Property InorgCommonIron Auto Const Mandatory
 {The game's Iron resource.}
-Message Property PTCR_Msg_Done Auto Const Mandatory
+Message Property BejPTCR_Msg_Done Auto Const Mandatory
 {The mod's own HUD message at the end. A Message also shows on Xbox and PlayStation.}
 ReferenceAlias Property Alias_Note Auto Const Mandatory
 {The quest's Note alias. Its Quest Item flag makes the note a quest item while the alias holds it, so it can't be
@@ -37,7 +37,7 @@ Event OnStageSet(int auiStageID, int auiItemID)
 	If auiStageID == 10
 		; Place the note as a reference (disabled, so it never shows in the world), keep it in a variable so it
 		; stays a persistent reference, put it in the player's inventory, and listen for it being read.
-		NoteRef = player.PlaceAtMe(PTCR_Note, 1, true, true)
+		NoteRef = player.PlaceAtMe(BejPTCR_Note, 1, true, true)
 		player.AddItem(NoteRef, 1, false)
 		; Put the note in the Note alias. The alias's Quest Item flag makes it a quest item, so the player can't
 		; drop, sell or store it (a dropped copy would stay disabled and couldn't be read).
@@ -66,7 +66,7 @@ Event OnStageSet(int auiStageID, int auiItemID)
 		Log("stage 30: quest stopped, HUD line in " + DoneMessageDelay + " seconds")
 		; Wait a few seconds, so the Iron and credits pickup notices have cleared before the HUD line shows.
 		Utility.Wait(DoneMessageDelay)
-		PTCR_Msg_Done.Show()
+		BejPTCR_Msg_Done.Show()
 		Log("stage 30: HUD line shown")
 	EndIf
 EndEvent
@@ -101,7 +101,7 @@ EndFunction
 ; screen. The Debug script does nothing on Xbox and PlayStation: text the player must see is a Message.
 Function Log(String asText)
 	Debug.Trace("[PTCR] " + asText)
-	If PTCR_Option_Debug.GetValue() != 0.0
+	If BejPTCR_Option_Debug.GetValue() != 0.0
 		Debug.Notification("[PTCR] " + asText)
 	EndIf
 EndFunction
