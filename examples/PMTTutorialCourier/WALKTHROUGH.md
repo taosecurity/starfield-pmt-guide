@@ -2,7 +2,7 @@
 
 > Note, 2026-12-17: this walkthrough is the record of the 2026-11-24 run, with that day's versions (BuildKit 0.5.0, Mutagen 0.54.4, .NET 9). The project files in this folder now pin BuildKit 0.8.1 and Mutagen 0.55.0 on .NET 10, so follow the README for setup and read the version steps below as history.
 
-> Note, 2026-12-26: since version 0.1.3 the records are named `BejPTCR_...` (`PTCR_Quest` is now `BejPTCR_Quest`). The outputs below keep the names of the day they were made.
+> Note, 2026-12-26: since version 0.1.3 the records are named `BejPTCR_...` (`PTCR_Quest` is now `BejPTCR_Quest`). The outputs below keep the names of the day they were made. The console commands in sections 4 and 5 were changed to the quest's number on the same day; the plan of 2026-11-24 used `PTCR_Quest` in them.
 
 This is the record of one real run, made on 2026-11-24, for the guide's page M4 ("Build a quest mod for PC and
 console"). Every command below was run exactly as shown, in a Command Prompt (`cmd.exe`), with the tool folders on
