@@ -12,6 +12,7 @@ New record names and newer build libraries. The quest plays the same as in 0.1.2
 - The test plan, the rule file and the README use the quest's number in console commands, because the console
   doesn't find a light plugin's quest by its name in `setstage`.
 - Built with sf-mod-build 0.12.2 and sf-mod-check 0.38.0.
+- Tested in the game on 2026-12-26: the quest ran from the note to the reward, and the log shows every stage and no script error.
 
 ## 0.1.2 (2026-11-24)
 
