@@ -17,11 +17,11 @@ For AI assistants: instructions for working with this repository are in [AGENTS.
 
 ## Example
 
-The guide's checks look like this. In the folder of the quest tutorial, after a build, sf-mod-check 0.38.0 checks the plugin:
+The guide's checks look like this. In the folder of the quest tutorial, after a build, sf-mod-check 0.38.1 checks the plugin:
 
     > sf-mod-check check dist\PMTTutorialCourier.esm
-    sf-mod-check 0.38.0 check: PMTTutorialCourier.esm (light master, 1 masters, 5 records, 0 overrides (0 ITM), 14 links, 8 with no type to test)
-    RESULT: OK, 0 errors, 0 warnings (PMTTutorialCourier.esm: 5 records, 14 links, 8 with no type to test; 9.4 s)
+    sf-mod-check 0.38.1 check: PMTTutorialCourier.esm (light master, 1 masters, 5 records, 0 overrides (0 ITM), 14 links, 8 with no type to test)
+    RESULT: OK, 0 errors, 0 warnings (PMTTutorialCourier.esm: 5 records, 14 links, 8 with no type to test; 4.6 s)
 
 ## Report a problem
 
