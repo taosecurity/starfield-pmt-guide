@@ -31,8 +31,10 @@ default. When it is on, the mod's log lines also show on screen (PC only).
 
 ## If a stage doesn't start
 
-Open the console and type `getstage PTCR_Quest` to see the stage. To move the quest on by hand, type
-`setstage PTCR_Quest 10`, `setstage PTCR_Quest 20` or `setstage PTCR_Quest 30`.
+The game's console doesn't find a light plugin's quest by its name in `setstage`, so use the quest's number: `FE`,
+then the plugin's three-digit light index, then `802`. With the light index `08D`, type `getstage FE08D802` to see
+the stage. To move the quest on by hand, type `setstage FE08D802 10`, `setstage FE08D802 20` or
+`setstage FE08D802 30`.
 
 ## Turning on Papyrus logging
 

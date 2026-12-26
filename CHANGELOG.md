@@ -1,5 +1,7 @@
 # Changelog
 
+Changes after 2026-12-03 are in the What's new list on the guide's home page: https://taosecurity.github.io/starfield-pmt-guide/
+
 ## 2026-12-03 (tool releases of 2026-11-27 to 2026-12-02)
 
 ### What's new
